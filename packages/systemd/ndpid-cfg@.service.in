@@ -1,0 +1,14 @@
+[Unit]
+Description=nDPId Service with config @CMAKE_INSTALL_PREFIX@/etc/nDPId/%i.conf
+After=ndpisrvd.service
+Requires=ndpisrvd.service
+
+[Service]
+Type=simple
+ExecStartPre=/bin/sh -c 'test -r "@CMAKE_INSTALL_PREFIX@/etc/nDPId/%i.conf" || cp -v "@CMAKE_INSTALL_PREFIX@/share/nDPId/ndpid.conf.example" "@CMAKE_INSTALL_PREFIX@/etc/nDPId/%i.conf"'
+ExecStart=@CMAKE_INSTALL_PREFIX@/sbin/nDPId -f @CMAKE_INSTALL_PREFIX@/etc/nDPId/%i.conf -u ndpid
+Restart=on-failure
+Environment="NDPID_STARTED_BY_SYSTEMD="
+
+[Install]
+WantedBy=multi-user.target

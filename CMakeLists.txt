@@ -343,15 +343,15 @@ set(NDPID_DEPS_INC "${CMAKE_SOURCE_DIR}"
                    "${CMAKE_SOURCE_DIR}/dependencies/jsmn"
                    "${CMAKE_SOURCE_DIR}/dependencies/uthash/src")
 if(CMAKE_CROSSCOMPILING)
-    add_definitions("-DCROSS_COMPILATION=1")
+    set(XCC_DEFS "-DCROSS_COMPILATION=1")
 endif()
 if(ENABLE_MEMORY_PROFILING)
     if(NOT CMAKE_BUILD_TYPE STREQUAL "Debug" AND NOT CMAKE_BUILD_TYPE STREQUAL "")
         message(WARNING "ENABLE_MEMORY_PROFILING should not be used in production environments.")
     endif()
-    add_definitions("-DENABLE_MEMORY_PROFILING=1"
-                    "-Duthash_malloc=nDPIsrvd_uthash_malloc"
-                    "-Duthash_free=nDPIsrvd_uthash_free")
+    set(MPROF_DEFS "-DENABLE_MEMORY_PROFILING=1"
+                   "-Duthash_malloc=nDPIsrvd_uthash_malloc"
+                   "-Duthash_free=nDPIsrvd_uthash_free")
 else()
     set(NDPID_TEST_MPROF_DEFS "-DENABLE_MEMORY_PROFILING=1")
 endif()
@@ -424,7 +424,7 @@ if(STATIC_LIBNDPI_INSTALLDIR OR BUILD_NDPI OR NDPI_NO_PKGCONFIG)
 endif()
 
 if(STATIC_LIBNDPI_INSTALLDIR OR BUILD_NDPI)
-    add_definitions("-DLIBNDPI_STATIC=1")
+    set(LIBNDPI_DEFS "-DLIBNDPI_STATIC=1")
     set(STATIC_LIBNDPI_INC "${STATIC_LIBNDPI_INSTALLDIR}/include/ndpi")
     if(CMAKE_SIZEOF_VOID_P EQUAL 8)
         if(EXISTS "${STATIC_LIBNDPI_INSTALLDIR}/lib64/libndpi.a")
@@ -473,20 +473,22 @@ endif()
 
 target_compile_options(nDPId PRIVATE "-pthread")
 target_compile_definitions(nDPId PRIVATE -D_GNU_SOURCE=1 -DPKG_VERSION=\"${PKG_VERSION}\" -DGIT_VERSION=\"${GIT_VERSION}\"
-                                         ${NDPID_DEFS} ${EPOLL_DEFS} ${ZLIB_DEFS} ${PFRING_DEFS} ${OSSL_DEFS})
+                                         ${NDPID_DEFS} ${EPOLL_DEFS} ${ZLIB_DEFS} ${PFRING_DEFS} ${OSSL_DEFS}
+                                         ${XCC_DEFS} ${MPROF_DEFS} ${LIBNDPI_DEFS})
 target_include_directories(nDPId PRIVATE "${STATIC_LIBNDPI_INC}" "${DEFAULT_NDPI_INCLUDE}" ${NDPID_DEPS_INC} ${PFRING_KERNEL_INC} ${PFRING_INC})
 target_link_libraries(nDPId "${STATIC_LIBNDPI_LIB}" "${STATIC_PFRING_LIB}" "${pkgcfg_lib_PCAP_pcap}" "${pkgcfg_lib_NDPI_ndpi}"
                             "${pkgcfg_lib_PCRE_pcre2-8}" "${pkgcfg_lib_MAXMINDDB_maxminddb}" "${pkgcfg_lib_ZLIB_z}"
                             "${GCRYPT_LIBRARY}" "${GCRYPT_ERROR_LIBRARY}" "${PCAP_LIBRARY}" "${LIBM_LIB}" "${PF_RING_LIB}"
                             "${OSSL_LIBRARY}" "${DYNLDR}" "-pthread")
 
-target_compile_definitions(nDPIsrvd PRIVATE -D_GNU_SOURCE=1 -DPKG_VERSION=\"${PKG_VERSION}\" -DGIT_VERSION=\"${GIT_VERSION}\" ${NDPID_DEFS} ${EPOLL_DEFS} ${OSSL_DEFS})
+target_compile_definitions(nDPIsrvd PRIVATE -D_GNU_SOURCE=1 -DPKG_VERSION=\"${PKG_VERSION}\" -DGIT_VERSION=\"${GIT_VERSION}\" ${NDPID_DEFS} ${EPOLL_DEFS} ${OSSL_DEFS} ${MPROF_DEFS})
 target_include_directories(nDPIsrvd PRIVATE ${NDPID_DEPS_INC})
 target_link_libraries(nDPIsrvd "${OSSL_LIBRARY}")
 
 target_compile_options(nDPId-test PRIVATE "-Wno-unused-function" "-pthread")
 target_compile_definitions(nDPId-test PRIVATE -D_GNU_SOURCE=1 -DNO_MAIN=1 -DPKG_VERSION=\"${PKG_VERSION}\" -DGIT_VERSION=\"${GIT_VERSION}\"
-                                              ${NDPID_DEFS} ${EPOLL_DEFS} ${ZLIB_DEFS} ${PFRING_DEFS} ${OSSL_DEFS} ${NDPID_TEST_MPROF_DEFS})
+                                              ${NDPID_DEFS} ${EPOLL_DEFS} ${ZLIB_DEFS} ${PFRING_DEFS} ${OSSL_DEFS} ${NDPID_TEST_MPROF_DEFS}
+                                              ${MPROF_DEFS})
 target_include_directories(nDPId-test PRIVATE
                            "${STATIC_LIBNDPI_INC}" "${DEFAULT_NDPI_INCLUDE}" ${NDPID_DEPS_INC} ${PFRING_KERNEL_INC} ${PFRING_INC})
 target_link_libraries(nDPId-test "${STATIC_LIBNDPI_LIB}" "${STATIC_PFRING_LIB}" "${pkgcfg_lib_PCAP_pcap}" "${pkgcfg_lib_NDPI_ndpi}"
@@ -502,7 +504,7 @@ if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
     target_compile_options(fuzz_ndpi_process_packet PRIVATE "-Wno-unused-function" "-fsanitize=fuzzer" "-pthread")
     target_compile_definitions(fuzz_ndpi_process_packet PRIVATE -D_GNU_SOURCE=1
                                                                 -DPKG_VERSION=\"${PKG_VERSION}\" -DGIT_VERSION=\"${GIT_VERSION}\"
-                                                                ${NDPID_DEFS} ${EPOLL_DEFS} ${ZLIB_DEFS} ${PFRING_DEFS})
+                                                                ${NDPID_DEFS} ${EPOLL_DEFS} ${ZLIB_DEFS} ${PFRING_DEFS} ${MPROF_DEFS})
     target_include_directories(fuzz_ndpi_process_packet PRIVATE "${STATIC_LIBNDPI_INC}" "${DEFAULT_NDPI_INCLUDE}"
                                                                 ${NDPID_DEPS_INC} ${PFRING_KERNEL_INC} ${PFRING_INC})
     target_link_libraries(fuzz_ndpi_process_packet "${STATIC_LIBNDPI_LIB}" "${STATIC_PFRING_LIB}" "${pkgcfg_lib_PCAP_pcap}" "${pkgcfg_lib_NDPI_ndpi}"
@@ -517,7 +519,7 @@ if(BUILD_EXAMPLES)
     if(BUILD_NDPI)
         add_dependencies(nDPIsrvd-collectd libnDPI)
     endif()
-    target_compile_definitions(nDPIsrvd-collectd PRIVATE ${NDPID_DEFS})
+    target_compile_definitions(nDPIsrvd-collectd PRIVATE ${NDPID_DEFS} ${MPROF_DEFS})
     target_include_directories(nDPIsrvd-collectd PRIVATE
                                "${STATIC_LIBNDPI_INC}" "${DEFAULT_NDPI_INCLUDE}" "${CMAKE_SOURCE_DIR}" ${NDPID_DEPS_INC})
 
@@ -525,7 +527,7 @@ if(BUILD_EXAMPLES)
     if(BUILD_NDPI)
         add_dependencies(nDPIsrvd-captured libnDPI)
     endif()
-    target_compile_definitions(nDPIsrvd-captured PRIVATE ${NDPID_DEFS})
+    target_compile_definitions(nDPIsrvd-captured PRIVATE ${NDPID_DEFS} ${MPROF_DEFS} ${LIBNDPI_DEFS})
     target_include_directories(nDPIsrvd-captured PRIVATE
                                "${STATIC_LIBNDPI_INC}" "${DEFAULT_NDPI_INCLUDE}" "${CMAKE_SOURCE_DIR}" ${NDPID_DEPS_INC})
     target_link_libraries(nDPIsrvd-captured "${pkgcfg_lib_PCAP_pcap}" "${pkgcfg_lib_NDPI_ndpi}"
@@ -536,12 +538,12 @@ if(BUILD_EXAMPLES)
     if(BUILD_NDPI)
         add_dependencies(nDPIsrvd-analysed libnDPI)
     endif()
-    target_compile_definitions(nDPIsrvd-analysed PRIVATE ${NDPID_DEFS})
+    target_compile_definitions(nDPIsrvd-analysed PRIVATE ${NDPID_DEFS} ${MPROF_DEFS})
     target_include_directories(nDPIsrvd-analysed PRIVATE
                                "${STATIC_LIBNDPI_INC}" "${DEFAULT_NDPI_INCLUDE}" "${CMAKE_SOURCE_DIR}" ${NDPID_DEPS_INC})
 
     add_executable(nDPIsrvd-simple examples/c-simple/c-simple.c)
-    target_compile_definitions(nDPIsrvd-simple PRIVATE ${NDPID_DEFS})
+    target_compile_definitions(nDPIsrvd-simple PRIVATE ${NDPID_DEFS} ${MPROF_DEFS})
     target_include_directories(nDPIsrvd-simple PRIVATE ${NDPID_DEPS_INC})
 
     if(ENABLE_COVERAGE)
@@ -556,7 +558,7 @@ if(BUILD_EXAMPLES)
         if(BUILD_NDPI)
             add_dependencies(nDPIsrvd-notifyd libnDPI)
         endif()
-        target_compile_definitions(nDPIsrvd-notifyd PRIVATE ${NDPID_DEFS})
+        target_compile_definitions(nDPIsrvd-notifyd PRIVATE ${NDPID_DEFS} ${MPROF_DEFS})
         target_include_directories(nDPIsrvd-notifyd PRIVATE
                                    "${STATIC_LIBNDPI_INC}" "${DEFAULT_NDPI_INCLUDE}" "${CMAKE_SOURCE_DIR}" "${NDPID_DEPS_INC}"
                                    "${DBUS_INCLUDE_DIRS}")
@@ -569,7 +571,7 @@ if(BUILD_EXAMPLES)
         if(BUILD_NDPI)
             add_dependencies(nDPIsrvd-influxd libnDPI)
         endif()
-        target_compile_definitions(nDPIsrvd-influxd PRIVATE ${NDPID_DEFS})
+        target_compile_definitions(nDPIsrvd-influxd PRIVATE ${NDPID_DEFS} ${MPROF_DEFS})
         target_include_directories(nDPIsrvd-influxd PRIVATE
                                    "${STATIC_LIBNDPI_INC}" "${DEFAULT_NDPI_INCLUDE}" "${CMAKE_SOURCE_DIR}" "${NDPID_DEPS_INC}"
                                    "${CURL_INCLUDE_DIRS}")
@@ -582,7 +584,7 @@ if(BUILD_EXAMPLES)
         if(BUILD_NDPI)
             add_dependencies(nDPIsrvd-nf-conntrack libnDPI)
         endif()
-        target_compile_definitions(nDPIsrvd-nf-conntrack PRIVATE ${NDPID_DEFS})
+        target_compile_definitions(nDPIsrvd-nf-conntrack PRIVATE ${NDPID_DEFS} ${MPROF_DEFS})
         target_include_directories(nDPIsrvd-nf-conntrack PRIVATE
                                    "${STATIC_LIBNDPI_INC}" "${DEFAULT_NDPI_INCLUDE}" "${CMAKE_SOURCE_DIR}" "${NDPID_DEPS_INC}"
                                    "${CONN_INCLUDE_DIRS}" "${NFT_INCLUDE_DIRS}")
@@ -617,6 +619,7 @@ endif()
 if(ENABLE_SYSTEMD)
     configure_file(packages/systemd/ndpisrvd.service.in ndpisrvd.service @ONLY)
     configure_file(packages/systemd/ndpid@.service.in ndpid@.service @ONLY)
+    configure_file(packages/systemd/ndpid-cfg@.service.in ndpid-cfg@.service @ONLY)
 
     install(DIRECTORY DESTINATION etc/nDPId)
     install(FILES "ndpid.conf.example" DESTINATION share/nDPId
@@ -626,6 +629,8 @@ if(ENABLE_SYSTEMD)
     install(FILES "${CMAKE_BINARY_DIR}/ndpisrvd.service" DESTINATION lib/systemd/system
             PERMISSIONS OWNER_READ GROUP_READ WORLD_READ)
     install(FILES "${CMAKE_BINARY_DIR}/ndpid@.service" DESTINATION lib/systemd/system
+            PERMISSIONS OWNER_READ GROUP_READ WORLD_READ)
+    install(FILES "${CMAKE_BINARY_DIR}/ndpid-cfg@.service" DESTINATION lib/systemd/system
             PERMISSIONS OWNER_READ GROUP_READ WORLD_READ)
 endif()
 
