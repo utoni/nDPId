@@ -137,7 +137,7 @@ jobs:
             upload: false
             ndpi_min_version: "6.2"
           - compiler: "cc"
-            os: "macOS-14"
+            os: "macOS-15"
             ndpi_build: "-DBUILD_NDPI=OFF"
             ndpid_examples: "-DBUILD_EXAMPLES=OFF"
             ndpid_rust_examples: ""
