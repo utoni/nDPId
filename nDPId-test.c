@@ -468,8 +468,9 @@ static void * nDPIsrvd_mainloop_thread(void * const arg)
                 }
                 nDPIsrvd_distributor_disconnects++;
                 logger(1,
-                       "nDPIsrvd distributor '%s' connection closed (%d/%d)",
+                       "nDPIsrvd distributor '%s' (fd: %d) connection closed (%d/%d)",
                        remote_desc_name,
+                       remote->fd,
                        nDPIsrvd_distributor_disconnects,
                        nDPIsrvd_distributor_expected_disconnects);
                 free_remote(&io, remote);
@@ -587,6 +588,17 @@ static enum nDPIsrvd_callback_return distributor_json_callback(struct nDPIsrvd_s
                                                                struct nDPIsrvd_thread_data * const thread_data,
                                                                struct nDPIsrvd_flow * const flow)
 {
+    if (sock == NULL)
+    {
+        logger(1, "Socket is NULL");
+        return CALLBACK_ERROR;
+    }
+    if (instance == NULL)
+    {
+        logger(1, "Instance is NULL");
+        return CALLBACK_ERROR;
+    }
+
     struct distributor_global_user_data * const global_stats =
         (struct distributor_global_user_data *)sock->global_user_data;
     struct distributor_instance_user_data * instance_stats =

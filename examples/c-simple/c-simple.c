@@ -109,7 +109,7 @@ static void sighandler(int signum)
         {
             if (nDPIsrvd_verify_flows(current_instance, nDPIsrvd_verify_flows_cb, NULL) != 0)
             {
-                fprintf(stderr, "Flow verification failed for instance %llu\n", current_instance->alias_source_key);
+                fprintf(stderr, "Flow verification failed for instance %llu\n", current_instance->alias_pid_key);
                 verification_failed = 1;
             }
         }
@@ -143,8 +143,8 @@ static enum nDPIsrvd_callback_return simple_json_callback(struct nDPIsrvd_socket
     }
 
     struct nDPIsrvd_json_token const * const alias = TOKEN_GET_SZ(sock, "alias");
-    struct nDPIsrvd_json_token const * const source = TOKEN_GET_SZ(sock, "source");
-    if (alias == NULL || source == NULL)
+    struct nDPIsrvd_json_token const * const process_id = TOKEN_GET_SZ(sock, "process_id");
+    if (alias == NULL || process_id == NULL)
     {
         return CALLBACK_ERROR;
     }
@@ -155,9 +155,9 @@ static enum nDPIsrvd_callback_return simple_json_callback(struct nDPIsrvd_socket
         printf("Instance %.*s/%.*s (HT-Key: 0x%llx), Thread %llu, Flow %llu new\n",
                nDPIsrvd_get_token_size(sock, alias),
                nDPIsrvd_get_token_value(sock, alias),
-               nDPIsrvd_get_token_size(sock, source),
-               nDPIsrvd_get_token_value(sock, source),
-               instance->alias_source_key,
+               nDPIsrvd_get_token_size(sock, process_id),
+               nDPIsrvd_get_token_value(sock, process_id),
+               instance->alias_pid_key,
                flow->thread_id,
                flow->id_as_ull);
     }
@@ -175,11 +175,11 @@ static void simple_flow_cleanup_callback(struct nDPIsrvd_socket * const sock,
     (void)thread_data;
 
     struct nDPIsrvd_json_token const * const alias = TOKEN_GET_SZ(sock, "alias");
-    struct nDPIsrvd_json_token const * const source = TOKEN_GET_SZ(sock, "source");
-    if (alias == NULL || source == NULL)
+    struct nDPIsrvd_json_token const * const process_id = TOKEN_GET_SZ(sock, "process_id");
+    if (alias == NULL || process_id == NULL)
     {
         /* FATAL! */
-        fprintf(stderr, "BUG: Missing JSON token alias/source.\n");
+        fprintf(stderr, "BUG: Missing JSON token alias/process_id.\n");
         exit(EXIT_FAILURE);
     }
 
@@ -187,9 +187,9 @@ static void simple_flow_cleanup_callback(struct nDPIsrvd_socket * const sock,
     printf("Instance %.*s/%.*s (HT-Key: 0x%llx), Thread %llu, Flow %llu cleanup, reason: %s\n",
            nDPIsrvd_get_token_size(sock, alias),
            nDPIsrvd_get_token_value(sock, alias),
-           nDPIsrvd_get_token_size(sock, source),
-           nDPIsrvd_get_token_value(sock, source),
-           instance->alias_source_key,
+           nDPIsrvd_get_token_size(sock, process_id),
+           nDPIsrvd_get_token_value(sock, process_id),
+           instance->alias_pid_key,
            flow->thread_id,
            flow->id_as_ull,
            (reason_str != NULL ? reason_str : "UNKNOWN"));
