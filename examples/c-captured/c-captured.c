@@ -181,6 +181,9 @@ static int decode_base64(pcap_dumper_t * const pd,
 
     if (nDPIsrvd_base64decode(base64_packet, base64_packet_size, pkt_buf, &pkt_buf_len) != 0 || pkt_buf_len == 0)
     {
+#ifdef VERBOSE
+        printf("Base64 decode failed buffer: '%.*s'\n", (int)base64_packet_size, base64_packet);
+#endif
         if (base64_packet != NULL) {
             logger(1, "Packet event Base64 decode failed (%zu bytes): %s", base64_packet_size, base64_packet);
         } else {
@@ -526,17 +529,20 @@ static int packet_write_pcap_file(struct global_user_data const * const global_u
             {
                 return 1;
             }
-
-            decode_base64(pd, pd_elt_dmp, NULL);
+            if (pd_elt_dmp->packet_len > 0 && pd_elt_dmp->base64_packet_size > 0)
+            {
+                decode_base64(pd, pd_elt_dmp, NULL);
+            }
         }
 #ifdef VERBOSE
-        printf("packets dumped to %s\n", filename);
+        printf("Packets dumped to %s\n", filename);
 #endif
         pcap_dump_close(pd);
         pcap_close(p);
 
         size_t i = 0;
-        while (utarray_len(pd_array) > 0)
+        size_t not_removed = 0;
+        while (utarray_len(pd_array) > not_removed)
         {
             struct packet_data * const pd_elt_rm = (struct packet_data *)utarray_eltptr(pd_array, i);
             if (pd_elt_rm == NULL)
@@ -546,16 +552,28 @@ static int packet_write_pcap_file(struct global_user_data const * const global_u
 
             if (pd_elt_rm->packet_datalink == packet_datalink)
             {
+                if (pd_elt_rm->packet_len > 0 && pd_elt_rm->base64_packet_size > 0)
+                {
 #ifdef VERBOSE
-                printf("Remove packet index %zu with datalink %llu\n", i, packet_datalink);
+                    printf("Remove packet index %zu with datalink %llu\n", i, packet_datalink);
 #endif
-                utarray_erase(pd_array, i, 1);
+                    utarray_erase(pd_array, i, 1);
+                } else {
+                    i++;
+                    not_removed++;
+                }
             }
             else
             {
                 i++;
             }
         }
+#ifdef VERBOSE
+        if (not_removed > 0) {
+            printf("Missing payload data for %zu packets, probably caused by outstanding packet events\n",
+                   not_removed);
+        }
+#endif
     }
 
     return 0;
