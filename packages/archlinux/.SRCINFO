@@ -1,0 +1,16 @@
+pkgbase = ndpid-testing
+	pkgdesc = Tiny nDPI based deep packet inspection daemons / toolkit.
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/utoni/nDPId
+	arch = i686
+	arch = x86_64
+	license = GPL3
+	makedepends = cmake
+	makedepends = make
+	makedepends = gcc
+	makedepends = wget
+	makedepends = unzip
+	depends = libpcap
+
+pkgname = ndpid-testing
