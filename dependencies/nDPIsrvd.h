@@ -143,7 +143,7 @@ struct nDPIsrvd_thread_data
 
 struct nDPIsrvd_instance
 {
-    nDPIsrvd_hashkey alias_source_key;
+    nDPIsrvd_hashkey alias_pid_key;
     struct nDPIsrvd_flow * flow_table;
     struct nDPIsrvd_thread_data * thread_data_table;
     UT_hash_handle hh;
@@ -545,7 +545,7 @@ static inline void nDPIsrvd_cleanup_flows(struct nDPIsrvd_socket * const sock,
     {
 #ifdef ENABLE_MEMORY_PROFILING
         nDPIsrvd_memprof_log("Cleaning up flows for instance 0x%x and thread %d.",
-                             instance->alias_source_key,
+                             instance->alias_pid_key,
                              thread_data->thread_key);
 #endif
 
@@ -569,7 +569,7 @@ static inline void nDPIsrvd_cleanup_instance(struct nDPIsrvd_socket * const sock
     if (sock != NULL && instance != NULL)
     {
 #ifdef ENABLE_MEMORY_PROFILING
-        nDPIsrvd_memprof_log("Cleaning up instance 0x%x.", instance->alias_source_key);
+        nDPIsrvd_memprof_log("Cleaning up instance 0x%x.", instance->alias_pid_key);
 #endif
         if (sock->instance_cleanup_callback != NULL)
         {
@@ -1127,17 +1127,17 @@ static inline enum nDPIsrvd_conversion_return nDPIsrvd_token_value_to_ull(
 
 static inline int nDPIsrvd_build_instance_key(struct nDPIsrvd_socket const * const sock,
                                               struct nDPIsrvd_json_token const * const alias,
-                                              struct nDPIsrvd_json_token const * const source,
-                                              nDPIsrvd_hashkey * const alias_source_key)
+                                              struct nDPIsrvd_json_token const * const process_id,
+                                              nDPIsrvd_hashkey * const alias_pid_key)
 {
-    if (alias == NULL || source == NULL)
+    if (alias == NULL || process_id == NULL)
     {
         return 1;
     }
 
-    *alias_source_key = nDPIsrvd_build_key(nDPIsrvd_get_token_value(sock, alias), nDPIsrvd_get_token_size(sock, alias));
-    *alias_source_key ^=
-        nDPIsrvd_build_key(nDPIsrvd_get_token_value(sock, source), nDPIsrvd_get_token_size(sock, source));
+    *alias_pid_key = nDPIsrvd_build_key(nDPIsrvd_get_token_value(sock, alias), nDPIsrvd_get_token_size(sock, alias));
+    *alias_pid_key ^=
+        nDPIsrvd_build_key(nDPIsrvd_get_token_value(sock, process_id), nDPIsrvd_get_token_size(sock, process_id));
 
     return 0;
 }
@@ -1264,17 +1264,17 @@ static inline int nDPIsrvd_walk_tokens(
 
 static inline struct nDPIsrvd_instance * nDPIsrvd_get_instance(struct nDPIsrvd_socket * const sock,
                                                                struct nDPIsrvd_json_token const * const alias,
-                                                               struct nDPIsrvd_json_token const * const source)
+                                                               struct nDPIsrvd_json_token const * const process_id)
 {
     struct nDPIsrvd_instance * instance;
-    nDPIsrvd_hashkey alias_source_key;
+    nDPIsrvd_hashkey alias_pid_key;
 
-    if (nDPIsrvd_build_instance_key(sock, alias, source, &alias_source_key) != 0)
+    if (nDPIsrvd_build_instance_key(sock, alias, process_id, &alias_pid_key) != 0)
     {
         return NULL;
     }
 
-    HASH_FIND_INT(sock->instance_table, &alias_source_key, instance);
+    HASH_FIND_INT(sock->instance_table, &alias_pid_key, instance);
 
     if (instance == NULL)
     {
@@ -1284,14 +1284,14 @@ static inline struct nDPIsrvd_instance * nDPIsrvd_get_instance(struct nDPIsrvd_s
             return NULL;
         }
 
-        instance->alias_source_key = alias_source_key;
-        HASH_ADD_INT(sock->instance_table, alias_source_key, instance);
+        instance->alias_pid_key = alias_pid_key;
+        HASH_ADD_INT(sock->instance_table, alias_pid_key, instance);
 #ifdef ENABLE_MEMORY_PROFILING
-        nDPIsrvd_memprof_log("Instance alias \"%.*s\" with source \"%.*s\" added: %zu bytes.",
+        nDPIsrvd_memprof_log("Instance alias \"%.*s\" with PID \"%.*s\" added: %zu bytes.",
                              nDPIsrvd_get_token_size(sock, alias),
                              nDPIsrvd_get_token_value(sock, alias),
-                             nDPIsrvd_get_token_size(sock, source),
-                             nDPIsrvd_get_token_value(sock, source),
+                             nDPIsrvd_get_token_size(sock, process_id),
+                             nDPIsrvd_get_token_value(sock, process_id),
                              sizeof(*instance));
 #endif
     }
@@ -1365,7 +1365,7 @@ static inline struct nDPIsrvd_flow * nDPIsrvd_get_flow(struct nDPIsrvd_socket * 
 {
     struct nDPIsrvd_flow * flow;
     struct nDPIsrvd_json_token const * const tokens[] = {TOKEN_GET_SZ(sock, "alias"),
-                                                         TOKEN_GET_SZ(sock, "source"),
+                                                         TOKEN_GET_SZ(sock, "process_id"),
                                                          TOKEN_GET_SZ(sock, "thread_id"),
                                                          TOKEN_GET_SZ(sock, "flow_id"),
                                                          TOKEN_GET_SZ(sock, "thread_ts_usec"),
@@ -1375,7 +1375,7 @@ static inline struct nDPIsrvd_flow * nDPIsrvd_get_flow(struct nDPIsrvd_socket * 
     enum
     {
         TOKEN_ALIAS = 0,
-        TOKEN_SOURCE,
+        TOKEN_PROCESS_ID,
         TOKEN_THREAD_ID,
         TOKEN_FLOW_ID,
         TOKEN_THREAD_TS_MSEC,
@@ -1385,12 +1385,13 @@ static inline struct nDPIsrvd_flow * nDPIsrvd_get_flow(struct nDPIsrvd_socket * 
     };
     nDPIsrvd_hashkey flow_key;
 
-    *instance = nDPIsrvd_get_instance(sock, tokens[TOKEN_ALIAS], tokens[TOKEN_SOURCE]);
+    *instance = nDPIsrvd_get_instance(sock, tokens[TOKEN_ALIAS], tokens[TOKEN_PROCESS_ID]);
     if (*instance == NULL)
     {
         return NULL;
     }
 
+    /* Thread data can be NULL i.e. for *some* error events. */
     *thread_data = nDPIsrvd_get_thread_data(sock, *instance, tokens[TOKEN_THREAD_ID], tokens[TOKEN_THREAD_TS_MSEC]);
     if (*thread_data == NULL)
     {

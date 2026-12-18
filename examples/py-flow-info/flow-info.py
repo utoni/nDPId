@@ -103,7 +103,7 @@ class Stats:
 
     def __getStatsFromFlowMgr(self):
         alias_count = 0
-        source_count = 0
+        pid_count = 0
         flow_count = 0
         flow_tot_l4_payload_len = 0.0
         risky = 0
@@ -114,11 +114,11 @@ class Stats:
         instances = self.nsock.flow_mgr.instances
         for alias in instances:
             alias_count += 1
-            for source in instances[alias]:
-                source_count += 1
-                for flow_id in instances[alias][source].flows:
+            for pid in instances[alias]:
+                pid_count += 1
+                for flow_id in instances[alias][pid].flows:
                     flow_count += 1
-                    current_flow = instances[alias][source].flows[flow_id]
+                    current_flow = instances[alias][pid].flows[flow_id]
 
                     try:
                         flow_src_tot_l4_payload_len = current_flow.flow_src_tot_l4_payload_len
@@ -141,7 +141,7 @@ class Stats:
                     guessed += 1 if guessed != 0 else 0
                     not_detected = 1 if not_detected != 0 else 0
 
-        return alias_count, source_count, flow_count, \
+        return alias_count, pid_count, flow_count, \
                flow_tot_l4_payload_len, \
                risky, midstream, guessed, not_detected
 
@@ -177,7 +177,7 @@ class Stats:
         if self.statusbar_enabled is False:
             return
 
-        alias_count, source_count, flow_count, \
+        alias_count, pid_count, flow_count, \
         tot_l4_payload_len, \
         risky, midstream, guessed, not_detected = self.__getStatsFromFlowMgr()
 
@@ -188,7 +188,7 @@ class Stats:
                       Stats.prettifyBytes(self.nsock.received_bytes),
                       Stats.prettifyBytes(self.avg_xfer_json_bytes),
                       Stats.prettifyBytes(tot_l4_payload_len + self.expired_tot_l4_payload_len),
-                      alias_count, source_count,
+                      alias_count, pid_count,
                       flow_count, risky, midstream, not_detected, guessed,
                       flow_count + self.total_flows,
                       risky + self.risky_flows,
@@ -272,14 +272,15 @@ def onJsonLineRecvd(json_dict, instance, current_flow, global_user_data):
 
     stats.resetStatus()
 
-    instance_and_source = ''
+    instance_and_pid = ''
     if args.hide_instance_info is False:
-        instance_and_source += '[{}][{}][{:.>2}] '.format(
+        instance_and_pid += '[{}][{}][{:.>2}] '.format(
                         TermColor.setColorByString(instance.alias),
-                        TermColor.setColorByString(instance.source),
+                        TermColor.setColorByString(str(instance.process_id))
+                        if not 'source' in json_dict else TermColor.setColorByString(json_dict['source']),
                         json_dict['thread_id'] if 'thread_id' in json_dict else '')
     else:
-        instance_and_source += ' '
+        instance_and_pid += ' '
 
     basic_daemon_event_prefix = ''
     timestamp = ''
@@ -324,12 +325,12 @@ def onJsonLineRecvd(json_dict, instance, current_flow, global_user_data):
             daemon_msg = list()
             daemon_msg += [json_dict['daemon_event_name']]
         for dm in daemon_msg:
-            print('{}{}{} {}: {}'.format(timestamp, basic_daemon_event_prefix, instance_and_source,
+            print('{}{}{} {}: {}'.format(timestamp, basic_daemon_event_prefix, instance_and_pid,
                                          prettifyEvent(color, 15, 'DAEMON-EVENT'), dm))
         stats.printStatus()
         return True
     if 'error_event_id' in json_dict:
-        print('{}{}{} {}: {} [{}/{}]'.format(timestamp, basic_daemon_event_prefix, instance_and_source,
+        print('{}{}{} {}: {} [{}/{}]'.format(timestamp, basic_daemon_event_prefix, instance_and_pid,
                                  prettifyEvent([TermColor.FAIL, TermColor.BLINK], 15, 'ERROR-EVENT'),
                                  json_dict['error_event_name'], json_dict['threshold_n'], json_dict['threshold_n_max']))
         stats.printStatus()
@@ -529,7 +530,7 @@ def onJsonLineRecvd(json_dict, instance, current_flow, global_user_data):
 
     if json_dict['l3_proto'] == 'ip4':
         print('{}{}{}{}{}: [{:.>6}]{} [{}][{:.>5}] [{:.>15}]{} -> [{:.>15}]{}{}{}' \
-              ''.format(timestamp, first_seen, last_seen, instance_and_source, flow_event_name, 
+              ''.format(timestamp, first_seen, last_seen, instance_and_pid, flow_event_name,
               json_dict['flow_id'],
               '[{:.>4}]'.format(json_dict['vlan_id']) if 'vlan_id' in json_dict else '',
               json_dict['l3_proto'], json_dict['l4_proto'],
@@ -540,7 +541,7 @@ def onJsonLineRecvd(json_dict, instance, current_flow, global_user_data):
               ndpi_proto_categ_breed, line_suffix))
     elif json_dict['l3_proto'] == 'ip6':
         print('{}{}{}{}{}: [{:.>6}] [{}][{:.>5}] [{:.>39}]{} -> [{:.>39}]{}{}{}' \
-                ''.format(timestamp, first_seen, last_seen, instance_and_source, flow_event_name,
+                ''.format(timestamp, first_seen, last_seen, instance_and_pid, flow_event_name,
               json_dict['flow_id'], json_dict['l3_proto'], json_dict['l4_proto'],
               json_dict['src_ip'].lower(),
               '[{:.>5}]'.format(json_dict['src_port']) if 'src_port' in json_dict else '',
@@ -552,7 +553,7 @@ def onJsonLineRecvd(json_dict, instance, current_flow, global_user_data):
 
     for line in next_lines:
         print('{}{}{}{}{:>18}{}'.format(timestamp, first_seen, last_seen,
-                                        instance_and_source, '', line))
+                                        instance_and_pid, '', line))
 
     stats.printStatus()
 
