@@ -296,9 +296,10 @@ class nDPIsrvdException(Exception):
     BUFFER_CAPACITY_REACHED  = 2
     SOCKET_CONNECTION_BROKEN = 3
     INVALID_LINE_RECEIVED    = 4
-    CALLBACK_RETURNED_FALSE  = 5
-    SOCKET_TIMEOUT           = 6
-    JSON_DECODE_ERROR        = 7
+    INTERNAL_ERROR           = 5
+    CALLBACK_RETURNED_FALSE  = 6
+    SOCKET_TIMEOUT           = 7
+    JSON_DECODE_ERROR        = 8
 
     def __init__(self, etype):
         self.etype = etype
@@ -332,6 +333,13 @@ class InvalidLineReceived(nDPIsrvdException):
         self.packet_buffer = packet_buffer
     def __str__(self):
         return 'Received JSON line is invalid.'
+
+class InternalError(nDPIsrvdException):
+    def __init__(self, message):
+        super().__init__(nDPIsrvdException.INTERNAL_ERROR)
+        self.message = message
+    def __str__(self):
+        return '{}'.format(str(self.message))
 
 class CallbackReturnedFalse(nDPIsrvdException):
     def __init__(self):
@@ -459,8 +467,6 @@ class nDPIsrvdSocket:
         return new_data_avail
 
     def parse(self, callback_json, callback_flow_cleanup, global_user_data):
-        retval = True
-
         for received_line in self.lines:
             try:
                 json_dict = json.loads(received_line[0].decode('ascii', errors='replace'), strict=True)
@@ -473,16 +479,14 @@ class nDPIsrvdSocket:
             instance = self.flow_mgr.getInstance(json_dict)
             if instance is None:
                 self.failed_lines += [received_line]
-                retval = False
-                continue
+                raise InternalError('Instance Not Found for JSON ({} bytes): {}"'.format(received_line[1], received_line[0]))
 
             current_flow = self.flow_mgr.getFlow(instance, json_dict)
             filter_eval = self.evalFilters(json_dict)
             if filter_eval is True:
                 try:
                     if callback_json(json_dict, instance, current_flow, global_user_data) is not True:
-                        self.failed_lines += [received_line]
-                        retval = False
+                        raise CallbackReturnedFalse()
                 except Exception as e:
                         self.failed_lines += [received_line]
                         self.lines = self.lines[1:]
@@ -491,16 +495,17 @@ class nDPIsrvdSocket:
                 self.filtered_lines += 1
 
             for _, flow in self.flow_mgr.getFlowsToCleanup(instance, json_dict).items():
-                if callback_flow_cleanup is None:
-                    pass
-                elif filter_eval is True and callback_flow_cleanup(instance, flow, global_user_data) is not True:
-                    self.failed_lines += [received_line]
-                    self.lines = self.lines[1:]
-                    retval = False
+                try:
+                    if callback_flow_cleanup is None:
+                        pass
+                    elif filter_eval is True and callback_flow_cleanup(instance, flow, global_user_data) is not True:
+                        raise CallbackReturnedFalse()
+                except Exception as e:
+                        self.failed_lines += [received_line]
+                        self.lines = self.lines[1:]
+                        raise(e)
 
             self.lines = self.lines[1:]
-
-        return retval
 
     def loop(self, callback_json, callback_flow_cleanup, global_user_data):
         throw_ex = None
@@ -512,8 +517,7 @@ class nDPIsrvdSocket:
             except Exception as err:
                 throw_ex = err
 
-            if self.parse(callback_json, callback_flow_cleanup, global_user_data) is False:
-                raise CallbackReturnedFalse()
+            self.parse(callback_json, callback_flow_cleanup, global_user_data)
 
             if throw_ex is not None:
                 raise throw_ex
