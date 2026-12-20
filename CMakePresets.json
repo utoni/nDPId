@@ -3,6 +3,7 @@
   "configurePresets": [
     {
       "name": "unix",
+      "hidden": true,
       "generator": "Unix Makefiles",
       "binaryDir": "${sourceDir}/build"
     },
@@ -71,6 +72,15 @@
       "cacheVariables": {
         "ENABLE_MEMORY_STATUS": "ON",
         "ENABLE_MEMORY_PROFILING": "ON"
+      }
+    },
+    {
+      "name": "all-unix-release",
+      "inherits": "all-unix",
+      "binaryDir": "${sourceDir}/build-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "ENABLE_JEMALLOC": "ON"
       }
     }
   ]

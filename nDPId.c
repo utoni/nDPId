@@ -5,6 +5,9 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <ifaddrs.h>
+#ifdef ENABLE_JEMALLOC
+#include <jemalloc/jemalloc.h>
+#endif
 #include <net/ethernet.h>
 #include <net/if.h>
 #include <netinet/if_ether.h>
@@ -6174,14 +6177,20 @@ static void nDPId_print_deps_version(FILE * const out)
 {
     fprintf(out,
             "-------------------------------------------------------\n"
-            "package version: %s\n"
+            "package version.: %s\n"
 #ifdef LIBNDPI_STATIC
-            "nDPI version...: %s (statically linked)\n"
+            "nDPI version....: %s (statically linked)\n"
 #else
-            "nDPI version...: %s\n"
+            "nDPI version....: %s\n"
 #endif
-            " API version...: %u\n"
-            "pcap version...: %s\n",
+            " API version....: %u\n"
+            "pcap version....: %s\n"
+#ifdef ENABLE_JEMALLOC
+            "jemalloc version: %s\n"
+#else
+            "%s"
+#endif
+            "",
 #ifndef PKG_VERSION
             "unknown",
 #else
@@ -6189,10 +6198,16 @@ static void nDPId_print_deps_version(FILE * const out)
 #endif
             ndpi_revision(),
             ndpi_get_api_version(),
-            pcap_lib_version() + strlen("libpcap version "));
+            pcap_lib_version() + strlen("libpcap version "),
+#ifdef ENABLE_JEMALLOC
+            JEMALLOC_VERSION
+#else
+            ""
+#endif
+            );
     if (ndpi_get_gcrypt_version() != NULL)
     {
-        fprintf(out, "gcrypt version.: %s\n", ndpi_get_gcrypt_version());
+        fprintf(out, "gcrypt version..: %s\n", ndpi_get_gcrypt_version());
     }
 #ifdef ENABLE_PFRING
     npfring_print_version(out);

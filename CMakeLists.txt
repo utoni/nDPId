@@ -104,6 +104,9 @@ option(ENABLE_CONNTRACK "Build NAT session killer using Netfilter Conntrack." OF
 endif()
 option(ENABLE_PFRING "Enable PF_RING support for nDPId (experimental)" OFF)
 option(BUILD_NDPI "Clone and build nDPI from github." OFF)
+if(NOT ENABLE_SANITIZER AND NOT ENABLE_SANITIZER_THREAD)
+option(ENABLE_JEMALLOC "Build and use jemalloc." OFF)
+endif()
 
 if(ENABLE_PFRING)
     option(PFRING_LINK_STATIC "Link against a static version of pfring." ON)
@@ -209,13 +212,53 @@ add_executable(nDPId nDPId.c ${NDPID_PFRING_SRCS} ${CRYPTO_SRCS} nio.c utils.c)
 add_executable(nDPIsrvd nDPIsrvd.c ${CRYPTO_SRCS} nio.c utils.c)
 add_executable(nDPId-test nDPId-test.c ${NDPID_PFRING_SRCS} ${CRYPTO_SRCS})
 
+# build jemalloc static library
+if(ENABLE_JEMALLOC)
+    if (NOT CMAKE_GENERATOR MATCHES "^(Unix) Makefiles$")
+        message(FATAL_ERROR "Building jemalloc does currently only work with the Unix Makefile Generator")
+    endif()
+
+    set(JEMALLOC_DEFS "-DENABLE_JEMALLOC=1")
+    set(JEMALLOC_INCLUDE_DIR "${CMAKE_BINARY_DIR}/_deps/jemalloc/install/include")
+    set(JEMALLOC_LIB "${CMAKE_BINARY_DIR}/_deps/jemalloc/install/lib/libjemalloc.a")
+
+    include(ExternalProject)
+    ExternalProject_Add(
+        jemalloc_ext
+        GIT_REPOSITORY https://github.com/jemalloc/jemalloc.git
+        GIT_TAG 5daf1bf270a213d1551c97ad29042b3330240381
+        UPDATE_COMMAND ""
+        CONFIGURE_COMMAND ${CMAKE_COMMAND} -E chdir
+            ${CMAKE_BINARY_DIR}/_deps/jemalloc/src
+                sh -c "./autogen.sh && CC=${CMAKE_C_COMPILER} CXX=${CMAKE_CXX_COMPILER}
+                    ./configure --enable-silent-rules --disable-shared --enable-static --prefix=/ --disable-stats --disable-user-config"
+        BUILD_COMMAND $(MAKE)
+        INSTALL_COMMAND $(MAKE) install DESTDIR=${CMAKE_BINARY_DIR}/_deps/jemalloc/install
+        SOURCE_DIR ${CMAKE_BINARY_DIR}/_deps/jemalloc/src
+        BINARY_DIR ${CMAKE_BINARY_DIR}/_deps/jemalloc/src
+        INSTALL_DIR ${CMAKE_BINARY_DIR}/_deps/jemalloc/install
+        LOG_CONFIGURE ON
+        LOG_INSTALL ON
+        LOG_BUILD ON
+        LOG_OUTPUT_ON_FAILURE ON
+    )
+    ExternalProject_Get_Property(jemalloc_ext INSTALL_DIR)
+    message(STATUS "jemalloc enabled: ${JEMALLOC_LIB}")
+else()
+    message(STATUS "jemalloc not enabled")
+    set(JEMALLOC_DEFS "")
+    set(JEMALLOC_INCLUDE_DIR "")
+    set(JEMALLOC_LIB "")
+    add_custom_target(jemalloc_ext)
+endif()
+
 add_custom_target(umask_check)
 add_custom_command(
     TARGET umask_check
     PRE_BUILD
     COMMAND ${CMAKE_SOURCE_DIR}/scripts/umask-check.sh
 )
-add_dependencies(nDPId umask_check)
+add_dependencies(nDPId jemalloc_ext umask_check)
 
 add_custom_target(dist)
 add_custom_command(
@@ -300,6 +343,7 @@ if(BUILD_EXAMPLES)
     endif()
 endif()
 if(BUILD_NDPI)
+    set(NDPI_ADDITIONAL_ARGS "--with-nbpf-path=/nonexistant")
     if(NDPI_WITH_GCRYPT)
         message(STATUS "nDPI: Enable GCRYPT")
         set(NDPI_ADDITIONAL_ARGS "${NDPI_ADDITIONAL_ARGS} --with-local-libgcrypt")
@@ -474,9 +518,11 @@ endif()
 target_compile_options(nDPId PRIVATE "-pthread")
 target_compile_definitions(nDPId PRIVATE -D_GNU_SOURCE=1 -DPKG_VERSION=\"${PKG_VERSION}\" -DGIT_VERSION=\"${GIT_VERSION}\"
                                          ${NDPID_DEFS} ${EPOLL_DEFS} ${ZLIB_DEFS} ${PFRING_DEFS} ${OSSL_DEFS}
-                                         ${XCC_DEFS} ${MPROF_DEFS} ${LIBNDPI_DEFS})
-target_include_directories(nDPId PRIVATE "${STATIC_LIBNDPI_INC}" "${DEFAULT_NDPI_INCLUDE}" ${NDPID_DEPS_INC} ${PFRING_KERNEL_INC} ${PFRING_INC})
-target_link_libraries(nDPId "${STATIC_LIBNDPI_LIB}" "${STATIC_PFRING_LIB}" "${pkgcfg_lib_PCAP_pcap}" "${pkgcfg_lib_NDPI_ndpi}"
+                                         ${XCC_DEFS} ${MPROF_DEFS} ${LIBNDPI_DEFS} ${JEMALLOC_DEFS})
+target_include_directories(nDPId PRIVATE "${STATIC_LIBNDPI_INC}" "${DEFAULT_NDPI_INCLUDE}"
+                                         ${NDPID_DEPS_INC} ${PFRING_KERNEL_INC} ${PFRING_INC}
+                                         ${JEMALLOC_INCLUDE_DIR})
+target_link_libraries(nDPId "${STATIC_LIBNDPI_LIB}" "${JEMALLOC_LIB}" "${STATIC_PFRING_LIB}" "${pkgcfg_lib_PCAP_pcap}" "${pkgcfg_lib_NDPI_ndpi}"
                             "${pkgcfg_lib_PCRE_pcre2-8}" "${pkgcfg_lib_MAXMINDDB_maxminddb}" "${pkgcfg_lib_ZLIB_z}"
                             "${GCRYPT_LIBRARY}" "${GCRYPT_ERROR_LIBRARY}" "${PCAP_LIBRARY}" "${LIBM_LIB}" "${PF_RING_LIB}"
                             "${OSSL_LIBRARY}" "${DYNLDR}" "-pthread")
@@ -688,6 +734,9 @@ message(STATUS "ENABLE_SANITIZER.........: ${ENABLE_SANITIZER}")
 message(STATUS "ENABLE_SANITIZER_THREAD..: ${ENABLE_SANITIZER_THREAD}")
 message(STATUS "ENABLE_MEMORY_PROFILING..: ${ENABLE_MEMORY_PROFILING}")
 message(STATUS "ENABLE_ZLIB..............: ${ENABLE_ZLIB}")
+if(ENABLE_JEMALLOC)
+message(STATUS "JEMALLOC_LIB.............: ${JEMALLOC_LIB}")
+endif()
 message(STATUS "BUILD_NDPI...............: ${BUILD_NDPI}")
 message(STATUS "BUILD_EXAMPLES...........: ${BUILD_EXAMPLES}")
 message(STATUS "BUILD_RUST_EXAMPLES......: ${BUILD_RUST_EXAMPLES}")
