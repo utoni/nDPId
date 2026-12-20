@@ -3,6 +3,9 @@
 #user                   = nobody
 #group                  = nogroup
 
+# Collector connect to another nDPIsrvd
+#collector-connect      = 10.0.50.1:7000
+
 # Collector listener as UNIX socket
 #collector              = /run/nDPIsrvd/collector
 
