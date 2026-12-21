@@ -2,7 +2,7 @@
     "type": "object",
     "required": [
         "alias",
-        "source",
+        "process_id",
         "thread_id",
         "packet_id",
         "flow_event_id",
@@ -68,10 +68,14 @@
         "source": {
             "type": "string"
         },
+        "process_id": {
+            "type": "number",
+            "minimum": 0
+        },
         "thread_id": {
             "type": "number",
             "minimum": 0,
-            "maximum": 31
+            "maximum": 127
         },
         "packet_id": {
             "type": "number",

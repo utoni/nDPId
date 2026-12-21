@@ -1,7 +1,7 @@
 filebeat.inputs:
 - type: unix
   id: "NDPId-logs" # replace this index to your preference
-  max_message_size: 100MiB
+  max_message_size: 10MiB
   index: "index-name" # Replace this with your desired index name in Elasticsearch
   enabled: true
   path: "/var/run/nDPId.sock" # point nDPId to this Unix Socket (Collector)
@@ -25,4 +25,4 @@ filebeat.inputs:
      - rename:
            fields:
              - from: "source" # Prevents a conflict in Elasticsearch and renames the field
-                to: "Source_Interface" 
+                to: "Source_Interface"

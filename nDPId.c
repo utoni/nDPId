@@ -94,6 +94,10 @@
 #error "Invalid value for nDPId_MAX_READER_THREADS"
 #endif
 
+#if nDPId_MAX_INTERFACES <= 0
+#error "Invalid value for nDPId_MAX_INTERFACES"
+#endif
+
 #if nDPId_FLOW_SCAN_INTERVAL > nDPId_GENERIC_IDLE_TIME || nDPId_FLOW_SCAN_INTERVAL > nDPId_ICMP_IDLE_TIME ||           \
     nDPId_FLOW_SCAN_INTERVAL > nDPId_TCP_IDLE_TIME || nDPId_FLOW_SCAN_INTERVAL > nDPId_UDP_IDLE_TIME
 #error "Invalid value for nDPId_FLOW_SCAN_INTERVAL"
@@ -217,6 +221,7 @@ struct nDPId_flow_basic
     uint16_t vlan_id; // ETHERTYPE_VLAN: 802.1Q VLAN
     uint16_t src_port;
     uint16_t dst_port;
+    uint16_t if_array_index; // Index of the capture interface (see `struct nDPId_interface'), part of the flow key
     uint64_t last_pkt_time[FD_COUNT];
 };
 
@@ -299,13 +304,7 @@ _Static_assert(offsetof(struct nDPId_flow, flow_extended) == 0,
 
 struct nDPId_workflow
 {
-#ifdef ENABLE_PFRING
-    struct npfring npf;
-#endif
-    pcap_t * pcap_handle;
-
-    MT_VALUE(error_or_eof, uint8_t);
-    uint8_t is_pcap_file;
+    unsigned long long int process_id;
 
     uint16_t error_count;
 
@@ -355,8 +354,44 @@ struct nDPId_workflow
     struct ndpi_detection_module_struct * ndpi_struct;
 };
 
+struct nDPId_if_ip
+{
+    union nDPId_ip address;
+    union nDPId_ip netmask;
+    union nDPId_ip subnet;
+};
+
+struct nDPId_if_ip_list
+{
+    size_t size;
+    struct nDPId_if_ip * if_ips;
+};
+
+struct nDPId_interface
+{
+#ifdef ENABLE_PFRING
+    struct npfring npf;
+#endif
+    pcap_t * pcap_handle;
+    char * name; // Interface name or path to a pcap file
+    uint16_t thread_array_index;
+    uint16_t if_array_index;
+    int capture_fd; // fd for Event I/O (live capture only), -1 if not available
+    MT_VALUE(error_or_eof, uint8_t);
+    uint8_t is_pcap_file;
+    struct nDPId_if_ip_list ip4; // Interface addresses, required for `-I' and `-E'
+    struct nDPId_if_ip_list ip6;
+};
+
+struct nDPId_interface_list
+{
+    size_t size;
+    struct nDPId_interface * list;
+};
+
 struct nDPId_reader_thread
 {
+    struct nDPId_interface_list interfaces;
     struct nDPId_workflow * workflow;
     pthread_t thread;
     struct nio io;
@@ -365,7 +400,7 @@ struct nDPId_reader_thread
 #endif
     int collector_sockfd;
     int collector_sock_last_errno;
-    size_t array_index;
+    uint16_t array_index;
 };
 
 enum packet_event
@@ -493,17 +528,6 @@ static MT_VALUE(zlib_compression_diff, uint64_t) = MT_INIT(0);
 static MT_VALUE(zlib_compression_bytes, uint64_t) = MT_INIT(0);
 #endif
 
-struct nDPId_if_ip {
-    union nDPId_ip address;
-    union nDPId_ip netmask;
-    union nDPId_ip subnet;
-};
-
-struct nDPId_if_ip_list {
-    size_t size;
-    struct nDPId_if_ip * if_ips;
-};
-
 #ifdef ENABLE_CRYPTO
 static struct ncrypt_ctx ncrypt_ctx;
 #endif
@@ -511,8 +535,6 @@ static struct
 {
     /* options which are resolved automatically */
     struct nDPIsrvd_address parsed_collector_address;
-    struct nDPId_if_ip_list pcap_dev_ip4;
-    struct nDPId_if_ip_list pcap_dev_ip6;
     /* opts */
     struct cmdarg config_file;
     struct cmdarg pcap_file_or_interface;
@@ -823,6 +845,73 @@ static uint64_t timer_sub(uint64_t a, uint64_t b)
     return a - b;
 }
 
+static struct nDPId_interface * get_flow_interface(struct nDPId_reader_thread * const reader_thread,
+                                                   struct nDPId_flow_basic const * const flow_basic)
+{
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
+    _Static_assert(sizeof(flow_basic->if_array_index) <= sizeof(reader_thread->interfaces.size),
+                   "Size of the interface array index is larger"
+                   " than the interfaces array size.");
+    _Static_assert(sizeof(reader_thread->array_index) ==
+                   sizeof(reader_thread->interfaces.list[0].thread_array_index),
+                   "Size of the reader thread array index is not equeal"
+                   " than the interfaces array index size.");
+#endif
+
+    return &reader_thread->interfaces.list[flow_basic->if_array_index];
+}
+
+static struct nDPId_reader_thread * get_reader_thread(struct nDPId_interface const * const nif)
+{
+    return &reader_threads[nif->thread_array_index];
+}
+
+static int get_interface_datalink(struct nDPId_interface * const nif)
+{
+    if (nif == NULL)
+    {
+        return -1;
+    }
+
+#ifdef ENABLE_PFRING
+    if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
+    {
+        return npfring_datalink(&nif->npf);
+    }
+#endif
+
+    return (nif->pcap_handle != NULL ? pcap_datalink(nif->pcap_handle) : -1);
+}
+
+static void set_interface_error_or_eof(struct nDPId_interface * const nif)
+{
+    if (MT_GET_AND_ADD(nif->error_or_eof, 0) == 0)
+    {
+        MT_GET_AND_ADD(nif->error_or_eof, 1);
+    }
+}
+
+static void set_all_interfaces_error_or_eof(struct nDPId_reader_thread * const reader_thread)
+{
+    for (size_t i = 0; i < reader_thread->interfaces.size; ++i)
+    {
+        set_interface_error_or_eof(&reader_thread->interfaces.list[i]);
+    }
+}
+
+static int reader_thread_error_or_eof(struct nDPId_reader_thread * const reader_thread)
+{
+    for (size_t i = 0; i < reader_thread->interfaces.size; ++i)
+    {
+        if (MT_GET_AND_ADD(reader_thread->interfaces.list[i].error_or_eof, 0) == 0)
+        {
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
 #ifdef ENABLE_ZLIB
 #define ZLIB_ERROR_COMPRESSED_SIZE (-7)
 #define ZLIB_ERROR_SIZE (-8)
@@ -1095,17 +1184,18 @@ static int is_ip_in_subnet(union nDPId_ip const * const cmp_ip,
     return 0;
 }
 
-static int is_ip_in_if_subnet(union nDPId_ip const * const cmp_ip,
+static int is_ip_in_if_subnet(struct nDPId_interface const * const nif,
+                              union nDPId_ip const * const cmp_ip,
                               enum nDPId_l3_type const type)
 {
     struct nDPId_if_ip_list const * ip_list = NULL;
 
     switch (type) {
         case L3_IP:
-            ip_list = &nDPId_options.pcap_dev_ip4;
+            ip_list = &nif->ip4;
             break;
         case L3_IP6:
-            ip_list = &nDPId_options.pcap_dev_ip6;
+            ip_list = &nif->ip6;
             break;
     }
     if (ip_list == NULL) {
@@ -1149,18 +1239,21 @@ static void get_ip6_from_sockaddr(struct sockaddr_in6 const * const saddr, union
     }
 }
 
-static void get_ip_address_and_netmask(struct ifaddrs const * const ifaddr, struct nDPId_if_ip * const if_ip)
+static void get_ip_address_and_netmask(struct ifaddrs const * const ifaddr,
+                                       struct nDPId_if_ip * const if_ip,
+                                       char const * const ifname,
+                                       int verbose)
 {
-    enum nDPId_l3_type l3_type = (ifaddr->ifa_addr->sa_family == AF_INET ? L3_IP : L3_IP6);
-
     if (ifaddr->ifa_addr == NULL) {
-        logger(1, "Expected IP address, but none found: -E and -I will not work!");
+        logger_early(1, "%s: Expected IP address, but none found: -E and -I will not work!", ifname);
         return;
     }
     if (ifaddr->ifa_netmask == NULL) {
-        logger(1, "Expected IP netmask, but none found: -E and -I will not work!");
+        logger_early(1, "%s: Expected IP netmask, but none found: -E and -I will not work!", ifname);
         return;
     }
+
+    enum nDPId_l3_type l3_type = (ifaddr->ifa_addr->sa_family == AF_INET ? L3_IP : L3_IP6);
 
     if (l3_type == L3_IP6) {
         get_ip6_from_sockaddr((struct sockaddr_in6 *)ifaddr->ifa_netmask, &if_ip->netmask);
@@ -1171,6 +1264,10 @@ static void get_ip_address_and_netmask(struct ifaddrs const * const ifaddr, stru
     }
     ip_netmask_to_subnet(&if_ip->address, &if_ip->netmask, &if_ip->subnet, l3_type);
 
+    if (verbose == 0) {
+        return;
+    }
+
     char addr[INET6_ADDRSTRLEN];
     char netm[INET6_ADDRSTRLEN];
     char subn[INET6_ADDRSTRLEN];
@@ -1178,9 +1275,9 @@ static void get_ip_address_and_netmask(struct ifaddrs const * const ifaddr, stru
         void const * saddr = if_ip->address.v6.ip;
         void const * snetm = if_ip->netmask.v6.ip;
         void const * ssubn = if_ip->subnet.v6.ip;
-        logger(0,
+        logger_early(0,
                "%s IPv6 address netmask subnet: %s %s %s",
-               GET_CMDARG_STR(nDPId_options.pcap_file_or_interface),
+               ifname,
                inet_ntop(AF_INET6, saddr, addr, sizeof(addr)),
                inet_ntop(AF_INET6, snetm, netm, sizeof(netm)),
                inet_ntop(AF_INET6, ssubn, subn, sizeof(subn)));
@@ -1188,17 +1285,18 @@ static void get_ip_address_and_netmask(struct ifaddrs const * const ifaddr, stru
         void const * saddr = &if_ip->address.v4.ip;
         void const * snetm = &if_ip->netmask.v4.ip;
         void const * ssubn = &if_ip->subnet.v4.ip;
-        logger(0,
+        logger_early(0,
                "%s IPv4 address netmask subnet: %s %s %s",
-               GET_CMDARG_STR(nDPId_options.pcap_file_or_interface),
+               ifname,
                inet_ntop(AF_INET, saddr, addr, sizeof(addr)),
                inet_ntop(AF_INET, snetm, netm, sizeof(netm)),
                inet_ntop(AF_INET, ssubn, subn, sizeof(subn)));
     }
 }
 
-static int get_ip_netmask_from_pcap_dev(char const * const pcap_dev)
+static int get_ip_netmask_from_pcap_dev(struct nDPId_interface * const nif)
 {
+    char const * const pcap_dev = nif->name;
     int retval = 0;
     int found_dev = 0;
     int ip4_interface_avail = 0;
@@ -1242,24 +1340,20 @@ static int get_ip_netmask_from_pcap_dev(char const * const pcap_dev)
     }
 
     if (ip4_addresses > 0) {
-        nDPId_options.pcap_dev_ip4.size = ip4_addresses;
-        nDPId_options.pcap_dev_ip4.if_ips = (struct nDPId_if_ip *)ndpi_calloc(
-            ip4_addresses, sizeof(*nDPId_options.pcap_dev_ip4.if_ips)
-        );
-        if (nDPId_options.pcap_dev_ip4.if_ips == NULL) {
+        nif->ip4.if_ips = (struct nDPId_if_ip *)ndpi_calloc(ip4_addresses, sizeof(*nif->ip4.if_ips));
+        if (nif->ip4.if_ips == NULL) {
             freeifaddrs(ifaddrs);
             return 1;
         }
+        nif->ip4.size = ip4_addresses;
     }
     if (ip6_addresses > 0) {
-        nDPId_options.pcap_dev_ip6.size = ip6_addresses;
-        nDPId_options.pcap_dev_ip6.if_ips = (struct nDPId_if_ip *)ndpi_calloc(
-            ip6_addresses, sizeof(*nDPId_options.pcap_dev_ip6.if_ips)
-        );
-        if (nDPId_options.pcap_dev_ip6.if_ips == NULL) {
+        nif->ip6.if_ips = (struct nDPId_if_ip *)ndpi_calloc(ip6_addresses, sizeof(*nif->ip6.if_ips));
+        if (nif->ip6.if_ips == NULL) {
             freeifaddrs(ifaddrs);
             return 1;
         }
+        nif->ip6.size = ip6_addresses;
     }
 
     ip4_addresses = 0;
@@ -1277,14 +1371,18 @@ static int get_ip_netmask_from_pcap_dev(char const * const pcap_dev)
             switch (ifa->ifa_addr->sa_family)
             {
                 case AF_INET:
-                    get_ip_address_and_netmask(ifa,
-                        &nDPId_options.pcap_dev_ip4.if_ips[ip4_addresses++]);
-                    ip4_interface_avail = 1;
+                    if (ip4_addresses < nif->ip4.size) {
+                        get_ip_address_and_netmask(ifa, &nif->ip4.if_ips[ip4_addresses++], pcap_dev,
+                                                   (nif->thread_array_index == 0 ? 1 : 0));
+                        ip4_interface_avail = 1;
+                    }
                     break;
                 case AF_INET6:
-                    get_ip_address_and_netmask(ifa,
-                        &nDPId_options.pcap_dev_ip6.if_ips[ip6_addresses++]);
-                    ip6_interface_avail = 1;
+                    if (ip6_addresses < nif->ip6.size) {
+                        get_ip_address_and_netmask(ifa, &nif->ip6.if_ips[ip6_addresses++], pcap_dev,
+                                                   (nif->thread_array_index == 0 ? 1 : 0));
+                        ip6_interface_avail = 1;
+                    }
                     break;
                 default:
                     break;
@@ -1601,9 +1699,8 @@ static int libnDPI_parsed_config_line(
     return 1;
 }
 
-static struct nDPId_workflow * init_workflow(char const * const file_or_device)
+static struct nDPId_workflow * init_workflow(void)
 {
-    char pcap_error_buffer[PCAP_ERRBUF_SIZE];
     struct nDPId_workflow * workflow;
 
     workflow = (struct nDPId_workflow *)ndpi_calloc(1, sizeof(*workflow));
@@ -1611,96 +1708,6 @@ static struct nDPId_workflow * init_workflow(char const * const file_or_device)
     {
         return NULL;
     }
-
-    MT_INIT2(workflow->error_or_eof, 0);
-
-#ifdef ENABLE_PFRING
-    if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
-    {
-        errno = 0;
-
-        if (npfring_init(file_or_device, PFRING_BUFFER_SIZE, &workflow->npf) != 0)
-        {
-            logger_early(1, "PF_RING open device %s failed: %s", file_or_device, strerror(errno));
-            free_workflow(&workflow);
-            return NULL;
-        }
-
-        if (IS_CMDARG_SET(nDPId_options.bpf_str) != 0)
-        {
-            if (npfring_set_bpf(&workflow->npf, GET_CMDARG_STR(nDPId_options.bpf_str)) != 0)
-            {
-                logger_early(1, "%s", "PF_RING set bpf filter failed");
-                free_workflow(&workflow);
-                return NULL;
-            }
-        }
-    }
-    else
-#endif
-    {
-        struct stat st;
-        if (stat(file_or_device, &st) != 0 || !S_ISREG(st.st_mode))
-        {
-            workflow->pcap_handle = pcap_open_live(file_or_device, 65535, 1, 250, pcap_error_buffer);
-        }
-        else
-        {
-            workflow->pcap_handle =
-                pcap_open_offline_with_tstamp_precision(file_or_device, PCAP_TSTAMP_PRECISION_MICRO, pcap_error_buffer);
-            workflow->is_pcap_file = 1;
-        }
-
-        if (workflow->pcap_handle == NULL)
-        {
-            logger_early(1,
-                         (workflow->is_pcap_file == 0 ? "pcap_open_live: %.*s"
-                                                      : "pcap_open_offline_with_tstamp_precision: %.*s"),
-                         (int)PCAP_ERRBUF_SIZE,
-                         pcap_error_buffer);
-            free_workflow(&workflow);
-            return NULL;
-        }
-
-        if (workflow->is_pcap_file == 0 && pcap_setnonblock(workflow->pcap_handle, 1, pcap_error_buffer) == PCAP_ERROR)
-        {
-            logger_early(1, "pcap_setnonblock: %.*s", (int)PCAP_ERRBUF_SIZE, pcap_error_buffer);
-            free_workflow(&workflow);
-            return NULL;
-        }
-
-        if (IS_CMDARG_SET(nDPId_options.bpf_str) != 0)
-        {
-            struct bpf_program fp;
-            if (pcap_compile(
-                    workflow->pcap_handle, &fp, GET_CMDARG_STR(nDPId_options.bpf_str), 1, PCAP_NETMASK_UNKNOWN) != 0)
-            {
-                logger_early(1, "pcap_compile: %s", pcap_geterr(workflow->pcap_handle));
-                free_workflow(&workflow);
-                return NULL;
-            }
-            if (pcap_setfilter(workflow->pcap_handle, &fp) != 0)
-            {
-                logger_early(1, "pcap_setfilter: %s", pcap_geterr(workflow->pcap_handle));
-                free_workflow(&workflow);
-                pcap_freecode(&fp);
-                return NULL;
-            }
-            pcap_freecode(&fp);
-        }
-    }
-
-#ifdef ENABLE_PFRING
-    if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
-    {
-        if (npfring_enable(&workflow->npf) != 0)
-        {
-            logger_early(1, "%s", "Could not enable PF_RING");
-            free_workflow(&workflow);
-            return NULL;
-        }
-    }
-#endif
 
     workflow->ndpi_struct = ndpi_init_detection_module(global_context, NDPI_LICENSE_NOT_FOR_PROFIT_LGPL);
     if (workflow->ndpi_struct == NULL)
@@ -1925,6 +1932,45 @@ static void ndpi_flow_info_free(void * const node)
     ndpi_free(flow_basic);
 }
 
+static void free_interface(struct nDPId_interface * const nif)
+{
+#ifdef ENABLE_PFRING
+    if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
+    {
+        npfring_close(&nif->npf);
+    }
+#endif
+
+    if (nif->pcap_handle != NULL)
+    {
+        pcap_close(nif->pcap_handle);
+        nif->pcap_handle = NULL;
+    }
+    nif->capture_fd = -1;
+
+    ndpi_free(nif->ip4.if_ips);
+    nif->ip4.if_ips = NULL;
+    nif->ip4.size = 0;
+    ndpi_free(nif->ip6.if_ips);
+    nif->ip6.if_ips = NULL;
+    nif->ip6.size = 0;
+
+    ndpi_free(nif->name);
+    nif->name = NULL;
+}
+
+static void free_all_interfaces(struct nDPId_reader_thread * const reader_thread)
+{
+    for (size_t i = 0; i < reader_thread->interfaces.size; ++i)
+    {
+        free_interface(&reader_thread->interfaces.list[i]);
+    }
+
+    ndpi_free(reader_thread->interfaces.list);
+    reader_thread->interfaces.list = NULL;
+    reader_thread->interfaces.size = 0;
+}
+
 static void free_workflow(struct nDPId_workflow ** const workflow)
 {
     struct nDPId_workflow * const w = *workflow;
@@ -1932,19 +1978,6 @@ static void free_workflow(struct nDPId_workflow ** const workflow)
     if (w == NULL)
     {
         return;
-    }
-
-#ifdef ENABLE_PFRING
-    if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
-    {
-        npfring_close(&w->npf);
-    }
-#endif
-
-    if (w->pcap_handle != NULL)
-    {
-        pcap_close(w->pcap_handle);
-        w->pcap_handle = NULL;
     }
 
     if (w->ndpi_struct != NULL)
@@ -1988,6 +2021,234 @@ static char * get_default_pcapdev(char * errbuf)
     return ifname;
 }
 
+static int is_pcap_file(char const * const file_or_device)
+{
+    struct stat st;
+
+    return (stat(file_or_device, &st) == 0 && S_ISREG(st.st_mode));
+}
+
+static int init_interface(char const * const file_or_device,
+                          struct nDPId_interface * const nif)
+{
+    char pcap_error_buffer[PCAP_ERRBUF_SIZE];
+    size_t const name_len = strlen(file_or_device);
+
+    MT_INIT2(nif->error_or_eof, 0);
+    nif->capture_fd = -1;
+    nif->is_pcap_file = (is_pcap_file(file_or_device) != 0 ? 1 : 0);
+
+    nif->name = (char *)ndpi_malloc(name_len + 1);
+    if (nif->name == NULL)
+    {
+        logger_early(1, "Could not allocate %zu bytes for interface name", name_len + 1);
+        return 1;
+    }
+    memcpy(nif->name, file_or_device, name_len + 1);
+
+    if (nif->is_pcap_file == 0)
+    {
+        /* Required for `-I' / `-E': every interface has its own set of IP addresses / subnets. */
+        errno = 0;
+        if (get_ip_netmask_from_pcap_dev(nif) != 0)
+        {
+            if (errno != 0)
+            {
+                logger_early(1, "Could not get netmask for pcap device %s: %s", nif->name, strerror(errno));
+            }
+            else
+            {
+                logger_early(1, "Unexpected error while retrieving netmask for pcap device %s", nif->name);
+            }
+            return 1;
+        }
+    }
+
+#ifdef ENABLE_PFRING
+    if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
+    {
+        if (nif->is_pcap_file != 0)
+        {
+            logger_early(1, "PF_RING can not read packets from file %s", nif->name);
+            return 1;
+        }
+
+        errno = 0;
+        if (npfring_init(nif->name, PFRING_BUFFER_SIZE, &nif->npf) != 0)
+        {
+            logger_early(1, "PF_RING open device %s failed: %s", nif->name, strerror(errno));
+            return 1;
+        }
+
+        if (IS_CMDARG_SET(nDPId_options.bpf_str) != 0)
+        {
+            if (npfring_set_bpf(&nif->npf, GET_CMDARG_STR(nDPId_options.bpf_str)) != 0)
+            {
+                logger_early(1, "PF_RING set bpf filter for device %s failed", nif->name);
+                return 1;
+            }
+        }
+
+        if (npfring_enable(&nif->npf) != 0)
+        {
+            logger_early(1, "Could not enable PF_RING for device %s", nif->name);
+            return 1;
+        }
+    }
+    else
+#endif
+    {
+        if (nif->is_pcap_file == 0)
+        {
+            nif->pcap_handle = pcap_open_live(nif->name, 65535, 1, 250, pcap_error_buffer);
+        }
+        else
+        {
+            nif->pcap_handle =
+                pcap_open_offline_with_tstamp_precision(nif->name, PCAP_TSTAMP_PRECISION_MICRO, pcap_error_buffer);
+        }
+
+        if (nif->pcap_handle == NULL)
+        {
+            logger_early(1,
+                         (nif->is_pcap_file == 0 ? "pcap_open_live: %.*s"
+                                                 : "pcap_open_offline_with_tstamp_precision: %.*s"),
+                         (int)PCAP_ERRBUF_SIZE,
+                         pcap_error_buffer);
+            return 1;
+        }
+
+        if (nif->is_pcap_file == 0 && pcap_setnonblock(nif->pcap_handle, 1, pcap_error_buffer) == PCAP_ERROR)
+        {
+            logger_early(1, "pcap_setnonblock: %.*s", (int)PCAP_ERRBUF_SIZE, pcap_error_buffer);
+            return 1;
+        }
+
+        if (IS_CMDARG_SET(nDPId_options.bpf_str) != 0)
+        {
+            struct bpf_program fp;
+            if (pcap_compile(
+                    nif->pcap_handle, &fp, GET_CMDARG_STR(nDPId_options.bpf_str), 1, PCAP_NETMASK_UNKNOWN) != 0)
+            {
+                logger_early(1, "pcap_compile (%s): %s", nif->name, pcap_geterr(nif->pcap_handle));
+                return 1;
+            }
+            if (pcap_setfilter(nif->pcap_handle, &fp) != 0)
+            {
+                logger_early(1, "pcap_setfilter (%s): %s", nif->name, pcap_geterr(nif->pcap_handle));
+                pcap_freecode(&fp);
+                return 1;
+            }
+            pcap_freecode(&fp);
+        }
+    }
+
+    return 0;
+}
+
+static int init_all_interfaces(struct nDPId_reader_thread * const reader_thread)
+{
+    char const * const ifnames = GET_CMDARG_STR(nDPId_options.pcap_file_or_interface);
+    char * ifnames_copy;
+    char * saveptr = NULL;
+    char * token;
+    size_t count = 0;
+    size_t file_count = 0;
+    int retval = 0;
+
+    if (ifnames == NULL) {
+        return 1;
+    }
+
+    reader_thread->interfaces.list = NULL;
+    reader_thread->interfaces.size = 0;
+
+    for (char const * p = ifnames; *p != '\0';)
+    {
+        size_t const len = strcspn(p, ",");
+        if (len > 0) {
+            count++;
+        }
+        p += len;
+        if (*p == ',') {
+            p++;
+        }
+    }
+
+    if (count == 0) {
+        logger_early(1, "No interface or pcap file found in `%s'", ifnames);
+        return 1;
+    }
+    if (count > nDPId_MAX_INTERFACES) {
+        logger_early(1, "Too many interfaces: %zu > %u", count, nDPId_MAX_INTERFACES);
+        return 1;
+    }
+
+    reader_thread->interfaces.list = (struct nDPId_interface *)ndpi_calloc(
+        count,
+        sizeof(*reader_thread->interfaces.list)
+    );
+    if (reader_thread->interfaces.list == NULL) {
+        return 1;
+    }
+    for (size_t i = 0; i < count; ++i)
+    {
+        reader_thread->interfaces.list[i].capture_fd = -1;
+    }
+
+    ifnames_copy = (char *)ndpi_malloc(strlen(ifnames) + 1);
+    if (ifnames_copy == NULL) {
+        return 1;
+    }
+    memcpy(ifnames_copy, ifnames, strlen(ifnames) + 1);
+
+    for (token = strtok_r(ifnames_copy, ",", &saveptr); token != NULL; token = strtok_r(NULL, ",", &saveptr))
+    {
+        size_t const i = reader_thread->interfaces.size;
+
+        for (size_t j = 0; j < i; ++j)
+        {
+            if (strcmp(reader_thread->interfaces.list[j].name, token) == 0)
+            {
+                logger_early(1, "Interface/File `%s' was specified more than once", token);
+                retval = 1;
+                break;
+            }
+        }
+        if (retval != 0) {
+            break;
+        }
+
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
+        _Static_assert(sizeof(reader_thread->interfaces.list[i].thread_array_index) ==
+                       sizeof(reader_thread->interfaces.list[i].if_array_index),
+                       "Size of the interface array index is not equal"
+                       " the size of the thread array index.");
+#endif
+        reader_thread->interfaces.list[i].thread_array_index = reader_thread->array_index;
+        reader_thread->interfaces.list[i].if_array_index = (uint16_t)i;
+        reader_thread->interfaces.size++;
+        if (init_interface(token, &reader_thread->interfaces.list[i]) != 0)
+        {
+            retval = 1;
+            break;
+        }
+        if (reader_thread->interfaces.list[i].is_pcap_file != 0)
+        {
+            file_count++;
+        }
+    }
+    ndpi_free(ifnames_copy);
+
+    if (retval == 0 && file_count != 0 && file_count != reader_thread->interfaces.size)
+    {
+        logger_early(1, "%s", "Mixing pcap files and network interfaces is not supported");
+        retval = 1;
+    }
+
+    return retval;
+}
+
 static int setup_reader_threads(void)
 {
     char pcap_error_buffer[PCAP_ERRBUF_SIZE];
@@ -2012,37 +2273,21 @@ static int setup_reader_threads(void)
                      GET_CMDARG_STR(nDPId_options.pcap_file_or_interface));
     }
 
-    struct stat st;
-    if (stat(GET_CMDARG_STR(nDPId_options.pcap_file_or_interface), &st) != 0 || !S_ISREG(st.st_mode))
-    {
-        errno = 0;
-        if (get_ip_netmask_from_pcap_dev(GET_CMDARG_STR(nDPId_options.pcap_file_or_interface)) != 0)
-        {
-            if (errno != 0)
-            {
-                logger_early(1,
-                             "Could not get netmask for pcap device %s: %s",
-                             GET_CMDARG_STR(nDPId_options.pcap_file_or_interface),
-                             strerror(errno));
-            }
-            else
-            {
-                logger_early(1,
-                             "Unexpected error while retrieving netmask for pcap device %s",
-                             GET_CMDARG_STR(nDPId_options.pcap_file_or_interface));
-            }
-            return 1;
-        }
-    }
-
     for (unsigned long long int i = 0; i < GET_CMDARG_ULL(nDPId_options.reader_thread_count); ++i)
     {
-        reader_threads[i].workflow = init_workflow(GET_CMDARG_STR(nDPId_options.pcap_file_or_interface));
+        reader_threads[i].array_index = i;
+        reader_threads[i].workflow = init_workflow();
         if (reader_threads[i].workflow == NULL)
         {
             return 1;
         }
         nio_init(&reader_threads[i].io);
+        if (init_all_interfaces(&reader_threads[i]) != 0)
+        {
+            free_all_interfaces(&reader_threads[i]);
+            free_workflow(&reader_threads[i].workflow);
+            return 1;
+        }
     }
 
     return 0;
@@ -2271,6 +2516,16 @@ static int ndpi_workflow_node_cmp(void const * const A, void const * const B)
         return -1;
     }
     else if (flow_basic_a->vlan_id > flow_basic_b->vlan_id)
+    {
+        return 1;
+    }
+
+    /* Same 5-tuple seen on a different interface means it is an independent flow. */
+    if (flow_basic_a->if_array_index < flow_basic_b->if_array_index)
+    {
+        return -1;
+    }
+    else if (flow_basic_a->if_array_index > flow_basic_b->if_array_index)
     {
         return 1;
     }
@@ -2517,18 +2772,22 @@ static void jsonize_l3_l4(struct nDPId_workflow * const workflow, struct nDPId_f
     }
 }
 
-static void jsonize_basic(struct nDPId_reader_thread * const reader_thread, int serialize_thread_id)
+static void jsonize_basic(struct nDPId_reader_thread * const reader_thread,
+                          int serialize_thread_id,
+                          struct nDPId_interface const * const nif)
 {
     struct nDPId_workflow * const workflow = reader_thread->workflow;
 
+    ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "process_id", reader_thread->workflow->process_id);
     if (serialize_thread_id != 0)
     {
         ndpi_serialize_string_int32(&workflow->ndpi_serializer, "thread_id", reader_thread->array_index);
     }
-    ndpi_serialize_string_uint32(&workflow->ndpi_serializer, "packet_id", workflow->packets_captured);
-    ndpi_serialize_string_string(&workflow->ndpi_serializer,
-                                 "source",
-                                 GET_CMDARG_STR(nDPId_options.pcap_file_or_interface));
+    ndpi_serialize_string_uint32(&workflow->ndpi_serializer,
+                                 "packet_id", workflow->packets_captured);
+    if (nif != NULL) {
+        ndpi_serialize_string_string(&workflow->ndpi_serializer, "source", nif->name);
+    }
     ndpi_serialize_string_string(&workflow->ndpi_serializer, "alias", GET_CMDARG_STR(nDPId_options.instance_alias));
     if (IS_CMDARG_SET(nDPId_options.instance_uuid) != 0)
     {
@@ -2536,7 +2795,8 @@ static void jsonize_basic(struct nDPId_reader_thread * const reader_thread, int 
     }
 }
 
-static void jsonize_daemon(struct nDPId_reader_thread * const reader_thread, enum daemon_event event)
+static void jsonize_daemon(struct nDPId_reader_thread * const reader_thread,
+                           enum daemon_event event)
 {
     char const ev[] = "daemon_event_name";
     struct nDPId_workflow * const workflow = reader_thread->workflow;
@@ -2556,7 +2816,7 @@ static void jsonize_daemon(struct nDPId_reader_thread * const reader_thread, enu
         ndpi_serialize_string_string(&workflow->ndpi_serializer, ev, daemon_event_name_table[DAEMON_EVENT_INVALID]);
     }
 
-    jsonize_basic(reader_thread, 1);
+    jsonize_basic(reader_thread, 1, NULL);
 #ifndef NO_MAIN
 #ifndef PKG_VERSION
     ndpi_serialize_string_string(&workflow->ndpi_serializer, "version", "unknown");
@@ -2625,28 +2885,29 @@ static void jsonize_daemon(struct nDPId_reader_thread * const reader_thread, enu
 #ifdef ENABLE_PFRING
             {
                 int rc;
-                struct npfring_stats stats = {};
+                struct npfring_stats pf_stats = {};
 
                 if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
                 {
-                    if ((rc = npfring_stats(&workflow->npf, &stats)) != 0)
+                    for (size_t i = 0; i < reader_thread->interfaces.size; ++i)
                     {
-                        logger(1, "[%8llu] PF_RING stats returned: %d", reader_thread->workflow->packets_processed, rc);
+                        struct nDPId_interface * const nif = &reader_thread->interfaces.list[i];
+                        struct npfring_stats tmp_stats = {};
+                        if ((rc = npfring_stats(&nif->npf, &tmp_stats)) != 0)
+                        {
+                            logger(1, "[%8llu] PF_RING stats for `%s' returned: %d", workflow->packets_processed, nif->name, rc);
+                        }
+                        pf_stats.recv += tmp_stats.recv;
+                        pf_stats.drop += tmp_stats.drop;
+                        pf_stats.shunt += tmp_stats.shunt;
                     }
-                    ndpi_serialize_string_boolean(&workflow->ndpi_serializer, "pfring_active", 0);
-                    ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "pfring_recv", 0);
-                    ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "pfring_drop", 0);
-                    ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "pfring_shunt", 0);
                 }
-                else
-                {
-                    ndpi_serialize_string_boolean(&workflow->ndpi_serializer,
-                                                  "pfring_active",
-                                                  GET_CMDARG_BOOL(nDPId_options.use_pfring));
-                    ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "pfring_recv", stats.recv);
-                    ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "pfring_drop", stats.drop);
-                    ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "pfring_shunt", stats.shunt);
-                }
+                ndpi_serialize_string_boolean(&workflow->ndpi_serializer,
+                                              "pfring_active",
+                                              GET_CMDARG_BOOL(nDPId_options.use_pfring));
+                ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "pfring_recv", pf_stats.recv);
+                ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "pfring_drop", pf_stats.drop);
+                ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "pfring_shunt", pf_stats.shunt);
             }
 #else
             ndpi_serialize_string_boolean(&workflow->ndpi_serializer, "pfring_active", 0);
@@ -2672,14 +2933,16 @@ static void jsonize_daemon(struct nDPId_reader_thread * const reader_thread, enu
             ndpi_serialize_string_uint64(&workflow->ndpi_serializer,
                                          "total-detection-updates",
                                          workflow->total_flow_detection_updates);
-            ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "total-updates", workflow->total_flow_updates);
+            ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "total-updates",
+                                         workflow->total_flow_updates);
             ndpi_serialize_string_uint64(&workflow->ndpi_serializer,
                                          "current-active-flows",
                                          workflow->cur_active_flows);
             ndpi_serialize_string_uint64(&workflow->ndpi_serializer,
                                          "total-active-flows",
                                          workflow->total_active_flows);
-            ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "total-idle-flows", workflow->total_idle_flows);
+            ndpi_serialize_string_uint64(&workflow->ndpi_serializer, "total-idle-flows",
+                                         workflow->total_idle_flows);
 #if defined(ENABLE_ZLIB) && !defined(NO_MAIN)
             /* Compression diff's may very from run to run. Due to this, `nDPId-test' would be inconsistent. */
             ndpi_serialize_string_uint64(&workflow->ndpi_serializer,
@@ -2866,7 +3129,7 @@ static void send_to_collector(struct nDPId_reader_thread * const reader_thread,
     if (s_ret < 0 || s_ret >= (int)sizeof(newline_json_msg))
     {
         logger(1,
-               "[%8llu, %zu] JSON buffer prepare failed: snprintf returned %d, buffer size %zu",
+               "[%8llu, %u] JSON buffer prepare failed: snprintf returned %d, buffer size %zu",
                workflow->packets_captured,
                reader_thread->array_index,
                s_ret,
@@ -2874,7 +3137,7 @@ static void send_to_collector(struct nDPId_reader_thread * const reader_thread,
         if (s_ret >= (int)sizeof(newline_json_msg))
         {
             logger(1,
-                   "[%8llu, %zu] JSON message: %.*s...",
+                   "[%8llu, %u] JSON message: %.*s...",
                    workflow->packets_captured,
                    reader_thread->array_index,
                    ndpi_min(512, NETWORK_BUFFER_MAX_SIZE),
@@ -2890,7 +3153,7 @@ static void send_to_collector(struct nDPId_reader_thread * const reader_thread,
         if (connect_to_collector(reader_thread) == 0)
         {
             logger(1,
-                   "[%8llu, %zu] Reconnected to Collector at %s",
+                   "[%8llu, %u] Reconnected to Collector at %s",
                    workflow->packets_captured,
                    reader_thread->array_index,
                    GET_CMDARG_STR(nDPId_options.collector_address));
@@ -2901,7 +3164,7 @@ static void send_to_collector(struct nDPId_reader_thread * const reader_thread,
             if (saved_errno != reader_thread->collector_sock_last_errno)
             {
                 logger(1,
-                       "[%8llu, %zu] Could not reconnect to Collector at %s, will try again later. Error: %s",
+                       "[%8llu, %u] Could not reconnect to Collector at %s, will try again later. Error: %s",
                        workflow->packets_captured,
                        reader_thread->array_index,
                        GET_CMDARG_STR(nDPId_options.collector_address),
@@ -2929,7 +3192,7 @@ static void send_to_collector(struct nDPId_reader_thread * const reader_thread,
                         break;
                     default:
                         logger(1,
-                               "[%8llu, %zu] TLS connection failed with: %s",
+                               "[%8llu, %u] TLS connection failed with: %s",
                                workflow->packets_captured,
                                reader_thread->array_index,
                                ncrypt_last_strerror(&reader_thread->ncrypt_entity));
@@ -2960,7 +3223,7 @@ static void send_to_collector(struct nDPId_reader_thread * const reader_thread,
             int ncrypt_error = ncrypt_last_error(&reader_thread->ncrypt_entity);
             if (ncrypt_error != NCRYPT_WANT_WRITE)
             {
-                logger(1, "[%8llu, %zu] Send data to TLS Collector failed: %s (%s)",
+                logger(1, "[%8llu, %u] Send data to TLS Collector failed: %s (%s)",
                        workflow->packets_captured, reader_thread->array_index,
                        ncrypt_strerror(ncrypt_error),
                        (saved_errno == 0 ? "TLS Error" : strerror(saved_errno)));
@@ -2984,7 +3247,7 @@ static void send_to_collector(struct nDPId_reader_thread * const reader_thread,
         if (saved_errno == EPIPE || written == 0)
         {
             logger(1,
-                   "[%8llu, %zu] Lost connection to Collector",
+                   "[%8llu, %u] Lost connection to Collector",
                    workflow->packets_captured,
                    reader_thread->array_index);
         }
@@ -3006,7 +3269,7 @@ static void send_to_collector(struct nDPId_reader_thread * const reader_thread,
                     written = ncrypt_write(&reader_thread->ncrypt_entity, newline_json_msg + pos, s_ret - pos);
                     saved_errno = errno;
                     if (written < 0) {
-                        logger(1, "[%8llu, %zu] Send data (blocking I/O) to TLS Collector failed: %s (%s)",
+                        logger(1, "[%8llu, %u] Send data (blocking I/O) to TLS Collector failed: %s (%s)",
                                workflow->packets_captured, reader_thread->array_index,
                                ncrypt_last_strerror(&reader_thread->ncrypt_entity),
                                (saved_errno == 0 ? "TLS Error" : strerror(saved_errno)));
@@ -3022,7 +3285,7 @@ static void send_to_collector(struct nDPId_reader_thread * const reader_thread,
                     saved_errno = errno;
                     if (written < 0) {
                         logger(1,
-                               "[%8llu, %zu] Send data (blocking I/O) to Collector at %s failed: %s",
+                               "[%8llu, %u] Send data (blocking I/O) to Collector at %s failed: %s",
                                workflow->packets_captured,
                                reader_thread->array_index,
                                GET_CMDARG_STR(nDPId_options.collector_address),
@@ -3037,7 +3300,7 @@ static void send_to_collector(struct nDPId_reader_thread * const reader_thread,
                 if (saved_errno == EPIPE || written == 0)
                 {
                     logger(1,
-                           "[%8llu, %zu] Lost connection (blocking I/O) to Collector",
+                           "[%8llu, %u] Lost connection (blocking I/O) to Collector",
                            workflow->packets_captured,
                            reader_thread->array_index);
                     reader_thread->collector_sock_last_errno = saved_errno;
@@ -3071,7 +3334,7 @@ static void serialize_and_send(struct nDPId_reader_thread * const reader_thread)
     if (json_msg == NULL || json_msg_len == 0)
     {
         logger(1,
-               "[%8llu, %zu] jsonize failed, buffer length: %u",
+               "[%8llu, %u] jsonize failed, buffer length: %u",
                reader_thread->workflow->packets_captured,
                reader_thread->array_index,
                json_msg_len);
@@ -3253,6 +3516,7 @@ static void jsonize_data_analysis(struct nDPId_reader_thread * const reader_thre
 }
 
 static void jsonize_packet_event(struct nDPId_reader_thread * const reader_thread,
+                                 int if_array_index,
                                  struct pcap_pkthdr const * const header,
                                  uint8_t const * const packet,
                                  uint16_t pkt_type,
@@ -3270,7 +3534,7 @@ static void jsonize_packet_event(struct nDPId_reader_thread * const reader_threa
         if (flow_ext == NULL)
         {
             logger(1,
-                   "[%8llu, %zu] BUG: got a PACKET_EVENT_PAYLOAD_FLOW with a flow pointer equals NULL",
+                   "[%8llu, %u] BUG: got a PACKET_EVENT_PAYLOAD_FLOW with a flow pointer equals NULL",
                    reader_thread->workflow->packets_captured,
                    reader_thread->array_index);
             return;
@@ -3292,7 +3556,10 @@ static void jsonize_packet_event(struct nDPId_reader_thread * const reader_threa
         ndpi_serialize_string_string(&workflow->ndpi_serializer, ev, packet_event_name_table[PACKET_EVENT_INVALID]);
     }
 
-    jsonize_basic(reader_thread, (event == PACKET_EVENT_PAYLOAD_FLOW ? 1 : 0));
+    {
+        struct nDPId_interface const * const nif = &reader_thread->interfaces.list[if_array_index];
+        jsonize_basic(reader_thread, (event == PACKET_EVENT_PAYLOAD_FLOW ? 1 : 0), nif);
+    }
 
     if (event == PACKET_EVENT_PAYLOAD_FLOW)
     {
@@ -3315,22 +3582,8 @@ static void jsonize_packet_event(struct nDPId_reader_thread * const reader_threa
                                      get_l4_protocol_idle_time_external(flow_ext->flow_basic.l4_protocol));
     }
 
-#ifdef ENABLE_PFRING
-    if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
-    {
-        ndpi_serialize_string_int32(&workflow->ndpi_serializer,
-                                    "pkt_datalink",
-                                    npfring_datalink(&reader_thread->workflow->npf));
-    }
-    else
-#endif
-    {
-        ndpi_serialize_string_int32(&workflow->ndpi_serializer,
-                                    "pkt_datalink",
-                                    reader_thread->workflow->pcap_handle != NULL
-                                        ? pcap_datalink(reader_thread->workflow->pcap_handle)
-                                        : -1);
-    }
+    struct nDPId_interface * const nif = &reader_thread->interfaces.list[if_array_index];
+    ndpi_serialize_string_int32(&workflow->ndpi_serializer, "pkt_datalink", get_interface_datalink(nif));
     ndpi_serialize_string_uint32(&workflow->ndpi_serializer, "pkt_caplen", header->caplen);
     ndpi_serialize_string_uint32(&workflow->ndpi_serializer, "pkt_type", pkt_type);
     ndpi_serialize_string_uint32(&workflow->ndpi_serializer, "pkt_l3_offset", pkt_l3_offset);
@@ -3347,7 +3600,7 @@ static void jsonize_packet_event(struct nDPId_reader_thread * const reader_threa
                       &base64_data_len) != 0)
     {
         logger(1,
-               "[%8llu, %zu] Base64 encoding failed.",
+               "[%8llu, %u] Base64 encoding failed.",
                reader_thread->workflow->packets_captured,
                reader_thread->array_index);
     }
@@ -3356,7 +3609,7 @@ static void jsonize_packet_event(struct nDPId_reader_thread * const reader_threa
                  0)
     {
         logger(1,
-               "[%8llu, %zu] JSON serializing base64 packet buffer failed",
+               "[%8llu, %u] JSON serializing base64 packet buffer failed",
                reader_thread->workflow->packets_captured,
                reader_thread->array_index);
     }
@@ -3369,6 +3622,7 @@ static void jsonize_flow_event(struct nDPId_reader_thread * const reader_thread,
                                enum flow_event event)
 {
     struct nDPId_workflow * const workflow = reader_thread->workflow;
+    struct nDPId_interface * const nif = get_flow_interface(reader_thread, &flow_ext->flow_basic);
     char const ev[] = "flow_event_name";
 
     ndpi_serialize_string_int32(&workflow->ndpi_serializer, "flow_event_id", event);
@@ -3380,7 +3634,10 @@ static void jsonize_flow_event(struct nDPId_reader_thread * const reader_thread,
     {
         ndpi_serialize_string_string(&workflow->ndpi_serializer, ev, flow_event_name_table[FLOW_EVENT_INVALID]);
     }
-    jsonize_basic(reader_thread, 1);
+    {
+        struct nDPId_interface const * const nif = get_flow_interface(reader_thread, &flow_ext->flow_basic);
+        jsonize_basic(reader_thread, 1, nif);
+    }
     jsonize_flow(workflow, flow_ext);
     jsonize_l3_l4(workflow, &flow_ext->flow_basic);
 
@@ -3395,22 +3652,7 @@ static void jsonize_flow_event(struct nDPId_reader_thread * const reader_thread,
         case FLOW_EVENT_IDLE:
         case FLOW_EVENT_UPDATE:
         case FLOW_EVENT_ANALYSE:
-#ifdef ENABLE_PFRING
-            if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
-            {
-                ndpi_serialize_string_int32(&workflow->ndpi_serializer,
-                                            "flow_datalink",
-                                            npfring_datalink(&reader_thread->workflow->npf));
-            }
-            else
-#endif
-            {
-                ndpi_serialize_string_int32(&workflow->ndpi_serializer,
-                                            "flow_datalink",
-                                            reader_thread->workflow->pcap_handle != NULL
-                                                ? pcap_datalink(reader_thread->workflow->pcap_handle)
-                                                : -1);
-            }
+            ndpi_serialize_string_int32(&workflow->ndpi_serializer, "flow_datalink", get_interface_datalink(nif));
             ndpi_serialize_string_uint32(&workflow->ndpi_serializer,
                                          "flow_max_packets",
                                          GET_CMDARG_ULL(nDPId_options.max_packets_per_flow_to_send));
@@ -3500,7 +3742,10 @@ static void jsonize_flow_detection_event(struct nDPId_reader_thread * const read
     {
         ndpi_serialize_string_string(&workflow->ndpi_serializer, ev, flow_event_name_table[FLOW_EVENT_INVALID]);
     }
-    jsonize_basic(reader_thread, 1);
+    {
+        struct nDPId_interface const * const nif = get_flow_interface(reader_thread, &flow->flow_extended.flow_basic);
+        jsonize_basic(reader_thread, 1, nif);
+    }
     jsonize_flow(workflow, &flow->flow_extended);
     jsonize_l3_l4(workflow, &flow->flow_extended.flow_basic);
 
@@ -3585,7 +3830,7 @@ static void vjsonize_error_eventf(struct nDPId_reader_thread * const reader_thre
                     if (s_ret < 0)
                     {
                         logger(1,
-                               "[%8llu, %zu] Error event format failed: snprintf returned %d, buffer size %zu",
+                               "[%8llu, %u] Error event format failed: snprintf returned %d, buffer size %zu",
                                reader_thread->workflow->packets_captured,
                                reader_thread->array_index,
                                s_ret,
@@ -3741,10 +3986,10 @@ __attribute__((format(printf, 3, 4))) static void jsonize_error_eventf(struct nD
     {
         case MAX_FLOW_TO_TRACK:
         case FLOW_MEMORY_ALLOCATION_FAILED:
-            jsonize_basic(reader_thread, 1);
+            jsonize_basic(reader_thread, 1, NULL);
             break;
         default:
-            jsonize_basic(reader_thread, 0);
+            jsonize_basic(reader_thread, 0, NULL);
             break;
     }
 
@@ -3839,6 +4084,7 @@ static uint32_t calculate_ndpi_flow_struct_hash(struct ndpi_flow_struct const * 
 /* mask for Bad FCF presence */
 #define BAD_FCS 0x50 /* 0101 0000 */
 static int process_datalink_layer(struct nDPId_reader_thread * const reader_thread,
+                                  int if_array_index,
                                   struct pcap_pkthdr const * const header,
                                   uint8_t const * const packet,
                                   uint16_t * const ip_offset,
@@ -3849,22 +4095,11 @@ static int process_datalink_layer(struct nDPId_reader_thread * const reader_thre
     int datalink_type;
     const struct ndpi_ethhdr * ethernet;
 
-#ifdef ENABLE_PFRING
-    if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
+    struct nDPId_interface * const nif = &reader_thread->interfaces.list[if_array_index];
+    datalink_type = get_interface_datalink(nif);
+    if (datalink_type < 0)
     {
-        datalink_type = npfring_datalink(&reader_thread->workflow->npf);
-    }
-    else
-#endif
-    {
-        if (reader_thread->workflow->pcap_handle != NULL)
-        {
-            datalink_type = pcap_datalink(reader_thread->workflow->pcap_handle);
-        }
-        else
-        {
-            datalink_type = DLT_RAW;
-        }
+        datalink_type = DLT_RAW;
     }
 
     switch (datalink_type)
@@ -3883,7 +4118,8 @@ static int process_datalink_layer(struct nDPId_reader_thread * const reader_thre
                                          header->caplen,
                                          "expected",
                                          eth_offset + 1 + sizeof(uint32_t));
-                    jsonize_packet_event(reader_thread, header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                    jsonize_packet_event(reader_thread, if_array_index,
+                                         header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                 }
                 return 1;
             }
@@ -3907,7 +4143,8 @@ static int process_datalink_layer(struct nDPId_reader_thread * const reader_thre
                                          "%s%u",
                                          "layer_type",
                                          ntohl(*((uint32_t const *)&packet[eth_offset])));
-                    jsonize_packet_event(reader_thread, header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                    jsonize_packet_event(reader_thread, if_array_index,
+                                         header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                 }
                 return 1;
             }
@@ -3927,7 +4164,8 @@ static int process_datalink_layer(struct nDPId_reader_thread * const reader_thre
                                          header->caplen,
                                          "expected",
                                          eth_offset + 1 + sizeof(struct ndpi_chdlc));
-                    jsonize_packet_event(reader_thread, header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                    jsonize_packet_event(reader_thread, if_array_index,
+                                         header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                 }
                 return 1;
             }
@@ -3950,7 +4188,8 @@ static int process_datalink_layer(struct nDPId_reader_thread * const reader_thre
                                          header->caplen,
                                          "expected",
                                          eth_offset + 1 + sizeof(struct ndpi_chdlc));
-                    jsonize_packet_event(reader_thread, header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                    jsonize_packet_event(reader_thread, if_array_index,
+                                         header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                 }
                 return 1;
             }
@@ -3975,7 +4214,8 @@ static int process_datalink_layer(struct nDPId_reader_thread * const reader_thre
                     jsonize_error_eventf(
                         reader_thread, PACKET_TOO_SHORT, "%s%u %s%u", "size",
                         header->caplen, "expected", eth_offset + 1 + 16u);
-                    jsonize_packet_event(reader_thread, header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                    jsonize_packet_event(reader_thread, if_array_index,
+                                         header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                 }
                 return 1;
             }
@@ -3996,7 +4236,8 @@ static int process_datalink_layer(struct nDPId_reader_thread * const reader_thre
                                          header->caplen,
                                          "expected",
                                          eth_offset + 1 + sizeof(struct ndpi_radiotap_header));
-                    jsonize_packet_event(reader_thread, header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                    jsonize_packet_event(reader_thread, if_array_index,
+                                         header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                 }
                 return 1;
             }
@@ -4011,7 +4252,8 @@ static int process_datalink_layer(struct nDPId_reader_thread * const reader_thre
                 if (is_error_event_threshold(reader_thread->workflow) == 0)
                 {
                     jsonize_error_eventf(reader_thread, PACKET_HEADER_INVALID, "%s%s", "reason", "Bad FCS presence");
-                    jsonize_packet_event(reader_thread, header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                    jsonize_packet_event(reader_thread, if_array_index,
+                                         header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                 }
                 return 1;
             }
@@ -4027,7 +4269,8 @@ static int process_datalink_layer(struct nDPId_reader_thread * const reader_thre
                                          header->caplen,
                                          "expected",
                                          (eth_offset + 1 + radio_len + sizeof(struct ndpi_wifi_header)));
-                    jsonize_packet_event(reader_thread, header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                    jsonize_packet_event(reader_thread, if_array_index,
+                                         header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                 }
                 return 1;
             }
@@ -4064,7 +4307,8 @@ static int process_datalink_layer(struct nDPId_reader_thread * const reader_thre
                                          header->caplen,
                                          "expected",
                                          (eth_offset + 1 + wifi_len + radio_len + sizeof(struct ndpi_llc_header_snap)));
-                    jsonize_packet_event(reader_thread, header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                    jsonize_packet_event(reader_thread, if_array_index,
+                                         header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                 }
                 return 1;
             }
@@ -4093,7 +4337,8 @@ static int process_datalink_layer(struct nDPId_reader_thread * const reader_thre
                                          header->caplen,
                                          "expected",
                                          eth_offset + 1u + 1u);
-                    jsonize_packet_event(reader_thread, header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                    jsonize_packet_event(reader_thread, if_array_index,
+                                         header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                 }
                 return 1;
             }
@@ -4122,7 +4367,8 @@ decode_layer2_again:
                                          header->caplen,
                                          "expected",
                                          eth_offset + 1 + sizeof(struct ndpi_ethhdr));
-                    jsonize_packet_event(reader_thread, header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                    jsonize_packet_event(reader_thread, if_array_index,
+                                         header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                 }
                 return 1;
             }
@@ -4159,8 +4405,8 @@ decode_layer2_again:
                                              header->caplen,
                                              "expected",
                                              eth_offset + 1 + sizeof(struct ndpi_ethhdr) + 20u);
-                        jsonize_packet_event(
-                            reader_thread, header, packet, *layer3_type, *ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                        jsonize_packet_event(reader_thread, if_array_index,
+                                             header, packet, *layer3_type, *ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                     }
                     return 1;
                 }
@@ -4183,8 +4429,8 @@ decode_layer2_again:
                                              header->caplen,
                                              "expected",
                                              eth_offset + 1 + sizeof(struct ndpi_ethhdr) + 4u);
-                        jsonize_packet_event(
-                            reader_thread, header, packet, *layer3_type, *ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                        jsonize_packet_event(reader_thread, if_array_index,
+                                             header, packet, *layer3_type, *ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                     }
                     return 1;
                 }
@@ -4215,8 +4461,8 @@ decode_layer2_again:
                     if (is_error_event_threshold(reader_thread->workflow) == 0)
                     {
                         jsonize_error_eventf(reader_thread, PACKET_TYPE_UNKNOWN, "%s%u", "layer_type", *layer3_type);
-                        jsonize_packet_event(
-                            reader_thread, header, packet, *layer3_type, *ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                        jsonize_packet_event(reader_thread, if_array_index,
+                                             header, packet, *layer3_type, *ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                     }
                     return 1;
             }
@@ -4247,7 +4493,8 @@ decode_layer2_again:
                                          "layer_type",
                                          ntohl(*((uint32_t const *)&packet[eth_offset])));
                 }
-                jsonize_packet_event(reader_thread, header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                jsonize_packet_event(reader_thread, if_array_index,
+                                     header, packet, 0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
             }
             return 1;
     }
@@ -4328,8 +4575,8 @@ static void do_periodically_work(struct nDPId_reader_thread * const reader_threa
 
 static int distribute_single_packet(struct nDPId_reader_thread * const reader_thread)
 {
-    return (reader_thread->workflow->packets_captured % GET_CMDARG_ULL(nDPId_options.reader_thread_count) ==
-            reader_thread->array_index);
+    unsigned long long int const packets_captured = reader_thread->workflow->packets_captured;
+    return (packets_captured % GET_CMDARG_ULL(nDPId_options.reader_thread_count) == reader_thread->array_index);
 }
 
 /* See libnDPI: `ndpi_is_valid_gre_tunnel()` in example/reader_util.c */
@@ -4450,6 +4697,7 @@ static uint32_t is_valid_gre_tunnel(struct pcap_pkthdr const * const header,
 }
 
 static int decode_gre_tunnel(struct nDPId_reader_thread * const reader_thread,
+                             uint16_t if_array_index,
                              struct pcap_pkthdr const * const header,
                              uint8_t const * const packet,
                              uint8_t const * const l4_ptr,
@@ -4480,7 +4728,8 @@ static int decode_gre_tunnel(struct nDPId_reader_thread * const reader_thread,
                                  "%s%u",
                                  "gre_protocol",
                                  ntohs(grehdr->protocol));
-            jsonize_packet_event(reader_thread, header, packet,
+            jsonize_packet_event(reader_thread, if_array_index,
+                                 header, packet,
                                  0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
         }
         return 0;
@@ -4498,7 +4747,8 @@ static int decode_gre_tunnel(struct nDPId_reader_thread * const reader_thread,
                                  header->caplen,
                                  "expected",
                                  offset + 1 + sizeof(struct ndpi_chdlc));
-            jsonize_packet_event(reader_thread, header, packet,
+            jsonize_packet_event(reader_thread, if_array_index,
+                                 header, packet,
                                  0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
         }
         return 0;
@@ -4518,7 +4768,8 @@ static int decode_gre_tunnel(struct nDPId_reader_thread * const reader_thread,
             if (distribute_single_packet(reader_thread) != 0 && is_error_event_threshold(reader_thread->workflow) == 0)
             {
                 jsonize_error_eventf(reader_thread, TUNNEL_DECODE_FAILED, "%s%u", "ppp-protocol", *eth_layer3_type);
-                jsonize_packet_event(reader_thread, header, packet,
+                jsonize_packet_event(reader_thread, if_array_index,
+                                     header, packet,
                                      0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
             }
             return 0;
@@ -4558,6 +4809,7 @@ static int decode_ip_tunnel(uint16_t * const eth_layer3_type,
 }
 
 static int decode_gtp_tunnel(struct nDPId_reader_thread * const reader_thread,
+                             uint16_t if_array_index,
                              struct pcap_pkthdr const * const header,
                              uint8_t const * const packet,
                              uint16_t * const eth_layer3_type,
@@ -4580,7 +4832,8 @@ static int decode_gtp_tunnel(struct nDPId_reader_thread * const reader_thread,
                                  header->caplen,
                                  "expected",
                                  offset + 1 + 8u);
-            jsonize_packet_event(reader_thread, header, packet,
+            jsonize_packet_event(reader_thread, if_array_index,
+                                 header, packet,
                                  0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
         }
         return 0;
@@ -4598,7 +4851,8 @@ static int decode_gtp_tunnel(struct nDPId_reader_thread * const reader_thread,
                                  TUNNEL_DECODE_FAILED,
                                  "%s%u",
                                  "gtp_message_type", message_type);
-            jsonize_packet_event(reader_thread, header, packet,
+            jsonize_packet_event(reader_thread, if_array_index,
+                                 header, packet,
                                  0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
         }
         return 0;
@@ -4610,7 +4864,8 @@ static int decode_gtp_tunnel(struct nDPId_reader_thread * const reader_thread,
                                  TUNNEL_DECODE_FAILED,
                                  "%s%u",
                                  "gtp_flags", flags);
-            jsonize_packet_event(reader_thread, header, packet,
+            jsonize_packet_event(reader_thread, if_array_index,
+                                 header, packet,
                                  0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
         }
         return 0;
@@ -4634,7 +4889,8 @@ static int decode_gtp_tunnel(struct nDPId_reader_thread * const reader_thread,
                                          header->caplen,
                                          "expected",
                                          offset + 1);
-                    jsonize_packet_event(reader_thread, header, packet,
+                    jsonize_packet_event(reader_thread, if_array_index,
+                                         header, packet,
                                          0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
                 }
                 return 0;
@@ -4655,7 +4911,8 @@ static int decode_gtp_tunnel(struct nDPId_reader_thread * const reader_thread,
                                  header->caplen,
                                  "expected",
                                  offset + 1 + sizeof(struct ndpi_iphdr));
-            jsonize_packet_event(reader_thread, header, packet,
+            jsonize_packet_event(reader_thread, if_array_index,
+                                 header, packet,
                                  0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
         }
         return 0;
@@ -4672,7 +4929,8 @@ static int decode_gtp_tunnel(struct nDPId_reader_thread * const reader_thread,
                                  TUNNEL_DECODE_FAILED,
                                  "%s%u",
                                  "ip_version", iph->version);
-            jsonize_packet_event(reader_thread, header, packet,
+            jsonize_packet_event(reader_thread, if_array_index,
+                                 header, packet,
                                  0, 0, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
         }
         return 0;
@@ -4682,11 +4940,11 @@ static int decode_gtp_tunnel(struct nDPId_reader_thread * const reader_thread,
     return 1;
 }
 
-static void ndpi_process_packet(uint8_t * const args,
-                                struct pcap_pkthdr const * const header,
-                                uint8_t const * const packet)
+static void process_packet(struct nDPId_reader_thread * const reader_thread,
+                           struct nDPId_interface * const nif,
+                           struct pcap_pkthdr const * const header,
+                           uint8_t const * const packet)
 {
-    struct nDPId_reader_thread * const reader_thread = (struct nDPId_reader_thread *)args;
     struct nDPId_workflow * workflow;
     struct nDPId_flow_basic flow_basic = {.vlan_id = USHRT_MAX};
     enum nDPId_flow_direction direction;
@@ -4726,6 +4984,7 @@ static void ndpi_process_packet(uint8_t * const args,
     }
 
     workflow->packets_captured++;
+    flow_basic.if_array_index = nif->if_array_index;
     time_us = ndpi_timeval_to_microseconds(header->ts);
     if (workflow->last_global_time < time_us)
     {
@@ -4738,7 +4997,10 @@ static void ndpi_process_packet(uint8_t * const args,
 
     do_periodically_work(reader_thread);
 
-    if (process_datalink_layer(reader_thread, header, packet, &ip_offset, &type, &flow_basic.vlan_id) != 0)
+    if (process_datalink_layer(reader_thread, nif->if_array_index,
+                               header, packet,
+                               &ip_offset, &type,
+                               &flow_basic.vlan_id) != 0)
     {
         return;
     }
@@ -4759,7 +5021,8 @@ process_layer3_again:
                                      header->caplen,
                                      "expected",
                                      ip_offset + 1 + sizeof(*ip));
-                jsonize_packet_event(reader_thread, header, packet, type, ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                jsonize_packet_event(reader_thread, nif->if_array_index,
+                                     header, packet, type, ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
             }
             return;
         }
@@ -4779,7 +5042,8 @@ process_layer3_again:
                                      header->caplen,
                                      "expected",
                                      ip_offset + 1 + sizeof(*ip6));
-                jsonize_packet_event(reader_thread, header, packet, type, ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                jsonize_packet_event(reader_thread, nif->if_array_index,
+                                     header, packet, type, ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
             }
             return;
         }
@@ -4789,7 +5053,8 @@ process_layer3_again:
         if (distribute_single_packet(reader_thread) != 0 && is_error_event_threshold(reader_thread->workflow) == 0)
         {
             jsonize_error_eventf(reader_thread, UNKNOWN_L3_PROTOCOL, "%s%u", "protocol", type);
-            jsonize_packet_event(reader_thread, header, packet, type, ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+            jsonize_packet_event(reader_thread, nif->if_array_index,
+                                 header, packet, type, ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
         }
         return;
     }
@@ -4807,7 +5072,8 @@ process_layer3_again:
             {
                 jsonize_error_eventf(
                     reader_thread, IP4_L4_PAYLOAD_DETECTION_FAILED, "%s%zu", "l4_data_len", ip_size - sizeof(*ip));
-                jsonize_packet_event(reader_thread, header, packet, type, ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                jsonize_packet_event(reader_thread, nif->if_array_index,
+                                     header, packet, type, ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
             }
             return;
         }
@@ -4827,7 +5093,8 @@ process_layer3_again:
             {
                 jsonize_error_eventf(
                     reader_thread, IP6_L4_PAYLOAD_DETECTION_FAILED, "%s%zu", "l4_data_len", ip_size - sizeof(*ip));
-                jsonize_packet_event(reader_thread, header, packet, type, ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+                jsonize_packet_event(reader_thread, nif->if_array_index,
+                                     header, packet, type, ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
             }
             return;
         }
@@ -4856,7 +5123,8 @@ process_layer3_again:
         if (distribute_single_packet(reader_thread) != 0 && is_error_event_threshold(reader_thread->workflow) == 0)
         {
             jsonize_error_eventf(reader_thread, UNKNOWN_L3_PROTOCOL, "%s%u", "protocol", type);
-            jsonize_packet_event(reader_thread, header, packet, type, ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
+            jsonize_packet_event(reader_thread, nif->if_array_index,
+                                 header, packet, type, ip_offset, 0, 0, NULL, PACKET_EVENT_PAYLOAD);
         }
         return;
     }
@@ -4865,7 +5133,7 @@ process_layer3_again:
     if (IS_CMDARG_SET(nDPId_options.decode_tunnel) != 0)
     {
         if (flow_basic.l4_protocol == IPPROTO_GRE &&
-            decode_gre_tunnel(reader_thread, header, packet, l4_ptr,
+            decode_gre_tunnel(reader_thread, nif->if_array_index, header, packet, l4_ptr,
                               &type, &ip_offset) != 0)
         {
             goto process_layer3_again;
@@ -4891,10 +5159,8 @@ process_layer3_again:
                                      header->caplen,
                                      "expected",
                                      (l4_ptr - packet) + sizeof(struct ndpi_tcphdr));
-                jsonize_packet_event(reader_thread,
-                                     header,
-                                     packet,
-                                     type,
+                jsonize_packet_event(reader_thread, nif->if_array_index,
+                                     header, packet, type,
                                      ip_offset,
                                      (l4_ptr - packet),
                                      l4_len,
@@ -4925,7 +5191,7 @@ process_layer3_again:
                                      header->caplen,
                                      "expected",
                                      (l4_ptr - packet) + sizeof(struct ndpi_udphdr));
-                jsonize_packet_event(reader_thread,
+                jsonize_packet_event(reader_thread, nif->if_array_index,
                                      header,
                                      packet,
                                      type,
@@ -4940,7 +5206,7 @@ process_layer3_again:
         udp = (struct ndpi_udphdr const *)l4_ptr;
 
         if (IS_CMDARG_SET(nDPId_options.decode_tunnel) != 0 &&
-            decode_gtp_tunnel(reader_thread, header, packet, &type, &ip_offset, udp) != 0)
+            decode_gtp_tunnel(reader_thread, nif->if_array_index, header, packet, &type, &ip_offset, udp) != 0)
         {
             goto process_layer3_again;
         }
@@ -4958,11 +5224,14 @@ process_layer3_again:
     /* distribute flows to threads while keeping stability (same flow goes always to same thread) */
     thread_index += (flow_basic.src_port < flow_basic.dst_port ? flow_basic.dst_port : flow_basic.src_port);
     thread_index += flow_basic.vlan_id;
+    thread_index += flow_basic.if_array_index;
     thread_index %= GET_CMDARG_ULL(nDPId_options.reader_thread_count);
     if (thread_index != reader_thread->array_index)
     {
         return;
     }
+
+    /* Only *one* thread may pass through here for further processing the packet which belongs to *one* flow. */
 
     if (workflow->last_thread_time < time_us)
     {
@@ -5003,6 +5272,7 @@ process_layer3_again:
             break;
     }
     flow_basic.hashval += flow_basic.l4_protocol + flow_basic.src_port + flow_basic.dst_port;
+    flow_basic.hashval += flow_basic.if_array_index;
 
     hashed_index = flow_basic.hashval % workflow->max_active_flows;
     direction = FD_SRC2DST;
@@ -5042,7 +5312,7 @@ process_layer3_again:
         if (GET_CMDARG_BOOL(nDPId_options.process_internal_initial_direction) != 0 &&
             flow_basic.tcp_is_midstream_flow == 0)
         {
-            if (is_ip_in_if_subnet(&flow_basic.src, flow_basic.l3_type) == 0)
+            if (is_ip_in_if_subnet(nif, &flow_basic.src, flow_basic.l3_type) == 0)
             {
                 if (add_new_flow(workflow, &flow_basic, FS_SKIPPED, hashed_index) == NULL &&
                     is_error_event_threshold(reader_thread->workflow) == 0)
@@ -5052,7 +5322,7 @@ process_layer3_again:
                                          "%s%zu",
                                          "size",
                                          sizeof(struct nDPId_flow_skipped));
-                    jsonize_packet_event(reader_thread,
+                    jsonize_packet_event(reader_thread, nif->if_array_index,
                                          header,
                                          packet,
                                          type,
@@ -5068,7 +5338,7 @@ process_layer3_again:
         else if (GET_CMDARG_BOOL(nDPId_options.process_external_initial_direction) != 0 &&
                  flow_basic.tcp_is_midstream_flow == 0)
         {
-            if (is_ip_in_if_subnet(&flow_basic.src, flow_basic.l3_type) != 0)
+            if (is_ip_in_if_subnet(nif, &flow_basic.src, flow_basic.l3_type) != 0)
             {
                 if (add_new_flow(workflow, &flow_basic, FS_SKIPPED, hashed_index) == NULL &&
                     is_error_event_threshold(reader_thread->workflow) == 0)
@@ -5078,7 +5348,7 @@ process_layer3_again:
                                          "%s%zu",
                                          "size",
                                          sizeof(struct nDPId_flow_skipped));
-                    jsonize_packet_event(reader_thread,
+                    jsonize_packet_event(reader_thread, nif->if_array_index,
                                          header,
                                          packet,
                                          type,
@@ -5107,7 +5377,7 @@ process_layer3_again:
                                      workflow->max_active_flows,
                                      "max_idle",
                                      workflow->max_idle_flows);
-                jsonize_packet_event(reader_thread,
+                jsonize_packet_event(reader_thread, nif->if_array_index,
                                      header,
                                      packet,
                                      type,
@@ -5127,7 +5397,7 @@ process_layer3_again:
             {
                 jsonize_error_eventf(
                     reader_thread, FLOW_MEMORY_ALLOCATION_FAILED, "%s%zu", "size", sizeof(*flow_to_process));
-                jsonize_packet_event(reader_thread,
+                jsonize_packet_event(reader_thread, nif->if_array_index,
                                      header,
                                      packet,
                                      type,
@@ -5149,7 +5419,7 @@ process_layer3_again:
             {
                 jsonize_error_eventf(
                     reader_thread, FLOW_MEMORY_ALLOCATION_FAILED, "%s%zu", "size", sizeof(*flow_to_process));
-                jsonize_packet_event(reader_thread,
+                jsonize_packet_event(reader_thread, nif->if_array_index,
                                      header,
                                      packet,
                                      type,
@@ -5271,7 +5541,7 @@ process_layer3_again:
         }
     }
 
-    jsonize_packet_event(reader_thread,
+    jsonize_packet_event(reader_thread, nif->if_array_index,
                          header,
                          packet,
                          type,
@@ -5346,7 +5616,7 @@ process_layer3_again:
         }
         else
         {
-            reader_thread->workflow->total_not_detected_flows++;
+            workflow->total_not_detected_flows++;
             jsonize_flow_detection_event(reader_thread, flow_to_process, FLOW_EVENT_NOT_DETECTED);
         }
     }
@@ -5391,6 +5661,22 @@ process_layer3_again:
 #endif
 }
 
+static void ndpi_process_packet(uint8_t * const args,
+                                struct pcap_pkthdr const * const header,
+                                uint8_t const * const packet)
+{
+    struct nDPId_interface * const nif = (struct nDPId_interface *)args;
+
+    if (nif == NULL)
+    {
+        return;
+    }
+
+    struct nDPId_reader_thread * const reader_thread = get_reader_thread(nif);
+
+    process_packet(reader_thread, nif, header, packet);
+}
+
 static void get_current_time(struct timeval * const tval)
 {
     gettimeofday(tval, NULL);
@@ -5430,9 +5716,12 @@ static void ndpi_log_flow_walker(void const * const A, ndpi_VISIT which, int dep
                 uint64_t last_seen = get_last_pkt_time(flow_basic);
                 uint64_t idle_time = get_l4_protocol_idle_time_external(flow->flow_extended.flow_basic.l4_protocol);
                 logger(0,
-                       "[%2zu][%4llu][last-seen: %13llu][last-update: %13llu][idle-time: %7llu][time-until-timeout: "
-                       "%7llu]",
+                       "[%3u][%s][%4llu][last-seen: %13llu][last-update: %13llu][idle-time: %7llu]"
+                       "[time-until-timeout: %7llu]",
                        reader_thread->array_index,
+                       (flow_basic->if_array_index < reader_thread->interfaces.size
+                            ? reader_thread->interfaces.list[flow_basic->if_array_index].name
+                            : "unknown"),
                        flow->flow_extended.flow_id,
                        (unsigned long long int)last_seen,
                        (unsigned long long int)flow->flow_extended.last_flow_update,
@@ -5450,9 +5739,12 @@ static void ndpi_log_flow_walker(void const * const A, ndpi_VISIT which, int dep
                 uint64_t last_seen = get_last_pkt_time(flow_basic);
                 uint64_t idle_time = get_l4_protocol_idle_time_external(flow->flow_extended.flow_basic.l4_protocol);
                 logger(0,
-                       "[%2zu][%4llu][last-seen: %13llu][last-update: %13llu][idle-time: %7llu][time-until-timeout: "
-                       "%7llu]",
+                       "[%3u][%s][%4llu][last-seen: %13llu][last-update: %13llu][idle-time: %7llu]"
+                       "[time-until-timeout: %7llu]",
                        reader_thread->array_index,
+                       (flow_basic->if_array_index < reader_thread->interfaces.size
+                            ? reader_thread->interfaces.list[flow_basic->if_array_index].name
+                            : "unknown"),
                        flow->flow_extended.flow_id,
                        (unsigned long long int)last_seen,
                        (unsigned long long int)flow->flow_extended.last_flow_update,
@@ -5471,7 +5763,7 @@ static void log_all_flows(struct nDPId_reader_thread const * const reader_thread
     struct nDPId_workflow const * const workflow = reader_thread->workflow;
 
     logger(0,
-           "[%2zu][last-global-time: %13llu][last-thread-time: %13llu][last-scan-time: %13llu]",
+           "[%3u][last-global-time: %13llu][last-thread-time: %13llu][last-scan-time: %13llu]",
            reader_thread->array_index,
            (unsigned long long int)workflow->last_global_time,
            (unsigned long long int)workflow->last_thread_time,
@@ -5483,31 +5775,105 @@ static void log_all_flows(struct nDPId_reader_thread const * const reader_thread
 }
 #endif
 
+static struct nDPId_interface * get_interface_by_capture_fd(struct nDPId_reader_thread * const reader_thread, int fd)
+{
+    for (size_t i = 0; i < reader_thread->interfaces.size; ++i)
+    {
+        if (reader_thread->interfaces.list[i].capture_fd >= 0 && reader_thread->interfaces.list[i].capture_fd == fd)
+        {
+            return &reader_thread->interfaces.list[i];
+        }
+    }
+
+    return NULL;
+}
+
+static void disable_interface(struct nDPId_reader_thread * const reader_thread, struct nDPId_interface * const nif)
+{
+    if (nif->capture_fd >= 0)
+    {
+        if (nio_del_fd(&reader_thread->io, nif->capture_fd) != NIO_SUCCESS)
+        {
+            logger(1, "Could not delete capture fd of %s from event queue: %s", nif->name, strerror(errno));
+        }
+        nif->capture_fd = -1;
+    }
+    set_interface_error_or_eof(nif);
+}
+
+static int read_packets_from_interface(struct nDPId_interface * const nif)
+{
+#ifdef ENABLE_PFRING
+    if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
+    {
+        struct pcap_pkthdr hdr;
+
+        int rc = npfring_recv(&nif->npf, &hdr);
+        if (rc == 0)
+        {
+            logger(1, "Error while reading packets from PF_RING device %s: %d", nif->name, rc);
+            return 1;
+        }
+
+        ndpi_process_packet((uint8_t *)nif, &hdr, &nif->npf.pfring_buffer[0]);
+        return 0;
+    }
+#endif
+
+    switch (pcap_dispatch(nif->pcap_handle, -1, ndpi_process_packet, (uint8_t *)nif))
+    {
+        case PCAP_ERROR:
+            logger(1, "Error while reading from pcap device %s: '%s'", nif->name, pcap_geterr(nif->pcap_handle));
+            return 1;
+        case PCAP_ERROR_BREAK:
+            return -1;
+        default:
+            break;
+    }
+
+    return 0;
+}
+
 static void run_capture_loop(struct nDPId_reader_thread * const reader_thread)
 {
-    if (reader_thread->workflow == NULL || (reader_thread->workflow->pcap_handle == NULL
-#ifdef ENABLE_PFRING
-                                            && reader_thread->workflow->npf.pfring_desc == NULL
-#endif
-                                            ))
+    if (reader_thread->workflow == NULL || reader_thread->interfaces.size == 0 ||
+        reader_thread->interfaces.list == NULL)
     {
         return;
     }
 
-    if (reader_thread->workflow->is_pcap_file != 0)
+    if (reader_thread->interfaces.list[0].is_pcap_file != 0)
     {
-        switch (pcap_loop(reader_thread->workflow->pcap_handle, -1, &ndpi_process_packet, (uint8_t *)reader_thread))
+        for (size_t i = 0; i < reader_thread->interfaces.size; ++i)
         {
-            case PCAP_ERROR:
-                logger(1, "Error while reading pcap file: '%s'", pcap_geterr(reader_thread->workflow->pcap_handle));
-                MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
+            struct nDPId_interface * const nif = &reader_thread->interfaces.list[i];
+
+            if (MT_GET_AND_ADD(nDPId_main_thread_shutdown, 0) != 0)
+            {
+                set_all_interfaces_error_or_eof(reader_thread);
                 return;
-            case PCAP_ERROR_BREAK:
-                MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
-                return;
-            default:
-                return;
+            }
+            if (nif->pcap_handle == NULL)
+            {
+                set_interface_error_or_eof(nif);
+                continue;
+            }
+
+            switch (pcap_loop(nif->pcap_handle, -1, &ndpi_process_packet, (uint8_t *)nif))
+            {
+                case PCAP_ERROR:
+                    logger(1, "Error while reading pcap file %s: '%s'", nif->name, pcap_geterr(nif->pcap_handle));
+                    set_interface_error_or_eof(nif);
+                    break;
+                case PCAP_ERROR_BREAK:
+                    set_all_interfaces_error_or_eof(reader_thread);
+                    return;
+                default:
+                    set_interface_error_or_eof(nif);
+                    break;
+            }
         }
+        return;
     }
     else
     {
@@ -5517,7 +5883,7 @@ static void run_capture_loop(struct nDPId_reader_thread * const reader_thread)
         if (pthread_sigmask(SIG_BLOCK, &thread_signal_set, &old_signal_set) != 0)
         {
             logger(1, "pthread_sigmask: %s", strerror(errno));
-            MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
+            set_all_interfaces_error_or_eof(reader_thread);
             return;
         }
 
@@ -5529,62 +5895,75 @@ static void run_capture_loop(struct nDPId_reader_thread * const reader_thread)
         if (signal_fd < 0 || set_fd_cloexec(signal_fd) < 0)
         {
             logger(1, "signalfd: %s", strerror(errno));
-            MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
-            return;
-        }
-#endif
-
-        int capture_fd = -1;
-#ifdef ENABLE_PFRING
-        if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
-        {
-            capture_fd = npfring_get_selectable_fd(&reader_thread->workflow->npf);
-        }
-        else
-#endif
-        {
-            capture_fd = pcap_get_selectable_fd(reader_thread->workflow->pcap_handle);
-        }
-        if (capture_fd < 0)
-        {
-            logger(1,
-                   "Got an invalid %s fd",
-                   (
-#ifdef ENABLE_PFRING
-                       GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0 ? "PF_RING" :
-#endif
-                                                                      "PCAP"));
-            MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
+            set_all_interfaces_error_or_eof(reader_thread);
             return;
         }
 
-        errno = 0;
-        if (nio_add_fd(&reader_thread->io, capture_fd, NIO_EVENT_INPUT, NULL) != NIO_SUCCESS)
-        {
-            logger(1, "Could not add pcap fd to event queue: %s", (errno != 0 ? strerror(errno) : "Internal Error"));
-            MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
-            return;
-        }
-#if !defined(__FreeBSD__) && !defined(__APPLE__)
         errno = 0;
         if (nio_add_fd(&reader_thread->io, signal_fd, NIO_EVENT_INPUT, NULL) != NIO_SUCCESS)
         {
             logger(1, "Could not add signal fd to event queue: %s", (errno != 0 ? strerror(errno) : "Internal Error"));
-            MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
+            set_all_interfaces_error_or_eof(reader_thread);
             return;
         }
 #endif
 
+        /* Every interface has its own capture fd. Errors on one interface do not affect the others. */
+        for (size_t i = 0; i < reader_thread->interfaces.size; ++i)
+        {
+            struct nDPId_interface * const nif = &reader_thread->interfaces.list[i];
+            int capture_fd = -1;
+
+#ifdef ENABLE_PFRING
+            if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
+            {
+                capture_fd = npfring_get_selectable_fd(&nif->npf);
+            }
+            else
+#endif
+            if (nif->pcap_handle != NULL)
+            {
+                capture_fd = pcap_get_selectable_fd(nif->pcap_handle);
+            }
+
+            if (capture_fd < 0)
+            {
+                logger(1,
+                       "Got an invalid %s fd for %s",
+                       (
+#ifdef ENABLE_PFRING
+                           GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0 ? "PF_RING" :
+#endif
+                                                                          "PCAP"),
+                       nif->name);
+                set_interface_error_or_eof(nif);
+                continue;
+            }
+
+            errno = 0;
+            if (nio_add_fd(&reader_thread->io, capture_fd, NIO_EVENT_INPUT, NULL) != NIO_SUCCESS)
+            {
+                logger(1,
+                       "Could not add capture fd of %s to event queue: %s",
+                       nif->name,
+                       (errno != 0 ? strerror(errno) : "Internal Error"));
+                set_interface_error_or_eof(nif);
+                continue;
+            }
+            nif->capture_fd = capture_fd;
+        }
+
         int const timeout_ms = 1000; /* TODO: Configurable? */
         struct timeval tval_before_epoll, tval_after_epoll;
-        while (MT_GET_AND_ADD(nDPId_main_thread_shutdown, 0) == 0 && processing_threads_error_or_eof() == 0)
+        while (MT_GET_AND_ADD(nDPId_main_thread_shutdown, 0) == 0 && processing_threads_error_or_eof() == 0 &&
+               reader_thread_error_or_eof(reader_thread) == 0)
         {
             get_current_time(&tval_before_epoll);
             errno = 0;
             if (nio_run(&reader_thread->io, timeout_ms) != NIO_SUCCESS)
             {
                 logger(1, "Event I/O returned error: %s", strerror(errno));
-                MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
+                set_all_interfaces_error_or_eof(reader_thread);
                 break;
             }
 
@@ -5606,7 +5985,30 @@ static void run_capture_loop(struct nDPId_reader_thread * const reader_thread)
             for (int i = 0; i < nready; ++i)
             {
                 int fd = nio_get_fd(&reader_thread->io, i);
+                struct nDPId_interface * const nif = get_interface_by_capture_fd(reader_thread, fd);
 
+                if (nif != NULL)
+                {
+                    if (nio_has_error(&reader_thread->io, i) == NIO_SUCCESS)
+                    {
+                        logger(1, "Capture fd of %s had an event I/O error", nif->name);
+                        disable_interface(reader_thread, nif);
+                        continue;
+                    }
+
+                    switch (read_packets_from_interface(nif))
+                    {
+                        case 0:
+                            break;
+                        case -1:
+                            set_all_interfaces_error_or_eof(reader_thread);
+                            return;
+                        default:
+                            disable_interface(reader_thread, nif);
+                            break;
+                    }
+                }
+                else
 #if !defined(__FreeBSD__) && !defined(__APPLE__)
                 if (fd == signal_fd)
                 {
@@ -5659,51 +6061,7 @@ static void run_capture_loop(struct nDPId_reader_thread * const reader_thread)
                 }
                 else
 #endif
-                    if (fd == capture_fd)
-                {
-                    if (nio_has_error(&reader_thread->io, i) == NIO_SUCCESS)
-                    {
-                        logger(1, "%s", "Capture fd had an event I/O error");
-                        MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
-                        return;
-                    }
-#ifdef ENABLE_PFRING
-                    if (GET_CMDARG_BOOL(nDPId_options.use_pfring) != 0)
-                    {
-                        struct pcap_pkthdr hdr;
-
-                        int rc = npfring_recv(&reader_thread->workflow->npf, &hdr);
-                        if (rc == 0)
-                        {
-                            logger(1, "Error while reading packets from PF_RING: %d", rc);
-                            MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
-                            return;
-                        }
-
-                        ndpi_process_packet((uint8_t *)reader_thread,
-                                            &hdr,
-                                            &reader_thread->workflow->npf.pfring_buffer[0]);
-                    }
-                    else
-#endif
-                    {
-                        switch (pcap_dispatch(
-                            reader_thread->workflow->pcap_handle, -1, ndpi_process_packet, (uint8_t *)reader_thread))
-                        {
-                            case PCAP_ERROR:
-                                logger(1,
-                                       "Error while reading from pcap device: '%s'",
-                                       pcap_geterr(reader_thread->workflow->pcap_handle));
-                                MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
-                                break;
-                            case PCAP_ERROR_BREAK:
-                                MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
-                                return;
-                            default:
-                                break;
-                        }
-                    }
-                } else if (fd == reader_thread->collector_sockfd)
+                if (fd == reader_thread->collector_sockfd)
                 {
                     ssize_t bytes_read;
                     char buf[BUFSIZ];
@@ -5773,9 +6131,12 @@ static void run_capture_loop(struct nDPId_reader_thread * const reader_thread)
 
 static void break_pcap_loop(struct nDPId_reader_thread * const reader_thread)
 {
-    if (reader_thread->workflow != NULL && reader_thread->workflow->pcap_handle != NULL)
+    for (size_t i = 0; i < reader_thread->interfaces.size; ++i)
     {
-        pcap_breakloop(reader_thread->workflow->pcap_handle);
+        if (reader_thread->interfaces.list[i].pcap_handle != NULL)
+        {
+            pcap_breakloop(reader_thread->interfaces.list[i].pcap_handle);
+        }
     }
 }
 
@@ -5792,7 +6153,7 @@ static void * processing_thread(void * const ndpi_thread_arg)
 #endif
     {
         logger(1, "%s", "Event I/O poll/epoll setup failed");
-        MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
+        set_all_interfaces_error_or_eof(reader_thread);
         return NULL;
     }
 
@@ -5801,7 +6162,7 @@ static void * processing_thread(void * const ndpi_thread_arg)
     if (connect_to_collector(reader_thread) != 0)
     {
         logger(1,
-               "Thread %zu: Could not connect to Collector at %s, will try again later. Error: %s",
+               "Thread %u: Could not connect to Collector at %s, will try again later. Error: %s",
                reader_thread->array_index,
                GET_CMDARG_STR(nDPId_options.collector_address),
                (reader_thread->collector_sock_last_errno != 0 ? strerror(reader_thread->collector_sock_last_errno)
@@ -5813,7 +6174,7 @@ static void * processing_thread(void * const ndpi_thread_arg)
     }
 
     run_capture_loop(reader_thread);
-    MT_GET_AND_ADD(reader_thread->workflow->error_or_eof, 1);
+    set_all_interfaces_error_or_eof(reader_thread);
     return NULL;
 }
 
@@ -5821,7 +6182,11 @@ static WARN_UNUSED int processing_threads_error_or_eof(void)
 {
     for (unsigned long long int i = 0; i < GET_CMDARG_ULL(nDPId_options.reader_thread_count); ++i)
     {
-        if (MT_GET_AND_ADD(reader_threads[i].workflow->error_or_eof, 0) == 0)
+        if (reader_threads[i].workflow == NULL)
+        {
+            continue;
+        }
+        if (reader_thread_error_or_eof(&reader_threads[i]) == 0)
         {
             return 0;
         }
@@ -5877,6 +6242,7 @@ static int start_reader_threads(void)
             break;
         }
 
+        reader_threads[i].workflow->process_id = (unsigned long long int)getpid();
         if (pthread_create(&reader_threads[i].thread, NULL, processing_thread, &reader_threads[i]) != 0)
         {
             logger(1, "pthread_create: %s", strerror(errno));
@@ -6002,7 +6368,7 @@ static int stop_reader_threads(void)
         total_flow_updates += reader_threads[i].workflow->total_flow_updates;
 
         printf(
-            "Stopping Thread %2zu, processed %llu packets, %llu bytes\n"
+            "Stopping Thread %3u, processed %llu packets, %llu bytes\n"
             "\tskipped flows.....: %8llu, processed flows: %8llu, idle flows....: %8llu\n"
             "\tnot detected flows: %8llu, guessed flows..: %8llu, detected flows: %8llu\n"
             "\tdetection updates.: %8llu, updated flows..: %8llu\n",
@@ -6044,6 +6410,7 @@ static void free_reader_threads(void)
             continue;
         }
 
+        free_all_interfaces(&reader_threads[i]);
         free_workflow(&reader_threads[i].workflow);
         nio_free(&reader_threads[i].io);
     }
@@ -6090,6 +6457,9 @@ static void print_usage(char const * const arg0)
         "\t-f\tLoad nDPId/libnDPI options from a configuration file.\n"
         "\t  \tDefault: disabled\n"
         "\t-i\tInterface or file from where to read packets from.\n"
+        "\t  \tMultiple interfaces (or files) can be given as a comma separated list,\n"
+        "\t  \te.g. `eth0,eth1'. Packets and flows of every interface are processed\n"
+        "\t  \tindependently and reported with the interface name as `source'.\n"
         "\t  \tDefault: automatically detected\n"
 #ifdef ENABLE_PFRING
         "\t-r\tUse PFRING to capture packets instead of libpcap.\n"

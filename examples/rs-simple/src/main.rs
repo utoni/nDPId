@@ -92,8 +92,8 @@ struct FlowEvent {
     id: u64,
     #[serde(rename = "alias")]
     alias: String,
-    #[serde(rename = "source")]
-    source: String,
+    #[serde(rename = "process_id")]
+    process_id: u64,
     #[serde(rename = "thread_id")]
     thread_id: u64,
     #[serde(rename = "flow_state")]
@@ -134,8 +134,8 @@ struct PacketEvent {
 struct DaemonEventStatus {
     #[serde(rename = "alias")]
     alias: String,
-    #[serde(rename = "source")]
-    source: String,
+    #[serde(rename = "process_id")]
+    process_id: u64,
     #[serde(rename = "thread_id")]
     thread_id: u64,
     #[serde(rename = "packets-captured")]
@@ -228,7 +228,7 @@ struct FlowExpiry;
 struct FlowKey {
     id: u64,
     alias: String,
-    source: String,
+    process_id: u64,
     thread_id: u64,
 }
 
@@ -250,7 +250,7 @@ struct FlowValue {
 #[derive(Clone, Eq, Default, Debug)]
 struct DaemonKey {
     alias: String,
-    source: String,
+    process_id: u64,
     thread_id: u64,
 }
 
@@ -305,7 +305,7 @@ impl Hash for FlowKey {
     fn hash<H: Hasher>(&self, state: &mut H) {
         self.id.hash(state);
         self.alias.hash(state);
-        self.source.hash(state);
+        self.process_id.hash(state);
         self.thread_id.hash(state);
     }
 }
@@ -314,7 +314,7 @@ impl PartialEq for FlowKey {
     fn eq(&self, other: &Self) -> bool {
         self.id == other.id &&
         self.alias == other.alias &&
-        self.source == other.source &&
+        self.process_id == other.process_id &&
         self.thread_id == other.thread_id
     }
 }
@@ -322,7 +322,7 @@ impl PartialEq for FlowKey {
 impl Hash for DaemonKey {
     fn hash<H: Hasher>(&self, state: &mut H) {
         self.alias.hash(state);
-        self.source.hash(state);
+        self.process_id.hash(state);
         self.thread_id.hash(state);
     }
 }
@@ -330,7 +330,7 @@ impl Hash for DaemonKey {
 impl PartialEq for DaemonKey {
     fn eq(&self, other: &Self) -> bool {
         self.alias == other.alias &&
-        self.source == other.source &&
+        self.process_id == other.process_id &&
         self.thread_id == other.thread_id
     }
 }
@@ -570,7 +570,7 @@ async fn update_stats(event: &EventType, stats: &mut MutexGuard<'_, Stats>, cach
             stats.flow_events += 1;
             stats.flow_count = cache.entry_count();
             let key = FlowKey { id: flow_event.id, alias: flow_event.alias.to_string(),
-                                source: flow_event.source.to_string(), thread_id: flow_event.thread_id };
+                                process_id: flow_event.process_id, thread_id: flow_event.thread_id };
 
             if flow_event.name == EventName::End ||
                flow_event.name == EventName::Idle
@@ -632,7 +632,7 @@ async fn update_stats(event: &EventType, stats: &mut MutexGuard<'_, Stats>, cach
         }
         EventType::DaemonStatus(daemon_status_event) => {
             let key = DaemonKey { alias: daemon_status_event.alias.to_string(),
-                                  source: daemon_status_event.source.to_string(),
+                                  process_id: daemon_status_event.process_id,
                                   thread_id: daemon_status_event.thread_id };
             stats.daemon_events += 1;
             daemon_cache.insert(key, daemon_status_event.clone()).await;

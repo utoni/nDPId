@@ -96,19 +96,19 @@ class ThreadData:
 
 class Instance:
 
-    def __init__(self, alias, source):
+    def __init__(self, alias, process_id):
         self.alias = str(alias)
-        self.source = str(source)
+        self.process_id = int(process_id)
         self.flows = dict()
         self.thread_data = dict()
 
     def __str__(self):
-        return '<%s.%s object at %s with alias %s, source %s>' % (
+        return '<%s.%s object at %s with alias %s, PID %d>' % (
             self.__class__.__module__,
             self.__class__.__name__,
             hex(id(self)),
             self.alias,
-            self.source
+            self.process_id
         )
 
     def getThreadData(self, thread_id):
@@ -176,20 +176,20 @@ class FlowManager:
 
     def getInstance(self, json_dict):
         if 'alias' not in json_dict or \
-           'source' not in json_dict:
+           'process_id' not in json_dict:
             return None
 
         alias  = json_dict['alias']
-        source = json_dict['source']
+        process_id = int(json_dict['process_id'])
 
         if alias not in self.instances:
             self.instances[alias] = dict()
-        if source not in self.instances[alias]:
-            self.instances[alias][source] = Instance(alias, source)
+        if process_id not in self.instances[alias]:
+            self.instances[alias][process_id] = Instance(alias, process_id)
 
-        self.instances[alias][source].setMostRecentFlowTimeFromJSON(json_dict)
+        self.instances[alias][process_id].setMostRecentFlowTimeFromJSON(json_dict)
 
-        return self.instances[alias][source]
+        return self.instances[alias][process_id]
 
     @staticmethod
     def getLastPacketTime(instance, flow_id, json_dict):
@@ -220,7 +220,7 @@ class FlowManager:
         if 'daemon_event_name' in json_dict:
             if json_dict['daemon_event_name'].lower() == 'init' or \
                json_dict['daemon_event_name'].lower() == 'shutdown':
-                # invalidate all existing flows with that alias/source/thread_id
+                # invalidate all existing flows with that alias/process_id/thread_id
                 for flow_id in instance.flows:
                     flow = instance.flows[flow_id]
                     if flow.thread_id != int(json_dict['thread_id']):
@@ -233,7 +233,7 @@ class FlowManager:
                 for flow_id in flows:
                     del instance.flows[flow_id]
                 if len(instance.flows) == 0:
-                    del self.instances[instance.alias][instance.source]
+                    del self.instances[instance.alias][instance.process_id]
 
         elif 'flow_event_name' in json_dict and \
            (json_dict['flow_event_name'].lower() == 'end' or \
@@ -267,9 +267,9 @@ class FlowManager:
         flows = dict()
 
         for alias in self.instances:
-            for source in self.instances[alias]:
-                for flow_id in self.instances[alias][source].flows:
-                    flow = self.instances[alias][source].flows[flow_id]
+            for process_id in self.instances[alias]:
+                for flow_id in self.instances[alias][process_id].flows:
+                    flow = self.instances[alias][process_id].flows[flow_id]
                     flow.cleanup_reason = FlowManager.CLEANUP_REASON_APP_SHUTDOWN
                     flows[flow_id] = flow
 
@@ -281,12 +281,12 @@ class FlowManager:
         invalid_flows = list()
 
         for alias in self.instances:
-            for source in self.instances[alias]:
-                for flow_id in self.instances[alias][source].flows:
-                    thread_id = self.instances[alias][source].flows[flow_id].thread_id
-                    if self.instances[alias][source].flows[flow_id].flow_last_seen + \
-                       self.instances[alias][source].flows[flow_id].flow_idle_time < \
-                       self.instances[alias][source].getMostRecentFlowTime(thread_id):
+            for process_id in self.instances[alias]:
+                for flow_id in self.instances[alias][process_id].flows:
+                    thread_id = self.instances[alias][process_id].flows[flow_id].thread_id
+                    if self.instances[alias][process_id].flows[flow_id].flow_last_seen + \
+                       self.instances[alias][process_id].flows[flow_id].flow_idle_time < \
+                       self.instances[alias][process_id].getMostRecentFlowTime(thread_id):
                         invalid_flows += [flow_id]
 
         return invalid_flows

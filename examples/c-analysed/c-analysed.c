@@ -558,7 +558,7 @@ static void sighandler(int signum)
         {
             if (nDPIsrvd_verify_flows(current_instance, nDPIsrvd_verify_flows_cb, NULL) != 0)
             {
-                logger(1, "Flow verification failed for instance %llu", current_instance->alias_source_key);
+                logger(1, "Flow verification failed for instance %llu", current_instance->alias_pid_key);
                 verification_failed = 1;
             }
         }
