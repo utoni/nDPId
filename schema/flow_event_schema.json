@@ -1222,7 +1222,7 @@
                             "required": [ "risk", "severity", "risk_score" ],
                             "properties": {
                                 "risk": { "type": "string", "enum": [ "TCP Connection Issues" ] },
-                                "severity": { "type": "string", "enum": [ "Medium" ] },
+                                "severity": { "type": "string", "enum": [ "Low", "Medium" ] },
                                 "risk_score": {
                                     "type": "object",
                                     "required": [ "total", "client", "server" ],
@@ -1317,7 +1317,7 @@
                             "required": [ "risk", "severity", "risk_score" ],
                             "properties": {
                                 "risk": { "type": "string", "enum": [ "Probing Attempt" ] },
-                                "severity": { "type": "string" },
+                                "severity": { "type": "string", "enum": [ "Medium" ] },
                                 "risk_score": {
                                     "type": "object",
                                     "required": [ "total", "client", "server" ],
@@ -1336,7 +1336,7 @@
                             "required": [ "risk", "severity", "risk_score" ],
                             "properties": {
                                 "risk": { "type": "string", "enum": [ "Obfuscated Traffic" ] },
-                                "severity": { "type": "string" },
+                                "severity": { "type": "string", "enum": [ "High" ] },
                                 "risk_score": {
                                     "type": "object",
                                     "required": [ "total", "client", "server" ],
@@ -1355,7 +1355,7 @@
                             "required": [ "risk", "severity", "risk_score" ],
                             "properties": {
                                 "risk": { "type": "string", "enum": [ "(Possible) Slow DoS" ] },
-                                "severity": { "type": "string" },
+                                "severity": { "type": "string", "enum": [ "High" ] },
                                 "risk_score": {
                                     "type": "object",
                                     "required": [ "total", "client", "server" ],
@@ -1374,7 +1374,7 @@
                             "required": [ "risk", "severity", "risk_score" ],
                             "properties": {
                                 "risk": { "type": "string", "enum": [ "Non PQC Compliant Flow" ] },
-                                "severity": { "type": "string" },
+                                "severity": { "type": "string", "enum": [ "Medium" ] },
                                 "risk_score": {
                                     "type": "object",
                                     "required": [ "total", "client", "server" ],
@@ -1393,7 +1393,7 @@
                             "required": [ "risk", "severity", "risk_score" ],
                             "properties": {
                                 "risk": { "type": "string", "enum": [ "Possible AI Inference Traffic" ] },
-                                "severity": { "type": "string" },
+                                "severity": { "type": "string", "enum": [ "Medium" ] },
                                 "risk_score": {
                                     "type": "object",
                                     "required": [ "total", "client", "server" ],
@@ -1401,6 +1401,25 @@
                                         "total": { "type": "number", "minimum": 350, "maximum": 360 },
                                         "client": { "type": "number", "minimum": 235, "maximum": 240 },
                                         "server": { "type": "number", "minimum": 115, "maximum": 120 },
+                                        "additionalProperties": false
+                                    }
+                                }
+                            },
+                            "additionalProperties": false
+                        },
+                        "60": {
+                            "type": "object",
+                            "required": [ "risk", "severity", "risk_score" ],
+                            "properties": {
+                                "risk": { "type": "string", "enum": [ "Non PQC Compliant Flow" ] },
+                                "severity": { "type": "string", "enum": [ "Medium" ] },
+                                "risk_score": {
+                                    "type": "object",
+                                    "required": [ "total", "client", "server" ],
+                                    "properties": {
+                                        "total": { "type": "number", "minimum": 500, "maximum": 500 },
+                                        "client": { "type": "number", "minimum": 370, "maximum": 370 },
+                                        "server": { "type": "number", "minimum": 130, "maximum": 130 },
                                         "additionalProperties": false
                                     }
                                 }
