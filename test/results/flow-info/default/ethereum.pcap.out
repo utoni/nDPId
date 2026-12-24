@@ -530,12 +530,10 @@
               end: [....34] [ip4][..tcp] [..192.168.1.184][56635] -> [.162.228.29.160][30303] [ETHEREUM][Unknown][Crypto_Currency][Acceptable]
               end: [....56] [ip4][..tcp] [..192.168.1.184][56662] -> [..35.229.232.19][30303] [ETHEREUM][GoogleCloud][Crypto_Currency][Acceptable]
           guessed: [....42] [ip4][..tcp] [..192.168.1.184][56644] -> [..13.230.108.42][30303] [ETHEREUM][AWS_EC2][Crypto_Currency][Acceptable]
-                   RISK: Unidirectional Traffic
              idle: [....42] [ip4][..tcp] [..192.168.1.184][56644] -> [..13.230.108.42][30303]
               end: [....53] [ip4][..tcp] [..192.168.1.184][56658] -> [.157.230.152.87][30303] [ETHEREUM][DigitalOcean][Crypto_Currency][Acceptable]
               end: [....15] [ip4][..tcp] [..192.168.1.184][56618] -> [.52.231.165.108][30303] [ETHEREUM][Azure][Crypto_Currency][Acceptable]
           guessed: [....35] [ip4][..tcp] [..192.168.1.184][56637] -> [.35.233.197.131][30303] [ETHEREUM][GoogleCloud][Crypto_Currency][Acceptable]
-                   RISK: Unidirectional Traffic
              idle: [....35] [ip4][..tcp] [..192.168.1.184][56637] -> [.35.233.197.131][30303]
               end: [....44] [ip4][..tcp] [..192.168.1.184][56646] -> [..172.105.94.62][30303] [ETHEREUM][Unknown][Crypto_Currency][Acceptable]
              idle: [.....4] [ip4][..udp] [..192.168.1.184][30303] -> [....3.209.45.79][30303] [ETHEREUM][ETHEREUM][Crypto_Currency][Acceptable]
@@ -554,6 +552,5 @@
              idle: [.....5] [ip4][..udp] [..192.168.1.184][30303] -> [.52.231.165.108][30303] [ETHEREUM][Azure][Crypto_Currency][Acceptable]
               end: [....22] [ip4][..tcp] [..192.168.1.184][56626] -> [178.128.195.220][30303] [ETHEREUM][DigitalOcean][Crypto_Currency][Acceptable]
           guessed: [....21] [ip4][..tcp] [..192.168.1.184][56625] -> [.....5.1.83.226][30303] [ETHEREUM][Unknown][Crypto_Currency][Acceptable]
-                   RISK: Unidirectional Traffic
              idle: [....21] [ip4][..tcp] [..192.168.1.184][56625] -> [.....5.1.83.226][30303]
      DAEMON-EVENT: shutdown

@@ -47,10 +47,8 @@
  detection-update: [.....5] [ip4][..udp] [..192.168.12.67][46013] -> [...91.108.13.52][.1400] [STUN.TelegramVoip][Telegram][VoIP][Acceptable][telegram.org]
               new: [....10] [ip4][.icmp] [..192.168.12.67] -> [....91.108.9.34]
          detected: [....10] [ip4][.icmp] [..192.168.12.67] -> [....91.108.9.34] [ICMP][Telegram][Network][Acceptable]
-                   RISK: Susp Entropy
              idle: [.....2] [ip6][..udp] [..............fe80::76da:38ff:feed:5332][.5353] -> [...............................ff02::fb][.5353] [MDNS][Unknown][Network][Acceptable]
              idle: [....10] [ip4][.icmp] [..192.168.12.67] -> [....91.108.9.34] [ICMP][Telegram][Network][Acceptable]
-                   RISK: Susp Entropy
              idle: [.....7] [ip4][..udp] [..192.168.12.67][39027] -> [...91.108.13.51][..597] [STUN.TelegramVoip][Telegram][VoIP][Acceptable]
              idle: [.....9] [ip4][..udp] [..192.168.12.67][41011] -> [....91.108.9.68][..596] [STUN.TelegramVoip][Telegram][VoIP][Acceptable]
              idle: [.....6] [ip4][..udp] [..192.168.12.67][42567] -> [....91.108.9.34][.1400] [STUN.TelegramVoip][Telegram][VoIP][Acceptable][telegram.org]

@@ -7,11 +7,8 @@
          detected: [.....2] [ip4][..udp] [.192.168.88.208][50085] -> [.87.122.110.156][64738] [Mumble][Unknown][VoIP][Fun]
               new: [.....3] [ip4][..tcp] [.192.168.88.208][50059] -> [.151.101.66.217][..443]
          detected: [.....3] [ip4][..tcp] [.192.168.88.208][50059] -> [.151.101.66.217][..443] [TLS.Mumble][Unknown][VoIP][Fun][publist.mumble.info]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [.....3] [ip4][..tcp] [.192.168.88.208][50059] -> [.151.101.66.217][..443] [TLS.Mumble][Unknown][VoIP][Fun][publist.mumble.info]
-                   RISK: TLS (probably) Not Carrying HTTPS
              idle: [.....1] [ip4][..udp] [.192.168.88.208][50085] -> [...5.39.185.162][64738] [Mumble][Unknown][VoIP][Fun]
              idle: [.....3] [ip4][..tcp] [.192.168.88.208][50059] -> [.151.101.66.217][..443] [TLS.Mumble][Unknown][VoIP][Fun]
-                   RISK: TLS (probably) Not Carrying HTTPS
              idle: [.....2] [ip4][..udp] [.192.168.88.208][50085] -> [.87.122.110.156][64738] [Mumble][Unknown][VoIP][Fun]
      DAEMON-EVENT: shutdown

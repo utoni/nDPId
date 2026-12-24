@@ -8,7 +8,5 @@
           guessed: [.....1] [ip4][..tcp] [..192.168.2.100][58921] -> [.193.174.240.93][..210] [Z3950][Unknown][Network][Acceptable]
               end: [.....1] [ip4][..tcp] [..192.168.2.100][58921] -> [.193.174.240.93][..210]
          detected: [.....2] [ip4][..tcp] [...192.168.0.20][46524] -> [.129.187.139.43][.9991] [Z3950][Unknown][Network][Acceptable]
-                   RISK: Known Proto on Non Std Port
               end: [.....2] [ip4][..tcp] [...192.168.0.20][46524] -> [.129.187.139.43][.9991] [Z3950][Unknown][Network][Acceptable]
-                   RISK: Known Proto on Non Std Port
      DAEMON-EVENT: shutdown

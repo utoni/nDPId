@@ -3668,7 +3668,6 @@ static void jsonize_flow_event(struct nDPId_reader_thread * const reader_thread,
                 ndpi_serialize_start_of_block(&workflow->ndpi_serializer, "ndpi");
                 ndpi_serialize_proto(workflow->ndpi_struct,
                                      &workflow->ndpi_serializer,
-                                     flow->finished.risk,
                                      flow->finished.confidence,
                                      flow->flow_extended.detected_l7_protocol);
                 if (flow->finished.hostname != NULL)
@@ -3703,7 +3702,6 @@ static void jsonize_flow_event(struct nDPId_reader_thread * const reader_thread,
                     {
                         ndpi_serialize_proto(workflow->ndpi_struct,
                                              &workflow->ndpi_serializer,
-                                             flow->info.detection_data->flow.core.risk,
                                              flow->info.detection_data->flow.core.confidence,
                                              flow->flow_extended.detected_l7_protocol);
                     }

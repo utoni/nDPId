@@ -18,9 +18,7 @@
  detection-update: [.....5] [ip4][..udp] [....10.200.2.11][57632] -> [........8.8.8.8][...53] [DNS][Google][Network][Acceptable][android.clients.google.com]
               new: [.....6] [ip4][..udp] [....10.200.2.11][42790] -> [........8.8.8.8][...53]
          detected: [.....6] [ip4][..udp] [....10.200.2.11][42790] -> [........8.8.8.8][...53] [DNS][Google][Network][Acceptable][_.teams.microsoft.com]
-                   RISK: Non-Printable/Invalid Chars Detected
  detection-update: [.....6] [ip4][..udp] [....10.200.2.11][42790] -> [........8.8.8.8][...53] [DNS][Google][Network][Acceptable][_.teams.microsoft.com]
-                   RISK: Non-Printable/Invalid Chars Detected, Error Code
               new: [.....7] [ip4][..udp] [....10.200.2.11][44198] -> [........8.8.8.8][...53]
          detected: [.....7] [ip4][..udp] [....10.200.2.11][44198] -> [........8.8.8.8][...53] [DNS][Google][Network][Acceptable][wide-youtube.l.google.com]
  detection-update: [.....7] [ip4][..udp] [....10.200.2.11][44198] -> [........8.8.8.8][...53] [DNS][Google][Network][Acceptable][wide-youtube.l.google.com]
@@ -41,7 +39,6 @@
              idle: [.....2] [ip4][..udp] [....10.200.2.11][57290] -> [........8.8.8.8][...53] [DNS][Google][Network][Acceptable][teams.skype.com]
              idle: [.....5] [ip4][..udp] [....10.200.2.11][57632] -> [........8.8.8.8][...53] [DNS][Google][Network][Acceptable][android.clients.google.com]
              idle: [.....6] [ip4][..udp] [....10.200.2.11][42790] -> [........8.8.8.8][...53] [DNS][Google][Network][Acceptable][_.teams.microsoft.com]
-                   RISK: Non-Printable/Invalid Chars Detected, Error Code
              idle: [.....7] [ip4][..udp] [....10.200.2.11][44198] -> [........8.8.8.8][...53] [DNS][Google][Network][Acceptable][wide-youtube.l.google.com]
              idle: [....10] [ip4][..udp] [....10.200.2.11][44883] -> [........8.8.8.8][...53] [DNS][Google][Network][Acceptable][instagram.faae1-1.fna.fbcdn.net]
      DAEMON-EVENT: shutdown

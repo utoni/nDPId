@@ -3,7 +3,6 @@
          detected: [.....1] [ip4][..tcp] [......10.0.2.15][42834] -> [162.159.128.233][..443] [TLS.Discord][Cloudflare][Collaborative][Fun][discord.com]
  detection-update: [.....1] [ip4][..tcp] [......10.0.2.15][42834] -> [162.159.128.233][..443] [TLS.Discord][Cloudflare][Collaborative][Fun][discord.com]
  detection-update: [.....1] [ip4][..tcp] [......10.0.2.15][42834] -> [162.159.128.233][..443] [TLS.Discord][Cloudflare][Collaborative][Fun][discord.com]
-                   RISK: TLS Cert Expired
      DAEMON-EVENT: [Processed: 7 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 1 / 1|skipped: 0|!detected: 0|guessed: 0|detection-updates: 2|updates: 0]
               new: [.....2] [ip4][..udp] [..192.168.2.100][56271] -> [..66.22.244.154][50004]
@@ -19,7 +18,6 @@
               new: [.....7] [ip4][..udp] [..192.168.2.100][56271] -> [...66.22.237.11][50004]
          detected: [.....7] [ip4][..udp] [..192.168.2.100][56271] -> [...66.22.237.11][50004] [Discord][Discord][Collaborative][Fun]
              idle: [.....1] [ip4][..tcp] [......10.0.2.15][42834] -> [162.159.128.233][..443] [TLS.Discord][Cloudflare][Collaborative][Fun][discord.com]
-                   RISK: TLS Cert Expired
      DAEMON-EVENT: [Processed: 19 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 6 / 7|skipped: 0|!detected: 0|guessed: 0|detection-updates: 2|updates: 0]
               new: [.....8] [ip4][..udp] [..192.168.2.100][57955] -> [..66.22.196.173][50004]

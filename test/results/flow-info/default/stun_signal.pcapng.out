@@ -15,7 +15,6 @@
          detected: [.....6] [ip4][..udp] [.192.168.12.169][39518] -> [.35.158.183.167][..443] [STUN][AWS_EC2][Network][Acceptable]
               new: [.....7] [ip4][.icmp] [.35.158.183.167] -> [.192.168.12.169]
          detected: [.....7] [ip4][.icmp] [.35.158.183.167] -> [.192.168.12.169] [ICMP][AWS_EC2][Network][Acceptable]
-                   RISK: Susp Entropy
  detection-update: [.....5] [ip4][..udp] [.192.168.12.169][39518] -> [.35.158.183.167][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable][signal.org]
  detection-update: [.....4] [ip4][..udp] [.192.168.12.169][47204] -> [.35.158.183.167][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
  detection-update: [.....4] [ip4][..udp] [.192.168.12.169][47204] -> [.35.158.183.167][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable][signal.org]
@@ -24,9 +23,7 @@
  detection-update: [.....3] [ip4][..udp] [.192.168.12.169][47204] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
  detection-update: [.....6] [ip4][..udp] [.192.168.12.169][39518] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
  detection-update: [.....3] [ip4][..udp] [.192.168.12.169][47204] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
  detection-update: [.....6] [ip4][..udp] [.192.168.12.169][39518] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
               new: [.....8] [ip4][..udp] [.192.168.12.169][43068] -> [.35.158.183.167][.3478]
          detected: [.....8] [ip4][..udp] [.192.168.12.169][43068] -> [.35.158.183.167][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
               new: [.....9] [ip4][..udp] [.192.168.12.169][43068] -> [.35.158.183.167][..443]
@@ -44,9 +41,7 @@
               new: [....14] [ip4][..udp] [.192.168.12.169][43068] -> [.18.195.131.143][61156]
          detected: [....14] [ip4][..udp] [.192.168.12.169][43068] -> [.18.195.131.143][61156] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
  detection-update: [.....9] [ip4][..udp] [.192.168.12.169][43068] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
  detection-update: [....12] [ip4][..udp] [.192.168.12.169][39950] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
           analyse: [....14] [ip4][..udp] [.192.168.12.169][43068] -> [.18.195.131.143][61156] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     0.679|     0.149|     0.201|        40331.911|    3.900]
@@ -58,7 +53,6 @@
                    [PKTLENS.....: 124,92,124,92,132,132,92,124,92,92,124,92,84,56,84,56,124,92,84,84,124,92,56,84,56,56,56,124,92,84,56,84]
                    [ENTROPIES...: 5.8,5.8,5.9,5.8,5.7,5.6,5.9,5.9,5.8,5.8,5.9,5.8,5.7,5.1,5.8,5.3,5.9,5.8,5.8,5.7,5.9,5.8,5.1,5.8,5.2,5.2,5.1,5.8,5.8,5.6,5.1,5.8]
            update: [.....7] [ip4][.icmp] [.35.158.183.167] -> [.192.168.12.169] [ICMP][AWS_EC2][Network][Acceptable]
-                   RISK: Susp Entropy
           analyse: [.....7] [ip4][.icmp] [.35.158.183.167] -> [.192.168.12.169] [ICMP][AWS_EC2][Network][Acceptable]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|    17.079|     1.597|     3.547|     12584568.750|    2.800]
@@ -70,12 +64,10 @@
                    [PKTLENS.....: 76,76,84,84,76,76,76,76,76,124,124,76,76,84,84,76,76,76,76,76,76,76,84,84,76,76,84,84,76,76,84,84]
                    [ENTROPIES...: 5.0,5.2,5.1,5.0,5.1,5.1,5.0,5.0,5.1,5.5,5.7,5.0,5.0,5.0,5.0,4.9,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.1,5.1,5.0,5.0,5.0,5.0,5.1]
            update: [.....3] [ip4][..udp] [.192.168.12.169][47204] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
            update: [.....1] [ip4][..udp] [.192.168.12.169][39518] -> [172.253.121.127][19302] [STUN.SignalVoip][Google][VoIP][Acceptable]
            update: [.....4] [ip4][..udp] [.192.168.12.169][47204] -> [.35.158.183.167][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable][signal.org]
            update: [.....2] [ip4][..udp] [.192.168.12.169][47204] -> [172.253.121.127][19302] [STUN.SignalVoip][Google][VoIP][Acceptable]
            update: [.....6] [ip4][..udp] [.192.168.12.169][39518] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
            update: [.....5] [ip4][..udp] [.192.168.12.169][39518] -> [.35.158.183.167][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable][signal.org]
               new: [....15] [ip4][..udp] [.192.168.12.169][47767] -> [172.253.121.127][19302]
          detected: [....15] [ip4][..udp] [.192.168.12.169][47767] -> [172.253.121.127][19302] [STUN.SignalVoip][Google][VoIP][Acceptable]
@@ -91,7 +83,6 @@
          detected: [....20] [ip4][..udp] [.192.168.12.169][37970] -> [.35.158.122.211][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
               new: [....21] [ip4][.icmp] [.35.158.122.211] -> [.192.168.12.169]
          detected: [....21] [ip4][.icmp] [.35.158.122.211] -> [.192.168.12.169] [ICMP][AWS_EC2][Network][Acceptable]
-                   RISK: Susp Entropy
  detection-update: [....19] [ip4][..udp] [.192.168.12.169][47767] -> [.35.158.122.211][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable][signal.org]
  detection-update: [....20] [ip4][..udp] [.192.168.12.169][37970] -> [.35.158.122.211][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable][signal.org]
               new: [....22] [ip4][..udp] [.192.168.12.169][47767] -> [.18.195.131.143][54054]
@@ -99,9 +90,7 @@
               new: [....23] [ip4][..udp] [.192.168.12.169][47767] -> [.18.195.131.143][61498]
          detected: [....23] [ip4][..udp] [.192.168.12.169][47767] -> [.18.195.131.143][61498] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
  detection-update: [....17] [ip4][..udp] [.192.168.12.169][47767] -> [.35.158.122.211][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
  detection-update: [....18] [ip4][..udp] [.192.168.12.169][37970] -> [.35.158.122.211][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
           analyse: [....23] [ip4][..udp] [.192.168.12.169][47767] -> [.18.195.131.143][61498] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     0.665|     0.153|     0.189|        35784.253|    4.000]
@@ -116,18 +105,13 @@
            update: [....11] [ip4][..udp] [.192.168.12.169][39950] -> [172.253.121.127][19302] [STUN.SignalVoip][Google][VoIP][Acceptable]
            update: [....10] [ip4][..udp] [.192.168.12.169][43068] -> [172.253.121.127][19302] [STUN.SignalVoip][Google][VoIP][Acceptable]
            update: [.....7] [ip4][.icmp] [.35.158.183.167] -> [.192.168.12.169] [ICMP][AWS_EC2][Network][Acceptable]
-                   RISK: Susp Entropy
            update: [....12] [ip4][..udp] [.192.168.12.169][39950] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
            update: [....13] [ip4][..udp] [.192.168.12.169][39950] -> [.35.158.183.167][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable][signal.org]
            update: [.....9] [ip4][..udp] [.192.168.12.169][43068] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
            update: [.....8] [ip4][..udp] [.192.168.12.169][43068] -> [.35.158.183.167][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable][signal.org]
              idle: [.....3] [ip4][..udp] [.192.168.12.169][47204] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
              idle: [....14] [ip4][..udp] [.192.168.12.169][43068] -> [.18.195.131.143][61156] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
              idle: [....17] [ip4][..udp] [.192.168.12.169][47767] -> [.35.158.122.211][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
              idle: [....16] [ip4][..udp] [.192.168.12.169][37970] -> [172.253.121.127][19302] [STUN.SignalVoip][Google][VoIP][Acceptable]
              idle: [.....1] [ip4][..udp] [.192.168.12.169][39518] -> [172.253.121.127][19302] [STUN.SignalVoip][Google][VoIP][Acceptable]
              idle: [.....4] [ip4][..udp] [.192.168.12.169][47204] -> [.35.158.183.167][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable][signal.org]
@@ -138,20 +122,14 @@
              idle: [.....2] [ip4][..udp] [.192.168.12.169][47204] -> [172.253.121.127][19302] [STUN.SignalVoip][Google][VoIP][Acceptable]
              idle: [....15] [ip4][..udp] [.192.168.12.169][47767] -> [172.253.121.127][19302] [STUN.SignalVoip][Google][VoIP][Acceptable]
              idle: [....21] [ip4][.icmp] [.35.158.122.211] -> [.192.168.12.169] [ICMP][AWS_EC2][Network][Acceptable]
-                   RISK: Susp Entropy
              idle: [.....7] [ip4][.icmp] [.35.158.183.167] -> [.192.168.12.169] [ICMP][AWS_EC2][Network][Acceptable]
-                   RISK: Susp Entropy
              idle: [....18] [ip4][..udp] [.192.168.12.169][37970] -> [.35.158.122.211][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
              idle: [.....6] [ip4][..udp] [.192.168.12.169][39518] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
              idle: [....12] [ip4][..udp] [.192.168.12.169][39950] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
              idle: [....20] [ip4][..udp] [.192.168.12.169][37970] -> [.35.158.122.211][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable][signal.org]
              idle: [.....5] [ip4][..udp] [.192.168.12.169][39518] -> [.35.158.183.167][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable][signal.org]
              idle: [....13] [ip4][..udp] [.192.168.12.169][39950] -> [.35.158.183.167][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable][signal.org]
              idle: [.....9] [ip4][..udp] [.192.168.12.169][43068] -> [.35.158.183.167][..443] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
              idle: [....22] [ip4][..udp] [.192.168.12.169][47767] -> [.18.195.131.143][54054] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable]
              idle: [.....8] [ip4][..udp] [.192.168.12.169][43068] -> [.35.158.183.167][.3478] [STUN.SignalVoip][AWS_EC2][VoIP][Acceptable][signal.org]
      DAEMON-EVENT: shutdown

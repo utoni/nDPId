@@ -1,0 +1,7 @@
+     DAEMON-EVENT: init
+     DAEMON-EVENT: [Processed: 0 pkts][ZLib][compressions: 0|diff: 0 / 0]
+     DAEMON-EVENT: [Flows][active: 0 / 0|skipped: 0|!detected: 0|guessed: 0|detection-updates: 0|updates: 0]
+              new: [.....1] [ip4][..tcp] [.......10.0.0.1][50000] -> [.......10.0.0.2][.9090] [MIDSTREAM]
+     not-detected: [.....1] [ip4][..tcp] [.......10.0.0.1][50000] -> [.......10.0.0.2][.9090] [Unknown][Unknown][Unspecified][Unrated]
+             idle: [.....1] [ip4][..tcp] [.......10.0.0.1][50000] -> [.......10.0.0.2][.9090]
+     DAEMON-EVENT: shutdown

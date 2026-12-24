@@ -3,7 +3,6 @@
      DAEMON-EVENT: [Flows][active: 0 / 0|skipped: 0|!detected: 0|guessed: 0|detection-updates: 0|updates: 0]
               new: [.....1][.265] [ip4][..udp] [...10.13.129.30][56295] -> [....10.10.214.6][.5093]
      not-detected: [.....1][.265] [ip4][..udp] [...10.13.129.30][56295] -> [....10.10.214.6][.5093] [Unknown][Unknown][Unspecified][Unrated]
-                   RISK: Susp Entropy
           analyse: [.....1][.265] [ip4][..udp] [...10.13.129.30][56295] -> [....10.10.214.6][.5093] [Unknown][Unknown][Unspecified][Unrated]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........:      0.013|   120.047|     7.761|    29.488|    869527269.147|    1.000]
@@ -15,7 +14,5 @@
                    [PKTLENS.....: 169,550,173,555,171,553,177,710,170,551,171,553,169,550,169,550,449,281,173,555,446,278,171,553,451,283,177,710,445,277,170,551]
                    [ENTROPIES...: 5.9,5.3,5.9,5.3,5.8,5.2,6.0,5.7,5.9,5.3,5.9,5.2,5.9,5.3,5.9,5.2,6.1,6.0,5.9,5.3,6.0,5.9,5.8,5.2,6.1,6.0,6.0,5.7,6.1,6.0,5.9,5.3]
            update: [.....1][.265] [ip4][..udp] [...10.13.129.30][56295] -> [....10.10.214.6][.5093] [Unknown][Unknown][Unspecified][Unrated]
-                   RISK: Susp Entropy
              idle: [.....1][.265] [ip4][..udp] [...10.13.129.30][56295] -> [....10.10.214.6][.5093] [Unknown][Unknown][Unspecified][Unrated]
-                   RISK: Susp Entropy
      DAEMON-EVENT: shutdown

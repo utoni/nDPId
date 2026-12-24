@@ -10,7 +10,6 @@
               new: [.....4][..50] [ip4][..tcp] [....10.10.10.12][55582] -> [....10.10.10.13][27017]
          detected: [.....3][.300] [ip4][..tcp] [....10.10.10.12][55582] -> [....10.10.10.13][27017] [MongoDB][Unknown][Database][Acceptable]
           guessed: [.....2][..50] [ip4][..tcp] [....10.10.10.10][51822] -> [....10.10.10.11][27017] [MongoDB][Unknown][Database][Acceptable]
-                   RISK: Unidirectional Traffic
              idle: [.....2][..50] [ip4][..tcp] [....10.10.10.10][51822] -> [....10.10.10.11][27017]
              idle: [.....1][.300] [ip4][..tcp] [....10.10.10.10][51822] -> [....10.10.10.11][27017] [MongoDB][Unknown][Database][Acceptable]
      DAEMON-EVENT: [Processed: 12 pkts][ZLib][compressions: 0|diff: 0 / 0]
@@ -18,7 +17,6 @@
               new: [.....5][.100] [ip4][..tcp] [....10.10.10.14][61503] -> [....10.10.10.15][27017]
          detected: [.....5][.100] [ip4][..tcp] [....10.10.10.14][61503] -> [....10.10.10.15][27017] [MongoDB][Unknown][Database][Acceptable]
           guessed: [.....4][..50] [ip4][..tcp] [....10.10.10.12][55582] -> [....10.10.10.13][27017] [MongoDB][Unknown][Database][Acceptable]
-                   RISK: Unidirectional Traffic
              idle: [.....4][..50] [ip4][..tcp] [....10.10.10.12][55582] -> [....10.10.10.13][27017]
              idle: [.....3][.300] [ip4][..tcp] [....10.10.10.12][55582] -> [....10.10.10.13][27017] [MongoDB][Unknown][Database][Acceptable]
      DAEMON-EVENT: [Processed: 16 pkts][ZLib][compressions: 0|diff: 0 / 0]
@@ -31,10 +29,8 @@
               new: [.....7][.300] [ip4][..tcp] [....10.10.10.18][64566] -> [....10.10.10.19][30000]
               new: [.....8][..50] [ip4][..tcp] [....10.10.10.18][64566] -> [....10.10.10.19][30000]
          detected: [.....7][.300] [ip4][..tcp] [....10.10.10.18][64566] -> [....10.10.10.19][30000] [MongoDB][Unknown][Database][Acceptable]
-                   RISK: Known Proto on Non Std Port
      not-detected: [.....8][..50] [ip4][..tcp] [....10.10.10.18][64566] -> [....10.10.10.19][30000] [Unknown][Unknown][Unspecified][Unrated]
              idle: [.....8][..50] [ip4][..tcp] [....10.10.10.18][64566] -> [....10.10.10.19][30000]
              idle: [.....7][.300] [ip4][..tcp] [....10.10.10.18][64566] -> [....10.10.10.19][30000] [MongoDB][Unknown][Database][Acceptable]
-                   RISK: Known Proto on Non Std Port
              idle: [.....6][.100] [ip4][..tcp] [....10.10.10.16][51358] -> [....10.10.10.17][27017] [MongoDB][Unknown][Database][Acceptable]
      DAEMON-EVENT: shutdown

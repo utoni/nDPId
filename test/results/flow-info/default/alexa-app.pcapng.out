@@ -29,9 +29,7 @@
  detection-update: [.....9] [ip4][..udp] [..172.16.42.216][53188] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mtalk.google.com]
               new: [....11] [ip4][..tcp] [..172.16.42.216][42878] -> [173.194.223.188][.5228]
          detected: [....11] [ip4][..tcp] [..172.16.42.216][42878] -> [173.194.223.188][.5228] [TLS.GoogleServices][Google][Web][Acceptable][mtalk.google.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....11] [ip4][..tcp] [..172.16.42.216][42878] -> [173.194.223.188][.5228] [TLS.GoogleServices][Google][Web][Acceptable][mtalk.google.com]
-                   RISK: Known Proto on Non Std Port, TLS (probably) Not Carrying HTTPS
               new: [....12] [ip4][..udp] [..172.16.42.216][10462] -> [....172.16.42.1][...53]
          detected: [....12] [ip4][..udp] [..172.16.42.216][10462] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][www.google.com]
  detection-update: [....12] [ip4][..udp] [..172.16.42.216][10462] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][www.google.com]
@@ -39,37 +37,27 @@
          detected: [....13] [ip4][..tcp] [..172.16.42.216][35540] -> [..172.217.9.142][...80] [HTTP.Google][Google][ConnCheck][Acceptable][connectivitycheck.android.com]
               new: [....14] [ip4][.icmp] [....172.16.42.1] -> [..172.16.42.216]
          detected: [....14] [ip4][.icmp] [....172.16.42.1] -> [..172.16.42.216] [ICMP][Unknown][Network][Acceptable]
-                   RISK: Susp Entropy
               new: [....15] [ip4][..udp] [..172.16.42.216][48155] -> [....172.16.42.1][...53]
          detected: [....15] [ip4][..udp] [..172.16.42.216][48155] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][www.amazon.com]
  detection-update: [....15] [ip4][..udp] [..172.16.42.216][48155] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][www.amazon.com]
               new: [....16] [ip4][..tcp] [..172.16.42.216][55242] -> [..52.85.209.197][..443]
          detected: [....16] [ip4][..tcp] [..172.16.42.216][55242] -> [..52.85.209.197][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable][www.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....16] [ip4][..tcp] [..172.16.42.216][55242] -> [..52.85.209.197][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable][www.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....16] [ip4][..tcp] [..172.16.42.216][55242] -> [..52.85.209.197][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable][www.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
               new: [....17] [ip4][..udp] [..172.16.42.216][19967] -> [....172.16.42.1][...53]
          detected: [....17] [ip4][..udp] [..172.16.42.216][19967] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mads.amazon-adsystem.com]
  detection-update: [....17] [ip4][..udp] [..172.16.42.216][19967] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mads.amazon-adsystem.com]
               new: [....18] [ip4][..tcp] [..172.16.42.216][33556] -> [....52.94.232.0][..443]
          detected: [....18] [ip4][..tcp] [..172.16.42.216][33556] -> [....52.94.232.0][..443] [TLS][AmazonAWS][Advertisement][Tracker_Ads][mads.amazon-adsystem.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....18] [ip4][..tcp] [..172.16.42.216][33556] -> [....52.94.232.0][..443] [TLS][AmazonAWS][Advertisement][Tracker_Ads][mads.amazon-adsystem.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....18] [ip4][..tcp] [..172.16.42.216][33556] -> [....52.94.232.0][..443] [TLS][AmazonAWS][Advertisement][Tracker_Ads][mads.amazon-adsystem.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
               new: [....19] [ip4][..udp] [..172.16.42.216][.7358] -> [....172.16.42.1][...53]
          detected: [....19] [ip4][..udp] [..172.16.42.216][.7358] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][firs-ta-g7g.amazon.com]
  detection-update: [....19] [ip4][..udp] [..172.16.42.216][.7358] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][firs-ta-g7g.amazon.com]
               new: [....20] [ip4][..tcp] [..172.16.42.216][53682] -> [..54.239.22.185][..443]
          detected: [....20] [ip4][..tcp] [..172.16.42.216][53682] -> [..54.239.22.185][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][firs-ta-g7g.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....20] [ip4][..tcp] [..172.16.42.216][53682] -> [..54.239.22.185][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][firs-ta-g7g.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....20] [ip4][..tcp] [..172.16.42.216][53682] -> [..54.239.22.185][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][firs-ta-g7g.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
               new: [....21] [ip4][..udp] [..172.16.42.216][41030] -> [....172.16.42.1][...53]
          detected: [....21] [ip4][..udp] [..172.16.42.216][41030] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][alexa.amazon.com]
  detection-update: [....21] [ip4][..udp] [..172.16.42.216][41030] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][alexa.amazon.com]
@@ -93,7 +81,6 @@
               new: [....28] [ip4][..tcp] [..172.16.42.216][45661] -> [..52.94.232.134][..443]
          detected: [....28] [ip4][..tcp] [..172.16.42.216][45661] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [....28] [ip4][..tcp] [..172.16.42.216][45661] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               new: [....29] [ip4][..tcp] [..172.16.42.216][45662] -> [..52.94.232.134][..443]
               new: [....30] [ip4][..tcp] [..172.16.42.216][45663] -> [..52.94.232.134][..443]
               new: [....31] [ip4][..tcp] [..172.16.42.216][40200] -> [.10.201.126.241][.8080]
@@ -101,9 +88,7 @@
          detected: [....29] [ip4][..tcp] [..172.16.42.216][45662] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
          detected: [....30] [ip4][..tcp] [..172.16.42.216][45663] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [....30] [ip4][..tcp] [..172.16.42.216][45663] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [....29] [ip4][..tcp] [..172.16.42.216][45662] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               new: [....33] [ip4][..tcp] [..172.16.42.216][40202] -> [.10.201.126.241][.8080]
               new: [....34] [ip4][..udp] [..172.16.42.216][21391] -> [....172.16.42.1][...53]
          detected: [....34] [ip4][..udp] [..172.16.42.216][21391] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
@@ -159,9 +144,7 @@
          detected: [....43] [ip4][..tcp] [..172.16.42.216][45673] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
          detected: [....44] [ip4][..tcp] [..172.16.42.216][45674] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [....43] [ip4][..tcp] [..172.16.42.216][45673] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [....44] [ip4][..tcp] [..172.16.42.216][45674] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               new: [....45] [ip4][..tcp] [..172.16.42.216][49589] -> [..52.94.232.134][...80]
               new: [....46] [ip4][..tcp] [..172.16.42.216][45676] -> [..52.94.232.134][..443]
               new: [....47] [ip4][..tcp] [..172.16.42.216][45677] -> [..52.94.232.134][..443]
@@ -173,17 +156,12 @@
          detected: [....48] [ip4][..tcp] [..172.16.42.216][45678] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
          detected: [....49] [ip4][..tcp] [..172.16.42.216][45679] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [....47] [ip4][..tcp] [..172.16.42.216][45677] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [....46] [ip4][..tcp] [..172.16.42.216][45676] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [....49] [ip4][..tcp] [..172.16.42.216][45679] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [....48] [ip4][..tcp] [..172.16.42.216][45678] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [....42] [ip4][..tcp] [..172.16.42.216][42130] -> [..72.21.206.135][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][fls-na.amazon.com]
  detection-update: [....42] [ip4][..tcp] [..172.16.42.216][42130] -> [..72.21.206.135][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][fls-na.amazon.com]
- detection-update: [....45] [ip4][..tcp] [..172.16.42.216][49589] -> [..52.94.232.134][...80] [HTTP.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][alexa.amazon.com]
-                   RISK: Error Code
+ detection-update: [....45] [ip4][..tcp] [..172.16.42.216][49589] -> [..52.94.232.134][...80] [HTTP][AmazonAWS][Web][Acceptable][alexa.amazon.com]
           analyse: [....42] [ip4][..tcp] [..172.16.42.216][42130] -> [..72.21.206.135][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][fls-na.amazon.com]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     0.836|     0.167|     0.244|        59552.047|    3.700]
@@ -197,7 +175,6 @@
               new: [....50] [ip4][..tcp] [..172.16.42.216][45680] -> [..52.94.232.134][..443]
          detected: [....50] [ip4][..tcp] [..172.16.42.216][45680] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [....50] [ip4][..tcp] [..172.16.42.216][45680] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               new: [....51] [ip4][..tcp] [..172.16.42.216][34033] -> [..54.239.24.186][..443]
               new: [....52] [ip4][..tcp] [..172.16.42.216][34034] -> [..54.239.24.186][..443]
          detected: [....51] [ip4][..tcp] [..172.16.42.216][34033] -> [..54.239.24.186][..443] [TLS.AmazonAWS][AmazonAWS][Cloud][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
@@ -207,7 +184,6 @@
          detected: [....53] [ip4][..tcp] [..172.16.42.216][45683] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [....52] [ip4][..tcp] [..172.16.42.216][34034] -> [..54.239.24.186][..443] [TLS.AmazonAWS][AmazonAWS][Cloud][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
  detection-update: [....53] [ip4][..tcp] [..172.16.42.216][45683] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               new: [....54] [ip4][..tcp] [..172.16.42.216][54427] -> [..52.85.209.216][..443]
               new: [....55] [ip4][..tcp] [..172.16.42.216][42143] -> [..72.21.206.135][..443]
          detected: [....54] [ip4][..tcp] [..172.16.42.216][54427] -> [..52.85.209.216][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable][www.amazon.com]
@@ -231,20 +207,17 @@
               new: [....57] [ip4][..tcp] [..172.16.42.216][45687] -> [..52.94.232.134][..443]
          detected: [....57] [ip4][..tcp] [..172.16.42.216][45687] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [....57] [ip4][..tcp] [..172.16.42.216][45687] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               new: [....58] [ip4][....2] [........0.0.0.0] -> [......224.0.0.1]
          detected: [....58] [ip4][....2] [........0.0.0.0] -> [......224.0.0.1] [IGMP][Unknown][Network][Acceptable]
               new: [....59] [ip4][..tcp] [..172.16.42.216][45688] -> [..52.94.232.134][..443]
          detected: [....59] [ip4][..tcp] [..172.16.42.216][45688] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [....59] [ip4][..tcp] [..172.16.42.216][45688] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               new: [....60] [ip4][..tcp] [..172.16.42.216][34041] -> [..54.239.24.186][..443]
          detected: [....60] [ip4][..tcp] [..172.16.42.216][34041] -> [..54.239.24.186][..443] [TLS.AmazonAWS][AmazonAWS][Cloud][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
  detection-update: [....60] [ip4][..tcp] [..172.16.42.216][34041] -> [..54.239.24.186][..443] [TLS.AmazonAWS][AmazonAWS][Cloud][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
            update: [.....1] [ip6][icmp6] [.....................................::] -> [......................ff02::1:ffd3:fbc2] [ICMPV6][Unknown][Network][Acceptable]
            update: [.....2] [ip6][icmp6] [.....................................::] -> [...............................ff02::16] [ICMPV6][Unknown][Network][Acceptable]
            update: [....14] [ip4][.icmp] [....172.16.42.1] -> [..172.16.42.216] [ICMP][Unknown][Network][Acceptable]
-                   RISK: Susp Entropy
            update: [.....5] [ip6][icmp6] [..............fe80::7af8:82ff:fed3:fbc2] -> [................................ff02::2] [ICMPV6][Unknown][Network][Acceptable]
               new: [....61] [ip4][..tcp] [..172.16.42.216][42148] -> [..72.21.206.135][..443]
               new: [....62] [ip4][..udp] [..172.16.42.216][44475] -> [....172.16.42.1][...53]
@@ -260,11 +233,8 @@
  detection-update: [....64] [ip4][..udp] [..172.16.42.216][60804] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][api.amazon.com]
               new: [....65] [ip4][..tcp] [..172.16.42.216][41691] -> [..54.239.29.146][..443]
          detected: [....65] [ip4][..tcp] [..172.16.42.216][41691] -> [..54.239.29.146][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][api.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....65] [ip4][..tcp] [..172.16.42.216][41691] -> [..54.239.29.146][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][api.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....65] [ip4][..tcp] [..172.16.42.216][41691] -> [..54.239.29.146][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][api.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
           analyse: [....63] [ip4][..tcp] [..172.16.42.216][54434] -> [..52.85.209.216][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable][www.amazon.com]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     2.897|     0.237|     0.560|       313730.662|    2.800]
@@ -299,26 +269,18 @@
  detection-update: [....69] [ip4][..udp] [..172.16.42.216][25081] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][alexa.amazon.com]
               new: [....73] [ip4][..tcp] [..172.16.42.216][59698] -> [..52.94.232.134][..443]
  detection-update: [....68] [ip4][..tcp] [..172.16.42.216][45694] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
          detected: [....71] [ip4][..tcp] [..172.16.42.216][45696] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
          detected: [....70] [ip4][..tcp] [..172.16.42.216][45695] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
          detected: [....72] [ip4][..tcp] [..172.16.42.216][45697] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [....67] [ip4][..tcp] [..172.16.42.216][45693] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
          detected: [....73] [ip4][..tcp] [..172.16.42.216][59698] -> [..52.94.232.134][..443] [TLS][AmazonAWS][Web][Safe]
-                   RISK: TLS (probably) Not Carrying HTTPS, Missing SNI TLS Extn
  detection-update: [....71] [ip4][..tcp] [..172.16.42.216][45696] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [....70] [ip4][..tcp] [..172.16.42.216][45695] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [....73] [ip4][..tcp] [..172.16.42.216][59698] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable]
-                   RISK: Weak TLS Cipher, TLS (probably) Not Carrying HTTPS, Missing SNI TLS Extn
               new: [....74] [ip4][..tcp] [..172.16.42.216][45698] -> [..52.94.232.134][..443]
          detected: [....74] [ip4][..tcp] [..172.16.42.216][45698] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [....74] [ip4][..tcp] [..172.16.42.216][45698] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [....72] [ip4][..tcp] [..172.16.42.216][45697] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
            update: [.....3] [ip4][..udp] [........0.0.0.0][...68] -> [255.255.255.255][...67] [DHCP][Unknown][Network][Acceptable][android-1c1335ec95a27318]
            update: [.....4] [ip4][..udp] [....172.16.42.1][...67] -> [..172.16.42.216][...68] [DHCP][Unknown][Network][Acceptable]
            update: [.....6] [ip4][..udp] [..172.16.42.216][.3440] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][connectivitycheck.android.com]
@@ -329,9 +291,7 @@
            update: [....23] [ip6][icmp6] [..............fe80::7af8:82ff:fed3:fbc2] -> [...............................ff02::16] [ICMPV6][Unknown][Network][Acceptable]
               new: [....75] [ip4][..tcp] [..172.16.42.216][37113] -> [..52.94.232.134][..443]
          detected: [....75] [ip4][..tcp] [..172.16.42.216][37113] -> [..52.94.232.134][..443] [TLS][AmazonAWS][Web][Safe]
-                   RISK: Obsolete TLS (v1.1 or older)
  detection-update: [....75] [ip4][..tcp] [..172.16.42.216][37113] -> [..52.94.232.134][..443] [TLS][AmazonAWS][Web][Safe]
-                   RISK: Obsolete TLS (v1.1 or older), Weak TLS Cipher
               new: [....76] [ip4][..tcp] [..172.16.42.216][49613] -> [..52.94.232.134][...80]
          detected: [....76] [ip4][..tcp] [..172.16.42.216][49613] -> [..52.94.232.134][...80] [HTTP.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][alexa.amazon.com]
               new: [....77] [ip4][..tcp] [..172.16.42.216][38404] -> [..34.199.52.240][..443]
@@ -356,12 +316,9 @@
          detected: [....80] [ip4][..tcp] [..172.16.42.216][45703] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
          detected: [....81] [ip4][..tcp] [..172.16.42.216][45704] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [....80] [ip4][..tcp] [..172.16.42.216][45703] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [....81] [ip4][..tcp] [..172.16.42.216][45704] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
          detected: [....82] [ip4][..tcp] [..172.16.42.216][45705] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [....82] [ip4][..tcp] [..172.16.42.216][45705] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               new: [....86] [ip4][..tcp] [..172.16.42.216][45709] -> [..52.94.232.134][..443]
               new: [....87] [ip4][..tcp] [..172.16.42.216][45710] -> [..52.94.232.134][..443]
          detected: [....86] [ip4][..tcp] [..172.16.42.216][45709] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
@@ -373,9 +330,7 @@
               new: [....92] [ip4][..tcp] [..172.16.42.216][45715] -> [..52.94.232.134][..443]
               new: [....93] [ip4][..tcp] [..172.16.42.216][49630] -> [..52.94.232.134][...80]
  detection-update: [....87] [ip4][..tcp] [..172.16.42.216][45710] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [....86] [ip4][..tcp] [..172.16.42.216][45709] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
          detected: [....92] [ip4][..tcp] [..172.16.42.216][45715] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
          detected: [....88] [ip4][..tcp] [..172.16.42.216][45711] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
          detected: [....91] [ip4][..tcp] [..172.16.42.216][45714] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
@@ -392,13 +347,9 @@
                    [PKTLENS.....: 60,48,40,279,125,93,40,40,99,1500,174,46,46,174,46,717,40,1500,238,46,525,40,1500,206,525,40,1500,46,557,46,40,1500]
                    [ENTROPIES...: 4.7,5.2,4.8,5.8,6.1,6.1,4.8,4.8,5.9,7.9,6.9,4.6,4.5,6.9,4.6,7.7,4.8,7.9,7.1,4.7,7.6,4.8,7.9,7.0,7.6,4.8,7.9,4.7,7.6,4.7,4.7,7.9]
  detection-update: [....92] [ip4][..tcp] [..172.16.42.216][45715] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [....89] [ip4][..tcp] [..172.16.42.216][45712] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [....91] [ip4][..tcp] [..172.16.42.216][45714] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
- detection-update: [....93] [ip4][..tcp] [..172.16.42.216][49630] -> [..52.94.232.134][...80] [HTTP.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][alexa.amazon.com]
-                   RISK: Error Code
+ detection-update: [....93] [ip4][..tcp] [..172.16.42.216][49630] -> [..52.94.232.134][...80] [HTTP][AmazonAWS][Web][Acceptable][alexa.amazon.com]
               new: [....94] [ip4][..tcp] [..172.16.42.216][34069] -> [..54.239.24.186][..443]
          detected: [....94] [ip4][..tcp] [..172.16.42.216][34069] -> [..54.239.24.186][..443] [TLS.AmazonAWS][AmazonAWS][Cloud][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
               new: [....95] [ip4][..udp] [..172.16.42.216][35726] -> [....172.16.42.1][...53]
@@ -435,21 +386,17 @@
  detection-update: [....98] [ip4][..udp] [..172.16.42.216][41639] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][dp-gw-na-js.amazon.com]
               new: [....99] [ip4][..tcp] [..172.16.42.216][44001] -> [..176.32.101.52][..443]
          detected: [....99] [ip4][..tcp] [..172.16.42.216][44001] -> [..176.32.101.52][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][dp-gw-na-js.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....99] [ip4][..tcp] [..172.16.42.216][44001] -> [..176.32.101.52][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][dp-gw-na-js.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
       ERROR-EVENT: Unknown packet type [1/16]
            update: [.....1] [ip6][icmp6] [.....................................::] -> [......................ff02::1:ffd3:fbc2] [ICMPV6][Unknown][Network][Acceptable]
            update: [.....2] [ip6][icmp6] [.....................................::] -> [...............................ff02::16] [ICMPV6][Unknown][Network][Acceptable]
            update: [....14] [ip4][.icmp] [....172.16.42.1] -> [..172.16.42.216] [ICMP][Unknown][Network][Acceptable]
-                   RISK: Susp Entropy
            update: [....40] [ip4][..udp] [..172.16.42.216][43350] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][fls-na.amazon.com]
            update: [....35] [ip4][..udp] [..172.16.42.216][52077] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][www.amazon.com]
            update: [....34] [ip4][..udp] [..172.16.42.216][21391] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
            update: [....27] [ip4][..udp] [..172.16.42.216][54886] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][pitangui.amazon.com]
            update: [.....5] [ip6][icmp6] [..............fe80::7af8:82ff:fed3:fbc2] -> [................................ff02::2] [ICMPV6][Unknown][Network][Acceptable]
  detection-update: [....88] [ip4][..tcp] [..172.16.42.216][45711] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               new: [...100] [ip4][..tcp] [..172.16.42.216][34073] -> [..54.239.24.186][..443]
               new: [...101] [ip4][..tcp] [..172.16.42.216][34074] -> [..54.239.24.186][..443]
               new: [...102] [ip4][..tcp] [..172.16.42.216][41825] -> [...54.231.72.88][..443]
@@ -470,11 +417,8 @@
          detected: [...104] [ip4][..tcp] [..172.16.42.216][40853] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
          detected: [...107] [ip4][..tcp] [..172.16.42.216][40856] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
  detection-update: [...105] [ip4][..tcp] [..172.16.42.216][40854] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [...104] [ip4][..tcp] [..172.16.42.216][40853] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [...107] [ip4][..tcp] [..172.16.42.216][40856] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
-                   RISK: Weak TLS Cipher
           analyse: [...107] [ip4][..tcp] [..172.16.42.216][40856] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     0.326|     0.037|     0.075|         5555.152|    3.000]
@@ -529,15 +473,10 @@
          detected: [...112] [ip4][..tcp] [..172.16.42.216][45731] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
          detected: [...113] [ip4][..tcp] [..172.16.42.216][45732] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [...110] [ip4][..tcp] [..172.16.42.216][45729] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [...111] [ip4][..tcp] [..172.16.42.216][45730] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [...109] [ip4][..tcp] [..172.16.42.216][45728] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [...112] [ip4][..tcp] [..172.16.42.216][45731] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [...113] [ip4][..tcp] [..172.16.42.216][45732] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               new: [...114] [ip4][..udp] [..172.16.42.216][28614] -> [....172.16.42.1][...53]
          detected: [...114] [ip4][..udp] [..172.16.42.216][28614] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
  detection-update: [...114] [ip4][..udp] [..172.16.42.216][28614] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
@@ -558,7 +497,6 @@
               new: [...117] [ip4][..tcp] [..172.16.42.216][40864] -> [..54.239.29.253][..443]
          detected: [...117] [ip4][..tcp] [..172.16.42.216][40864] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
  detection-update: [...117] [ip4][..tcp] [..172.16.42.216][40864] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
-                   RISK: Weak TLS Cipher
               new: [...118] [ip4][..udp] [..172.16.42.216][.4920] -> [....172.16.42.1][...53]
          detected: [...118] [ip4][..udp] [..172.16.42.216][.4920] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][ecx.images-amazon.com]
  detection-update: [...118] [ip4][..udp] [..172.16.42.216][.4920] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][ecx.images-amazon.com]
@@ -587,7 +525,6 @@
               new: [...125] [ip4][..tcp] [..172.16.42.216][40871] -> [..54.239.29.253][..443]
          detected: [...125] [ip4][..tcp] [..172.16.42.216][40871] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
  detection-update: [...125] [ip4][..tcp] [..172.16.42.216][40871] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
-                   RISK: Weak TLS Cipher
           analyse: [...125] [ip4][..tcp] [..172.16.42.216][40871] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     1.107|     0.141|     0.257|        65864.266|    3.200]
@@ -623,7 +560,6 @@
            update: [.....1] [ip6][icmp6] [.....................................::] -> [......................ff02::1:ffd3:fbc2] [ICMPV6][Unknown][Network][Acceptable]
            update: [.....2] [ip6][icmp6] [.....................................::] -> [...............................ff02::16] [ICMPV6][Unknown][Network][Acceptable]
            update: [....14] [ip4][.icmp] [....172.16.42.1] -> [..172.16.42.216] [ICMP][Unknown][Network][Acceptable]
-                   RISK: Susp Entropy
            update: [....95] [ip4][..udp] [..172.16.42.216][35726] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][s3-external-2.amazonaws.com]
            update: [....19] [ip4][..udp] [..172.16.42.216][.7358] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][firs-ta-g7g.amazon.com]
            update: [....21] [ip4][..udp] [..172.16.42.216][41030] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][alexa.amazon.com]
@@ -650,11 +586,9 @@
               new: [...132] [ip4][..tcp] [..172.16.42.216][40878] -> [..54.239.29.253][..443]
          detected: [...132] [ip4][..tcp] [..172.16.42.216][40878] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
  detection-update: [...132] [ip4][..tcp] [..172.16.42.216][40878] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
-                   RISK: Weak TLS Cipher
               new: [...133] [ip4][..tcp] [..172.16.42.216][45750] -> [..52.94.232.134][..443]
          detected: [...133] [ip4][..tcp] [..172.16.42.216][45750] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [...133] [ip4][..tcp] [..172.16.42.216][45750] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
              idle: [.....2] [ip6][icmp6] [.....................................::] -> [...............................ff02::16] [ICMPV6][Unknown][Network][Acceptable]
              idle: [.....1] [ip6][icmp6] [.....................................::] -> [......................ff02::1:ffd3:fbc2] [ICMPV6][Unknown][Network][Acceptable]
           analyse: [....16] [ip4][..tcp] [..172.16.42.216][55242] -> [..52.85.209.197][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable][www.amazon.com]
@@ -670,9 +604,7 @@
               new: [...134] [ip4][..tcp] [..172.16.42.216][45751] -> [..52.94.232.134][..443]
          detected: [...134] [ip4][..tcp] [..172.16.42.216][45751] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [...134] [ip4][..tcp] [..172.16.42.216][45751] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
              idle: [....14] [ip4][.icmp] [....172.16.42.1] -> [..172.16.42.216] [ICMP][Unknown][Network][Acceptable]
-                   RISK: Susp Entropy
               end: [....22] [ip4][..tcp] [..172.16.42.216][49572] -> [..52.94.232.134][...80] [HTTP.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][alexa.amazon.com]
               end: [....25] [ip4][..tcp] [..172.16.42.216][38363] -> [..34.199.52.240][..443] [TLS.AmazonAWS][AWS_EC2][Cloud][Acceptable][cognito-identity.us-east-1.amazonaws.com]
              idle: [....23] [ip6][icmp6] [..............fe80::7af8:82ff:fed3:fbc2] -> [...............................ff02::16] [ICMPV6][Unknown][Network][Acceptable]
@@ -684,40 +616,25 @@
  detection-update: [...135] [ip4][..udp] [..172.16.42.216][64073] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][alexa.amazon.com]
               new: [...136] [ip4][..tcp] [..172.16.42.216][39750] -> [..52.94.232.134][..443]
          detected: [...136] [ip4][..tcp] [..172.16.42.216][39750] -> [..52.94.232.134][..443] [TLS][AmazonAWS][Web][Safe]
-                   RISK: Obsolete TLS (v1.1 or older)
  detection-update: [...136] [ip4][..tcp] [..172.16.42.216][39750] -> [..52.94.232.134][..443] [TLS][AmazonAWS][Web][Safe]
-                   RISK: Obsolete TLS (v1.1 or older), Weak TLS Cipher
               new: [...137] [ip4][..tcp] [..172.16.42.216][45752] -> [..52.94.232.134][..443]
          detected: [...137] [ip4][..tcp] [..172.16.42.216][45752] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [...137] [ip4][..tcp] [..172.16.42.216][45752] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....36] [ip4][..tcp] [..172.16.42.216][34019] -> [..54.239.24.186][..443] [TLS.AmazonAWS][AmazonAWS][Cloud][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
               end: [....51] [ip4][..tcp] [..172.16.42.216][34033] -> [..54.239.24.186][..443] [TLS.AmazonAWS][AmazonAWS][Cloud][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
               end: [....52] [ip4][..tcp] [..172.16.42.216][34034] -> [..54.239.24.186][..443] [TLS.AmazonAWS][AmazonAWS][Cloud][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
               end: [....28] [ip4][..tcp] [..172.16.42.216][45661] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....29] [ip4][..tcp] [..172.16.42.216][45662] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....30] [ip4][..tcp] [..172.16.42.216][45663] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....43] [ip4][..tcp] [..172.16.42.216][45673] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....44] [ip4][..tcp] [..172.16.42.216][45674] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....46] [ip4][..tcp] [..172.16.42.216][45676] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....47] [ip4][..tcp] [..172.16.42.216][45677] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....48] [ip4][..tcp] [..172.16.42.216][45678] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....49] [ip4][..tcp] [..172.16.42.216][45679] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....50] [ip4][..tcp] [..172.16.42.216][45680] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....53] [ip4][..tcp] [..172.16.42.216][45683] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
-              end: [....45] [ip4][..tcp] [..172.16.42.216][49589] -> [..52.94.232.134][...80] [HTTP.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][alexa.amazon.com]
-                   RISK: Error Code
+              end: [....45] [ip4][..tcp] [..172.16.42.216][49589] -> [..52.94.232.134][...80] [HTTP][AmazonAWS][Web][Acceptable][alexa.amazon.com]
               end: [....37] [ip4][..tcp] [..172.16.42.216][54411] -> [..52.85.209.216][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable][www.amazon.com]
               end: [....38] [ip4][..tcp] [..172.16.42.216][54412] -> [..52.85.209.216][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable][www.amazon.com]
           guessed: [....39] [ip4][..tcp] [..172.16.42.216][54413] -> [..52.85.209.216][..443] [TLS][AWS_Cloudfront][Web][Safe]
@@ -728,7 +645,6 @@
               end: [....55] [ip4][..tcp] [..172.16.42.216][42143] -> [..72.21.206.135][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][fls-na.amazon.com]
               end: [....56] [ip4][..tcp] [..172.16.42.216][42144] -> [..72.21.206.135][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][fls-na.amazon.com]
           guessed: [....32] [ip4][..tcp] [..172.16.42.216][38391] -> [...192.168.11.1][.8080] [HTTP_Proxy][Unknown][Web][Acceptable]
-                   RISK: TCP Connection Issues, Probing Attempt
               end: [....32] [ip4][..tcp] [..172.16.42.216][38391] -> [...192.168.11.1][.8080]
               end: [....26] [ip4][..tcp] [..172.16.42.216][38364] -> [..34.199.52.240][..443] [TLS.AmazonAWS][AWS_EC2][Cloud][Acceptable][cognito-identity.us-east-1.amazonaws.com]
            update: [.....3] [ip4][..udp] [........0.0.0.0][...68] -> [255.255.255.255][...67] [DHCP][Unknown][Network][Acceptable][android-1c1335ec95a27318]
@@ -752,22 +668,16 @@
          detected: [...140] [ip4][..tcp] [..172.16.42.216][50797] -> [..54.239.28.178][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
               new: [...142] [ip4][..tcp] [..172.16.42.216][50799] -> [..54.239.28.178][..443]
  detection-update: [...139] [ip4][..tcp] [..172.16.42.216][50796] -> [..54.239.28.178][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
  detection-update: [...140] [ip4][..tcp] [..172.16.42.216][50797] -> [..54.239.28.178][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
          detected: [...142] [ip4][..tcp] [..172.16.42.216][50799] -> [..54.239.28.178][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [...142] [ip4][..tcp] [..172.16.42.216][50799] -> [..54.239.28.178][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....60] [ip4][..tcp] [..172.16.42.216][34041] -> [..54.239.24.186][..443] [TLS.AmazonAWS][AmazonAWS][Cloud][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
               end: [....57] [ip4][..tcp] [..172.16.42.216][45687] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....59] [ip4][..tcp] [..172.16.42.216][45688] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
            update: [...118] [ip4][..udp] [..172.16.42.216][.4920] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][ecx.images-amazon.com]
               new: [...143] [ip4][..tcp] [..172.16.42.216][50800] -> [..54.239.28.178][..443]
          detected: [...143] [ip4][..tcp] [..172.16.42.216][50800] -> [..54.239.28.178][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
  detection-update: [...143] [ip4][..tcp] [..172.16.42.216][50800] -> [..54.239.28.178][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               new: [...144] [ip4][..udp] [..172.16.42.216][.8669] -> [....172.16.42.1][...53]
          detected: [...144] [ip4][..udp] [..172.16.42.216][.8669] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
  detection-update: [...144] [ip4][..udp] [..172.16.42.216][.8669] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
@@ -790,9 +700,7 @@
                    [PKTLENS.....: 60,48,40,247,1500,1500,385,40,40,40,366,46,99,1500,190,46,1500,99,40,1500,46,669,40,1500,286,46,40,46,1500,46,46,40]
                    [ENTROPIES...: 4.7,5.2,4.8,5.6,6.8,7.3,7.4,4.7,4.8,4.9,7.4,4.6,6.0,7.9,6.9,4.6,7.9,6.0,4.8,7.9,4.7,7.7,4.8,7.9,7.3,4.5,4.8,4.5,7.9,4.6,4.6,4.9]
          detected: [...147] [ip4][..tcp] [..172.16.42.216][38757] -> [..54.239.28.178][..443] [TLS][AmazonAWS][Web][Safe]
-                   RISK: Obsolete TLS (v1.1 or older)
  detection-update: [...147] [ip4][..tcp] [..172.16.42.216][38757] -> [..54.239.28.178][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable]
-                   RISK: Obsolete TLS (v1.1 or older), Weak TLS Cipher
               new: [...148] [ip4][..udp] [..172.16.42.216][14934] -> [....172.16.42.1][...53]
          detected: [...148] [ip4][..udp] [..172.16.42.216][14934] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][www.amazon.com]
  detection-update: [...148] [ip4][..udp] [..172.16.42.216][14934] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][www.amazon.com]
@@ -805,11 +713,8 @@
  detection-update: [...150] [ip4][..udp] [..172.16.42.216][40425] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][android.clients.google.com]
               new: [...151] [ip4][..tcp] [..172.16.42.216][49067] -> [..216.58.194.78][..443]
          detected: [...151] [ip4][..tcp] [..172.16.42.216][49067] -> [..216.58.194.78][..443] [TLS.PlayStore][Google][SoftwareUpdate][Safe][android.clients.google.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [...151] [ip4][..tcp] [..172.16.42.216][49067] -> [..216.58.194.78][..443] [TLS.PlayStore][Google][SoftwareUpdate][Safe][android.clients.google.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [...151] [ip4][..tcp] [..172.16.42.216][49067] -> [..216.58.194.78][..443] [TLS.PlayStore][Google][SoftwareUpdate][Safe][android.clients.google.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
           analyse: [...149] [ip4][..tcp] [..172.16.42.216][41828] -> [..52.85.209.143][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable][www.amazon.com]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     0.106|     0.022|     0.031|          964.869|    3.600]
@@ -837,21 +742,13 @@
  detection-update: [...153] [ip4][..tcp] [..172.16.42.216][41912] -> [...52.84.62.115][..443] [TLS.Amazon][AWS_Cloudfront][CDN_Proxy][Acceptable][images-na.ssl-images-amazon.com]
  detection-update: [...153] [ip4][..tcp] [..172.16.42.216][41912] -> [...52.84.62.115][..443] [TLS.Amazon][AWS_Cloudfront][CDN_Proxy][Acceptable][images-na.ssl-images-amazon.com]
          detected: [...156] [ip4][..tcp] [..172.16.42.216][58048] -> [..54.239.28.178][..443] [TLS][AmazonAWS][Web][Safe]
-                   RISK: Obsolete TLS (v1.1 or older)
  detection-update: [...156] [ip4][..tcp] [..172.16.42.216][58048] -> [..54.239.28.178][..443] [TLS][AmazonAWS][Web][Safe]
-                   RISK: Obsolete TLS (v1.1 or older), Weak TLS Cipher
               end: [....67] [ip4][..tcp] [..172.16.42.216][45693] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....68] [ip4][..tcp] [..172.16.42.216][45694] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....70] [ip4][..tcp] [..172.16.42.216][45695] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....71] [ip4][..tcp] [..172.16.42.216][45696] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....72] [ip4][..tcp] [..172.16.42.216][45697] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....74] [ip4][..tcp] [..172.16.42.216][45698] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....66] [ip4][..tcp] [..172.16.42.216][49606] -> [..52.94.232.134][...80] [HTTP.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][alexa.amazon.com]
               end: [....63] [ip4][..tcp] [..172.16.42.216][54434] -> [..52.85.209.216][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable][www.amazon.com]
               end: [....61] [ip4][..tcp] [..172.16.42.216][42148] -> [..72.21.206.135][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][fls-na.amazon.com]
@@ -868,11 +765,8 @@
            update: [....24] [ip4][..udp] [..172.16.42.216][23559] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][cognito-identity.us-east-1.amazonaws.com]
               new: [...157] [ip4][..tcp] [..172.16.42.216][38483] -> [..52.85.209.143][..443]
          detected: [...157] [ip4][..tcp] [..172.16.42.216][38483] -> [..52.85.209.143][..443] [TLS][AWS_Cloudfront][Web][Safe]
-                   RISK: TLS (probably) Not Carrying HTTPS, Missing SNI TLS Extn
  detection-update: [...157] [ip4][..tcp] [..172.16.42.216][38483] -> [..52.85.209.143][..443] [TLS][AWS_Cloudfront][Web][Safe]
-                   RISK: TLS (probably) Not Carrying HTTPS, Missing SNI TLS Extn
  detection-update: [...157] [ip4][..tcp] [..172.16.42.216][38483] -> [..52.85.209.143][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable]
-                   RISK: TLS (probably) Not Carrying HTTPS, Missing SNI TLS Extn
           analyse: [...157] [ip4][..tcp] [..172.16.42.216][38483] -> [..52.85.209.143][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     0.241|     0.031|     0.057|         3274.655|    3.400]
@@ -917,7 +811,6 @@
              idle: [.....3] [ip4][..udp] [........0.0.0.0][...68] -> [255.255.255.255][...67] [DHCP][Unknown][Network][Acceptable][android-1c1335ec95a27318]
              idle: [....58] [ip4][....2] [........0.0.0.0] -> [......224.0.0.1] [IGMP][Unknown][Network][Acceptable]
               end: [....75] [ip4][..tcp] [..172.16.42.216][37113] -> [..52.94.232.134][..443] [TLS][AmazonAWS][Web][Safe]
-                   RISK: Obsolete TLS (v1.1 or older), Weak TLS Cipher
              idle: [....69] [ip4][..udp] [..172.16.42.216][25081] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][alexa.amazon.com]
               end: [....78] [ip4][..tcp] [..172.16.42.216][34053] -> [..54.239.24.186][..443] [TLS.AmazonAWS][AmazonAWS][Cloud][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
           guessed: [....79] [ip4][..tcp] [..172.16.42.216][34054] -> [..54.239.24.186][..443] [TLS][AmazonAWS][Web][Safe]
@@ -932,85 +825,54 @@
              idle: [...149] [ip4][..tcp] [..172.16.42.216][41828] -> [..52.85.209.143][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable][www.amazon.com]
              idle: [...146] [ip4][..udp] [..172.16.42.216][59908] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][alexa.amazon.com]
               end: [...136] [ip4][..tcp] [..172.16.42.216][39750] -> [..52.94.232.134][..443] [TLS][AmazonAWS][Web][Safe]
-                   RISK: Obsolete TLS (v1.1 or older), Weak TLS Cipher
              idle: [...151] [ip4][..tcp] [..172.16.42.216][49067] -> [..216.58.194.78][..443] [TLS.PlayStore][Google][SoftwareUpdate][Safe][android.clients.google.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
              idle: [....64] [ip4][..udp] [..172.16.42.216][60804] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][api.amazon.com]
              idle: [....11] [ip4][..tcp] [..172.16.42.216][42878] -> [173.194.223.188][.5228] [TLS.GoogleServices][Google][Web][Acceptable][mtalk.google.com]
-                   RISK: Known Proto on Non Std Port, TLS (probably) Not Carrying HTTPS
              idle: [...114] [ip4][..udp] [..172.16.42.216][28614] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
               end: [...115] [ip4][..tcp] [..172.16.42.216][37551] -> [..54.239.24.180][..443] [TLS.AmazonAWS][AmazonAWS][Cloud][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
           guessed: [...116] [ip4][..tcp] [..172.16.42.216][37552] -> [..54.239.24.180][..443] [TLS][AmazonAWS][Web][Safe]
               end: [...116] [ip4][..tcp] [..172.16.42.216][37552] -> [..54.239.24.180][..443]
           guessed: [....31] [ip4][..tcp] [..172.16.42.216][40200] -> [.10.201.126.241][.8080] [HTTP_Proxy][Unknown][Web][Acceptable]
-                   RISK: Unidirectional Traffic, TCP Connection Issues, Probing Attempt
               end: [....31] [ip4][..tcp] [..172.16.42.216][40200] -> [.10.201.126.241][.8080]
           guessed: [....33] [ip4][..tcp] [..172.16.42.216][40202] -> [.10.201.126.241][.8080] [HTTP_Proxy][Unknown][Web][Acceptable]
-                   RISK: Unidirectional Traffic, TCP Connection Issues, Probing Attempt
               end: [....33] [ip4][..tcp] [..172.16.42.216][40202] -> [.10.201.126.241][.8080]
           guessed: [....83] [ip4][..tcp] [..172.16.42.216][40242] -> [.10.201.126.241][.8080] [HTTP_Proxy][Unknown][Web][Acceptable]
-                   RISK: Unidirectional Traffic
              idle: [....83] [ip4][..tcp] [..172.16.42.216][40242] -> [.10.201.126.241][.8080]
              idle: [...147] [ip4][..tcp] [..172.16.42.216][38757] -> [..54.239.28.178][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable]
-                   RISK: Obsolete TLS (v1.1 or older), Weak TLS Cipher
              idle: [...135] [ip4][..udp] [..172.16.42.216][64073] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][alexa.amazon.com]
               end: [....96] [ip4][..tcp] [..172.16.42.216][41820] -> [...54.231.72.88][..443] [TLS.AmazonAWS][AWS_S3][Cloud][Acceptable][s3-external-2.amazonaws.com]
           guessed: [....97] [ip4][..tcp] [..172.16.42.216][41821] -> [...54.231.72.88][..443] [TLS][AWS_S3][Web][Safe]
               end: [....97] [ip4][..tcp] [..172.16.42.216][41821] -> [...54.231.72.88][..443]
               end: [...102] [ip4][..tcp] [..172.16.42.216][41825] -> [...54.231.72.88][..443] [TLS.AmazonAWS][AWS_S3][Cloud][Acceptable][s3-external-2.amazonaws.com]
               end: [...104] [ip4][..tcp] [..172.16.42.216][40853] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [...105] [ip4][..tcp] [..172.16.42.216][40854] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
-                   RISK: Weak TLS Cipher
           guessed: [...106] [ip4][..tcp] [..172.16.42.216][40855] -> [..54.239.29.253][..443] [TLS][AmazonAWS][Web][Safe]
               end: [...106] [ip4][..tcp] [..172.16.42.216][40855] -> [..54.239.29.253][..443]
               end: [...107] [ip4][..tcp] [..172.16.42.216][40856] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [...117] [ip4][..tcp] [..172.16.42.216][40864] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [...125] [ip4][..tcp] [..172.16.42.216][40871] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [...132] [ip4][..tcp] [..172.16.42.216][40878] -> [..54.239.29.253][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][skills-store.amazon.com]
-                   RISK: Weak TLS Cipher
              idle: [.....4] [ip4][..udp] [....172.16.42.1][...67] -> [..172.16.42.216][...68] [DHCP][Unknown][Network][Acceptable]
               end: [....80] [ip4][..tcp] [..172.16.42.216][45703] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....81] [ip4][..tcp] [..172.16.42.216][45704] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....82] [ip4][..tcp] [..172.16.42.216][45705] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
           guessed: [....84] [ip4][..tcp] [..172.16.42.216][45707] -> [..52.94.232.134][..443] [TLS][AmazonAWS][Web][Safe]
               end: [....84] [ip4][..tcp] [..172.16.42.216][45707] -> [..52.94.232.134][..443]
               end: [....86] [ip4][..tcp] [..172.16.42.216][45709] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....87] [ip4][..tcp] [..172.16.42.216][45710] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....88] [ip4][..tcp] [..172.16.42.216][45711] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....89] [ip4][..tcp] [..172.16.42.216][45712] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....91] [ip4][..tcp] [..172.16.42.216][45714] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....92] [ip4][..tcp] [..172.16.42.216][45715] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [...109] [ip4][..tcp] [..172.16.42.216][45728] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [...110] [ip4][..tcp] [..172.16.42.216][45729] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [...111] [ip4][..tcp] [..172.16.42.216][45730] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [...112] [ip4][..tcp] [..172.16.42.216][45731] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [...113] [ip4][..tcp] [..172.16.42.216][45732] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [...133] [ip4][..tcp] [..172.16.42.216][45750] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [...134] [ip4][..tcp] [..172.16.42.216][45751] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [...137] [ip4][..tcp] [..172.16.42.216][45752] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
               end: [....65] [ip4][..tcp] [..172.16.42.216][41691] -> [..54.239.29.146][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][api.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
              idle: [...158] [ip4][..udp] [..172.16.42.216][.2707] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][fls-na.amazon.com]
              idle: [....95] [ip4][..udp] [..172.16.42.216][35726] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][s3-external-2.amazonaws.com]
              idle: [.....6] [ip4][..udp] [..172.16.42.216][.3440] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][connectivitycheck.android.com]
@@ -1030,61 +892,48 @@
           guessed: [....90] [ip4][..tcp] [..172.16.42.216][49627] -> [..52.94.232.134][...80] [HTTP][AmazonAWS][Web][Acceptable]
               end: [....90] [ip4][..tcp] [..172.16.42.216][49627] -> [..52.94.232.134][...80]
               end: [...145] [ip4][..tcp] [..172.16.42.216][44912] -> [...54.239.23.94][..443] [TLS.AmazonAWS][AmazonAWS][Cloud][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
-              end: [....93] [ip4][..tcp] [..172.16.42.216][49630] -> [..52.94.232.134][...80] [HTTP.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][alexa.amazon.com]
-                   RISK: Error Code
+              end: [....93] [ip4][..tcp] [..172.16.42.216][49630] -> [..52.94.232.134][...80] [HTTP][AmazonAWS][Web][Acceptable][alexa.amazon.com]
              idle: [...138] [ip4][..udp] [..172.16.42.216][.4312] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][pitangui.amazon.com]
              idle: [...152] [ip4][..udp] [..172.16.42.216][.4612] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][images-na.ssl-images-amazon.com]
              idle: [...118] [ip4][..udp] [..172.16.42.216][.4920] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][ecx.images-amazon.com]
              idle: [....19] [ip4][..udp] [..172.16.42.216][.7358] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][firs-ta-g7g.amazon.com]
               end: [....16] [ip4][..tcp] [..172.16.42.216][55242] -> [..52.85.209.197][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable][www.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
              idle: [...150] [ip4][..udp] [..172.16.42.216][40425] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][android.clients.google.com]
              idle: [....21] [ip4][..udp] [..172.16.42.216][41030] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][alexa.amazon.com]
              idle: [...144] [ip4][..udp] [..172.16.42.216][.8669] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
              idle: [....98] [ip4][..udp] [..172.16.42.216][41639] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][dp-gw-na-js.amazon.com]
              idle: [...139] [ip4][..tcp] [..172.16.42.216][50796] -> [..54.239.28.178][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
              idle: [...140] [ip4][..tcp] [..172.16.42.216][50797] -> [..54.239.28.178][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
           guessed: [...141] [ip4][..tcp] [..172.16.42.216][50798] -> [..54.239.28.178][..443] [TLS][AmazonAWS][Web][Safe]
               end: [...141] [ip4][..tcp] [..172.16.42.216][50798] -> [..54.239.28.178][..443]
               end: [...142] [ip4][..tcp] [..172.16.42.216][50799] -> [..54.239.28.178][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
              idle: [...143] [ip4][..tcp] [..172.16.42.216][50800] -> [..54.239.28.178][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable][pitangui.amazon.com]
-                   RISK: Weak TLS Cipher
              idle: [....12] [ip4][..udp] [..172.16.42.216][10462] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][www.google.com]
              idle: [....40] [ip4][..udp] [..172.16.42.216][43350] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][fls-na.amazon.com]
              idle: [....62] [ip4][..udp] [..172.16.42.216][44475] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][www.amazon.com]
              idle: [....20] [ip4][..tcp] [..172.16.42.216][53682] -> [..54.239.22.185][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][firs-ta-g7g.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
              idle: [.....8] [ip4][..tcp] [..172.16.42.216][60246] -> [..172.217.9.142][...80] [HTTP.Google][Google][ConnCheck][Acceptable][connectivitycheck.android.com]
               end: [....73] [ip4][..tcp] [..172.16.42.216][59698] -> [..52.94.232.134][..443] [TLS.AmazonAlexa][AmazonAWS][VirtAssistant][Acceptable]
-                   RISK: Weak TLS Cipher, TLS (probably) Not Carrying HTTPS, Missing SNI TLS Extn
              idle: [...103] [ip4][..udp] [..172.16.42.216][14476] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][skills-store.amazon.com]
              idle: [...148] [ip4][..udp] [..172.16.42.216][14934] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][www.amazon.com]
              idle: [....15] [ip4][..udp] [..172.16.42.216][48155] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][www.amazon.com]
               end: [....99] [ip4][..tcp] [..172.16.42.216][44001] -> [..176.32.101.52][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][dp-gw-na-js.amazon.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
              idle: [...159] [ip4][..tcp] [..172.16.42.216][47605] -> [..72.21.206.121][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][fls-na.amazon.com]
              idle: [...160] [ip4][..tcp] [..172.16.42.216][47606] -> [..72.21.206.121][..443] [TLS.Amazon][AmazonAWS][Web][Acceptable][fls-na.amazon.com]
               end: [...156] [ip4][..tcp] [..172.16.42.216][58048] -> [..54.239.28.178][..443] [TLS][AmazonAWS][Web][Safe]
-                   RISK: Obsolete TLS (v1.1 or older), Weak TLS Cipher
              idle: [....35] [ip4][..udp] [..172.16.42.216][52077] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][www.amazon.com]
              idle: [....10] [ip4][..udp] [..172.16.42.216][52603] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][www.google.com]
           guessed: [....85] [ip4][..tcp] [..172.16.42.216][38434] -> [...192.168.11.1][.8080] [HTTP_Proxy][Unknown][Web][Acceptable]
-                   RISK: TCP Connection Issues, Probing Attempt
               end: [....85] [ip4][..tcp] [..172.16.42.216][38434] -> [...192.168.11.1][.8080]
               end: [....77] [ip4][..tcp] [..172.16.42.216][38404] -> [..34.199.52.240][..443] [TLS.AmazonAWS][AWS_EC2][Cloud][Acceptable][cognito-identity.us-east-1.amazonaws.com]
              idle: [....17] [ip4][..udp] [..172.16.42.216][19967] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mads.amazon-adsystem.com]
              idle: [.....9] [ip4][..udp] [..172.16.42.216][53188] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mtalk.google.com]
              idle: [...108] [ip4][..udp] [..172.16.42.216][20922] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][pitangui.amazon.com]
               end: [....18] [ip4][..tcp] [..172.16.42.216][33556] -> [....52.94.232.0][..443] [TLS][AmazonAWS][Advertisement][Tracker_Ads][mads.amazon-adsystem.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
              idle: [....34] [ip4][..udp] [..172.16.42.216][21391] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][mobileanalytics.us-east-1.amazonaws.com]
              idle: [....13] [ip4][..tcp] [..172.16.42.216][35540] -> [..172.217.9.142][...80] [HTTP.Google][Google][ConnCheck][Acceptable][connectivitycheck.android.com]
              idle: [....27] [ip4][..udp] [..172.16.42.216][54886] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][pitangui.amazon.com]
              idle: [.....7] [ip4][..udp] [..172.16.42.216][55619] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][connectivitycheck.android.com]
              idle: [....24] [ip4][..udp] [..172.16.42.216][23559] -> [....172.16.42.1][...53] [DNS][Unknown][Network][Acceptable][cognito-identity.us-east-1.amazonaws.com]
              idle: [...157] [ip4][..tcp] [..172.16.42.216][38483] -> [..52.85.209.143][..443] [TLS.Amazon][AWS_Cloudfront][Web][Acceptable]
-                   RISK: TLS (probably) Not Carrying HTTPS, Missing SNI TLS Extn
      DAEMON-EVENT: shutdown

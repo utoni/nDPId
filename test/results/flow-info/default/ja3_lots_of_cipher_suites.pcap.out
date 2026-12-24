@@ -3,11 +3,7 @@
      DAEMON-EVENT: [Flows][active: 0 / 0|skipped: 0|!detected: 0|guessed: 0|detection-updates: 0|updates: 0]
               new: [.....1][.258] [ip4][..tcp] [..10.206.131.18][58657] -> [..10.206.65.249][..443]
          detected: [.....1][.258] [ip4][..tcp] [..10.206.131.18][58657] -> [..10.206.65.249][..443] [TLS][Unknown][Web][Safe]
-                   RISK: TLS (probably) Not Carrying HTTPS, Missing SNI TLS Extn
  detection-update: [.....1][.258] [ip4][..tcp] [..10.206.131.18][58657] -> [..10.206.65.249][..443] [TLS][Unknown][Web][Safe]
-                   RISK: TLS (probably) Not Carrying HTTPS, Missing SNI TLS Extn
  detection-update: [.....1][.258] [ip4][..tcp] [..10.206.131.18][58657] -> [..10.206.65.249][..443] [TLS][Unknown][Web][Safe]
-                   RISK: TLS (probably) Not Carrying HTTPS, Missing SNI TLS Extn
               end: [.....1][.258] [ip4][..tcp] [..10.206.131.18][58657] -> [..10.206.65.249][..443] [TLS][Unknown][Web][Safe]
-                   RISK: TLS (probably) Not Carrying HTTPS, Missing SNI TLS Extn
      DAEMON-EVENT: shutdown

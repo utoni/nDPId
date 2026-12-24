@@ -4,7 +4,5 @@
               new: [.....1] [ip4][..tcp] [..192.168.1.119][55576] -> [..17.57.144.120][.5223]
          detected: [.....1] [ip4][..tcp] [..192.168.1.119][55576] -> [..17.57.144.120][.5223] [TLS.ApplePush][ApplePush][Cloud][Safe][courier.push.apple.com]
  detection-update: [.....1] [ip4][..tcp] [..192.168.1.119][55576] -> [..17.57.144.120][.5223] [TLS.ApplePush][ApplePush][Cloud][Safe][courier.push.apple.com]
-                   RISK: Known Proto on Non Std Port
              idle: [.....1] [ip4][..tcp] [..192.168.1.119][55576] -> [..17.57.144.120][.5223] [TLS.ApplePush][ApplePush][Cloud][Safe][courier.push.apple.com]
-                   RISK: Known Proto on Non Std Port
      DAEMON-EVENT: shutdown

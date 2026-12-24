@@ -3,7 +3,6 @@
      DAEMON-EVENT: [Flows][active: 0 / 0|skipped: 0|!detected: 0|guessed: 0|detection-updates: 0|updates: 0]
               new: [.....1] [ip4][..tcp] [.147.229.13.222][49307] -> [...185.71.66.39][.9999]
          detected: [.....1] [ip4][..tcp] [.147.229.13.222][49307] -> [...185.71.66.39][.9999] [Mining][Unknown][Mining][Unsafe]
-                   RISK: Unsafe Protocol
           analyse: [.....1] [ip4][..tcp] [.147.229.13.222][49307] -> [...185.71.66.39][.9999] [Mining][Unknown][Mining][Unsafe]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     9.791|     1.953|     3.005|      9028300.177|    3.500]
@@ -18,9 +17,7 @@
      DAEMON-EVENT: [Flows][active: 1 / 1|skipped: 0|!detected: 0|guessed: 0|detection-updates: 0|updates: 0]
               new: [.....2] [ip4][..tcp] [...192.168.2.92][55190] -> [.178.32.196.217][.9050]
          detected: [.....2] [ip4][..tcp] [...192.168.2.92][55190] -> [.178.32.196.217][.9050] [Mining][Unknown][Mining][Unsafe]
-                   RISK: Unsafe Protocol
               end: [.....1] [ip4][..tcp] [.147.229.13.222][49307] -> [...185.71.66.39][.9999] [Mining][Unknown][Mining][Unsafe]
-                   RISK: Unsafe Protocol
           analyse: [.....2] [ip4][..tcp] [...192.168.2.92][55190] -> [.178.32.196.217][.9050] [Mining][Unknown][Mining][Unsafe]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|    50.191|     6.014|    12.034|    144808530.149|    3.200]
@@ -33,10 +30,8 @@
                    [ENTROPIES...: 4.8,5.3,5.2,6.2,5.2,5.3,5.1,5.5,5.5,5.1,5.5,5.5,5.2,5.6,5.5,5.1,5.3,4.9,5.4,5.4,5.5,5.4,5.1,5.2,5.2,5.5,5.0,5.3,5.2,5.5,5.2,5.6]
               new: [.....3] [ip4][..tcp] [..192.168.2.148][46838] -> [..94.23.199.191][.3333]
          detected: [.....3] [ip4][..tcp] [..192.168.2.148][46838] -> [..94.23.199.191][.3333] [Mining][Unknown][Mining][Unsafe]
-                   RISK: Unsafe Protocol
               new: [.....4] [ip4][..tcp] [..192.168.2.148][53846] -> [116.211.167.195][.3333]
          detected: [.....4] [ip4][..tcp] [..192.168.2.148][53846] -> [116.211.167.195][.3333] [Mining][Unknown][Mining][Unsafe]
-                   RISK: Unsafe Protocol
           analyse: [.....3] [ip4][..tcp] [..192.168.2.148][46838] -> [..94.23.199.191][.3333] [Mining][Unknown][Mining][Unsafe]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|    71.693|     7.500|    18.614|    346464978.993|    2.400]
@@ -60,9 +55,6 @@
                    [PKTLENS.....: 60,52,40,138,46,102,40,133,78,159,40,100,46,350,40,350,40,350,40,350,40,350,40,350,40,350,40,350,40,1484,1472,46]
                    [ENTROPIES...: 4.8,4.9,4.8,5.7,4.5,5.4,4.8,5.9,5.4,5.7,4.8,5.5,4.5,4.8,4.8,4.8,4.8,4.7,4.8,4.8,4.8,4.8,4.9,4.8,4.9,4.7,4.9,4.7,4.8,4.5,4.2,4.5]
              idle: [.....3] [ip4][..tcp] [..192.168.2.148][46838] -> [..94.23.199.191][.3333] [Mining][Unknown][Mining][Unsafe]
-                   RISK: Unsafe Protocol
              idle: [.....2] [ip4][..tcp] [...192.168.2.92][55190] -> [.178.32.196.217][.9050] [Mining][Unknown][Mining][Unsafe]
-                   RISK: Unsafe Protocol
              idle: [.....4] [ip4][..tcp] [..192.168.2.148][53846] -> [116.211.167.195][.3333] [Mining][Unknown][Mining][Unsafe]
-                   RISK: Unsafe Protocol
      DAEMON-EVENT: shutdown

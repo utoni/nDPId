@@ -1,0 +1,2 @@
+Flow 1 not-detected: tcp 10.0.0.1:50000 -> 10.0.0.2:9090
+Flow 1 midstream: tcp 10.0.0.1:50000 -> 10.0.0.2:9090

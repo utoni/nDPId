@@ -1,0 +1,12 @@
+Flow 27 not-detected: tcp 2001:db8::2:42000 -> 2001:db8::10:31000
+Flow 28 not-detected: tcp 2001:db8::10:31001 -> 2001:db8::2:42001
+Flow 28 midstream: tcp 2001:db8::10:31001 -> 2001:db8::2:42001
+Flow 3 not-detected: tcp 192.168.10.2:41001 -> 198.51.100.10:30001
+Flow 4 not-detected: tcp 192.168.10.2:41002 -> 198.51.100.10:30002
+Flow 5 not-detected: tcp 192.168.10.2:41003 -> 198.51.100.10:30003
+Flow 6 not-detected: tcp 192.168.10.2:41004 -> 198.51.100.10:30004
+Flow 8 not-detected: tcp 192.168.10.2:41006 -> 198.51.100.10:30006
+Flow 13 not-detected: tcp 192.168.10.2:41011 -> 198.51.100.10:30011
+Flow 16 not-detected: tcp 192.168.10.2:41014 -> 198.51.100.10:30014
+Flow 24 not-detected: tcp 192.168.10.2:41022 -> 198.51.100.10:30022
+Flow 25 not-detected: tcp 192.168.10.2:41023 -> 198.51.100.10:30023

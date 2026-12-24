@@ -10,8 +10,6 @@
              idle: [.....1] [ip4][..tcp] [...192.168.43.1][.1177] -> [.192.168.43.128][.1935] [RTMP][Unknown][Media][Acceptable]
               new: [.....3][.113] [ip4][..tcp] [..10.140.74.206][59509] -> [..193.118.47.46][.6002]
          detected: [.....3][.113] [ip4][..tcp] [..10.140.74.206][59509] -> [..193.118.47.46][.6002] [RTMP][Unknown][Media][Acceptable]
-                   RISK: Known Proto on Non Std Port
              idle: [.....3][.113] [ip4][..tcp] [..10.140.74.206][59509] -> [..193.118.47.46][.6002] [RTMP][Unknown][Media][Acceptable]
-                   RISK: Known Proto on Non Std Port
              idle: [.....2][.113] [ip4][..tcp] [..10.140.80.204][49757] -> [.203.205.224.48][.1935] [RTMP][Tencent][Media][Acceptable]
      DAEMON-EVENT: shutdown

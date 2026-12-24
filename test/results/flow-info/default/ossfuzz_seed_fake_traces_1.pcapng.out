@@ -8,50 +8,40 @@
      not-detected: [.....1] [ip4][..udp] [......127.0.0.1][....1] -> [......127.0.0.1][....2] [Unknown][Unknown][Unspecified][Unrated]
              idle: [.....1] [ip4][..udp] [......127.0.0.1][....1] -> [......127.0.0.1][....2]
            update: [.....2] [ip4][..udp] [......127.0.0.1][.1119] -> [......127.0.0.1][.1120]
-         detected: [.....2] [ip4][..udp] [......127.0.0.1][.1119] -> [......127.0.0.1][.1120] [Protobuf][Unknown][Network][Safe]
-                   RISK: Unidirectional Traffic
-           update: [.....2] [ip4][..udp] [......127.0.0.1][.1119] -> [......127.0.0.1][.1120] [Protobuf][Unknown][Network][Safe]
-                   RISK: Unidirectional Traffic
+           update: [.....2] [ip4][..udp] [......127.0.0.1][.1119] -> [......127.0.0.1][.1120]
      DAEMON-EVENT: [Processed: 10 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 1 / 2|skipped: 0|!detected: 1|guessed: 0|detection-updates: 0|updates: 2]
               new: [.....3] [ip4][..tcp] [..192.168.1.128][....1] -> [.12.129.206.130][.1119] [MIDSTREAM]
-             idle: [.....2] [ip4][..udp] [......127.0.0.1][.1119] -> [......127.0.0.1][.1120] [Protobuf][Unknown][Network][Safe]
-                   RISK: Unidirectional Traffic
+          guessed: [.....2] [ip4][..udp] [......127.0.0.1][.1119] -> [......127.0.0.1][.1120] [Blizzard][Unknown][Game][Fun]
+             idle: [.....2] [ip4][..udp] [......127.0.0.1][.1119] -> [......127.0.0.1][.1120]
               new: [.....4] [ip4][..tcp] [..192.168.1.128][....1] -> [121.254.200.130][.1119] [MIDSTREAM]
               new: [.....5] [ip4][..tcp] [..192.168.1.128][....1] -> [....202.9.66.76][.1119] [MIDSTREAM]
               new: [.....6] [ip4][..tcp] [..192.168.1.128][....1] -> [.12.129.236.254][.1119] [MIDSTREAM]
      DAEMON-EVENT: [Processed: 14 pkts][ZLib][compressions: 0|diff: 0 / 0]
-     DAEMON-EVENT: [Flows][active: 4 / 6|skipped: 0|!detected: 1|guessed: 0|detection-updates: 0|updates: 2]
+     DAEMON-EVENT: [Flows][active: 4 / 6|skipped: 0|!detected: 1|guessed: 1|detection-updates: 0|updates: 2]
               new: [.....7] [ip4][..udp] [......127.0.0.1][..100] -> [......127.0.0.1][..200]
            update: [.....7] [ip4][..udp] [......127.0.0.1][..100] -> [......127.0.0.1][..200]
      DAEMON-EVENT: [Processed: 16 pkts][ZLib][compressions: 0|diff: 0 / 0]
-     DAEMON-EVENT: [Flows][active: 5 / 7|skipped: 0|!detected: 1|guessed: 0|detection-updates: 0|updates: 3]
+     DAEMON-EVENT: [Flows][active: 5 / 7|skipped: 0|!detected: 1|guessed: 1|detection-updates: 0|updates: 3]
               new: [.....8] [ip4][..udp] [......127.0.0.1][17788] -> [......127.0.0.1][17788]
      not-detected: [.....7] [ip4][..udp] [......127.0.0.1][..100] -> [......127.0.0.1][..200] [Unknown][Unknown][Unspecified][Unrated]
              idle: [.....7] [ip4][..udp] [......127.0.0.1][..100] -> [......127.0.0.1][..200]
           guessed: [.....4] [ip4][..tcp] [..192.168.1.128][....1] -> [121.254.200.130][.1119] [Blizzard][Unknown][Game][Fun]
-                   RISK: Unidirectional Traffic, TCP Connection Issues
              idle: [.....4] [ip4][..tcp] [..192.168.1.128][....1] -> [121.254.200.130][.1119]
           guessed: [.....6] [ip4][..tcp] [..192.168.1.128][....1] -> [.12.129.236.254][.1119] [Blizzard][Unknown][Game][Fun]
-                   RISK: Unidirectional Traffic, TCP Connection Issues
              idle: [.....6] [ip4][..tcp] [..192.168.1.128][....1] -> [.12.129.236.254][.1119]
           guessed: [.....3] [ip4][..tcp] [..192.168.1.128][....1] -> [.12.129.206.130][.1119] [Blizzard][Unknown][Game][Fun]
-                   RISK: Unidirectional Traffic, TCP Connection Issues
              idle: [.....3] [ip4][..tcp] [..192.168.1.128][....1] -> [.12.129.206.130][.1119]
           guessed: [.....5] [ip4][..tcp] [..192.168.1.128][....1] -> [....202.9.66.76][.1119] [Blizzard][Blizzard][Game][Fun]
-                   RISK: Unidirectional Traffic, TCP Connection Issues
              idle: [.....5] [ip4][..tcp] [..192.168.1.128][....1] -> [....202.9.66.76][.1119]
      DAEMON-EVENT: [Processed: 17 pkts][ZLib][compressions: 0|diff: 0 / 0]
-     DAEMON-EVENT: [Flows][active: 1 / 8|skipped: 0|!detected: 2|guessed: 4|detection-updates: 0|updates: 3]
+     DAEMON-EVENT: [Flows][active: 1 / 8|skipped: 0|!detected: 2|guessed: 5|detection-updates: 0|updates: 3]
               new: [.....9] [ip4][..tcp] [..192.168.1.128][....1] -> [........1.2.3.4][...10] [MIDSTREAM]
      not-detected: [.....8] [ip4][..udp] [......127.0.0.1][17788] -> [......127.0.0.1][17788] [Unknown][Unknown][Unspecified][Unrated]
-                   RISK: Unidirectional Traffic
              idle: [.....8] [ip4][..udp] [......127.0.0.1][17788] -> [......127.0.0.1][17788]
               new: [....10] [ip4][..tcp] [..192.168.1.128][....1] -> [........1.2.3.4][...11] [MIDSTREAM]
      not-detected: [.....9] [ip4][..tcp] [..192.168.1.128][....1] -> [........1.2.3.4][...10] [Unknown][Unknown][Unspecified][Unrated]
-                   RISK: Unidirectional Traffic, TCP Connection Issues
              idle: [.....9] [ip4][..tcp] [..192.168.1.128][....1] -> [........1.2.3.4][...10]
      not-detected: [....10] [ip4][..tcp] [..192.168.1.128][....1] -> [........1.2.3.4][...11] [Unknown][Unknown][Unspecified][Unrated]
-                   RISK: Unidirectional Traffic, TCP Connection Issues
              idle: [....10] [ip4][..tcp] [..192.168.1.128][....1] -> [........1.2.3.4][...11]
      DAEMON-EVENT: shutdown

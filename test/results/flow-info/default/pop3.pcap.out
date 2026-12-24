@@ -3,26 +3,19 @@
      DAEMON-EVENT: [Flows][active: 0 / 0|skipped: 0|!detected: 0|guessed: 0|detection-updates: 0|updates: 0]
               new: [.....1] [ip4][..tcp] [143.225.229.181][35287] -> [....74.208.5.28][..110]
          detected: [.....1] [ip4][..tcp] [143.225.229.181][35287] -> [....74.208.5.28][..110] [POP3][Unknown][Email][Unsafe]
-                   RISK: Unsafe Protocol, Clear-Text Credentials
      DAEMON-EVENT: [Processed: 31 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 1 / 1|skipped: 0|!detected: 0|guessed: 0|detection-updates: 0|updates: 0]
               new: [.....2] [ip4][..tcp] [....192.168.0.4][26272] -> [.212.227.15.166][..110]
          detected: [.....2] [ip4][..tcp] [....192.168.0.4][26272] -> [.212.227.15.166][..110] [POP3][Unknown][Email][Unsafe]
-                   RISK: Unsafe Protocol
               end: [.....1] [ip4][..tcp] [143.225.229.181][35287] -> [....74.208.5.28][..110] [POP3][Unknown][Email][Unsafe]
-                   RISK: Unsafe Protocol, Clear-Text Credentials
               new: [.....3] [ip4][..tcp] [....192.168.0.4][26284] -> [.212.227.15.166][..110]
          detected: [.....3] [ip4][..tcp] [....192.168.0.4][26284] -> [.212.227.15.166][..110] [POP3][Unknown][Email][Unsafe]
-                   RISK: Unsafe Protocol
               new: [.....4] [ip4][..tcp] [....192.168.0.4][26304] -> [.212.227.15.166][..110]
          detected: [.....4] [ip4][..tcp] [....192.168.0.4][26304] -> [.212.227.15.166][..110] [POP3][Unknown][Email][Unsafe]
-                   RISK: Unsafe Protocol
               new: [.....5] [ip4][..tcp] [....192.168.0.4][26308] -> [.212.227.15.166][..110]
          detected: [.....5] [ip4][..tcp] [....192.168.0.4][26308] -> [.212.227.15.166][..110] [POP3][Unknown][Email][Unsafe]
-                   RISK: Unsafe Protocol
               new: [.....6] [ip4][..tcp] [....192.168.0.4][26383] -> [.212.227.15.166][..110]
          detected: [.....6] [ip4][..tcp] [....192.168.0.4][26383] -> [.212.227.15.166][..110] [POP3][Unknown][Email][Unsafe]
-                   RISK: Unsafe Protocol
           analyse: [.....6] [ip4][..tcp] [....192.168.0.4][26383] -> [.212.227.15.166][..110] [POP3][Unknown][Email][Unsafe]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     0.112|     0.063|     0.038|         1429.214|    4.600]
@@ -34,13 +27,8 @@
                    [PKTLENS.....: 52,52,40,97,46,58,66,46,131,52,58,106,131,46,58,46,72,46,132,48,58,1500,40,1500,1500,40,1229,48,58,1500,40,1500]
                    [ENTROPIES...: 4.4,4.9,4.8,5.7,5.0,5.4,5.2,4.9,5.5,5.0,5.2,5.8,5.4,4.9,5.1,4.8,5.1,4.9,5.7,5.0,5.3,6.0,4.8,5.3,5.3,4.8,5.4,5.0,5.3,5.6,4.7,5.8]
               end: [.....2] [ip4][..tcp] [....192.168.0.4][26272] -> [.212.227.15.166][..110] [POP3][Unknown][Email][Unsafe]
-                   RISK: Unsafe Protocol
               end: [.....3] [ip4][..tcp] [....192.168.0.4][26284] -> [.212.227.15.166][..110] [POP3][Unknown][Email][Unsafe]
-                   RISK: Unsafe Protocol
               end: [.....4] [ip4][..tcp] [....192.168.0.4][26304] -> [.212.227.15.166][..110] [POP3][Unknown][Email][Unsafe]
-                   RISK: Unsafe Protocol
               end: [.....5] [ip4][..tcp] [....192.168.0.4][26308] -> [.212.227.15.166][..110] [POP3][Unknown][Email][Unsafe]
-                   RISK: Unsafe Protocol
               end: [.....6] [ip4][..tcp] [....192.168.0.4][26383] -> [.212.227.15.166][..110] [POP3][Unknown][Email][Unsafe]
-                   RISK: Unsafe Protocol
      DAEMON-EVENT: shutdown

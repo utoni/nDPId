@@ -1,0 +1,3 @@
+Flow 6 not-detected: tcp 10.30.0.2:41003 -> 10.30.0.3:5222
+Flow 7 not-detected: tcp 10.30.0.2:41004 -> 10.30.0.3:7002
+Flow 8 not-detected: tcp 10.30.0.2:41005 -> 10.30.0.3:7003

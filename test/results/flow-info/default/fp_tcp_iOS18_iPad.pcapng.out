@@ -1,0 +1,7 @@
+     DAEMON-EVENT: init
+     DAEMON-EVENT: [Processed: 0 pkts][ZLib][compressions: 0|diff: 0 / 0]
+     DAEMON-EVENT: [Flows][active: 0 / 0|skipped: 0|!detected: 0|guessed: 0|detection-updates: 0|updates: 0]
+              new: [.....1] [ip4][..tcp] [....192.168.2.7][57988] -> [..17.248.209.54][..443]
+          guessed: [.....1] [ip4][..tcp] [....192.168.2.7][57988] -> [..17.248.209.54][..443] [TLS][Apple][Web][Safe]
+             idle: [.....1] [ip4][..tcp] [....192.168.2.7][57988] -> [..17.248.209.54][..443]
+     DAEMON-EVENT: shutdown

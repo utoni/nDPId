@@ -22,15 +22,12 @@
               new: [.....8] [ip4][..udp] [..192.168.1.183][38613] -> [..192.168.1.253][...53]
          detected: [.....8] [ip4][..udp] [..192.168.1.183][38613] -> [..192.168.1.253][...53] [DNS][Unknown][Network][Acceptable][test.lan]
  detection-update: [.....7] [ip4][..udp] [..192.168.1.183][39434] -> [..192.168.1.253][...53] [DNS][Unknown][Network][Acceptable][test.lan]
-                   RISK: Minor Issues
  detection-update: [.....5] [ip4][..udp] [......127.0.0.1][53154] -> [.....127.0.0.53][...53] [DNS][Unknown][Network][Acceptable][test.lan]
-                   RISK: Minor Issues
  detection-update: [.....8] [ip4][..udp] [..192.168.1.183][38613] -> [..192.168.1.253][...53] [DNS][Unknown][Network][Acceptable][test.lan]
  detection-update: [.....6] [ip4][..udp] [......127.0.0.1][56496] -> [.....127.0.0.53][...53] [DNS][Unknown][Network][Acceptable][test.lan]
               new: [.....9] [ip4][..tcp] [......127.0.0.1][41796] -> [......127.0.0.1][.1234]
          detected: [.....9] [ip4][..tcp] [......127.0.0.1][41796] -> [......127.0.0.1][.1234] [TLS][Unknown][Web][Safe][test.lan]
  detection-update: [.....9] [ip4][..tcp] [......127.0.0.1][41796] -> [......127.0.0.1][.1234] [TLS][Unknown][Web][Safe][test.lan]
-                   RISK: Known Proto on Non Std Port
               new: [....10] [ip4][..tcp] [..192.168.1.183][58730] -> [142.250.180.142][..443]
          detected: [....10] [ip4][..tcp] [..192.168.1.183][58730] -> [142.250.180.142][..443] [TLS.YouTube][Google][Media][Fun][www.youtube.com]
  detection-update: [....10] [ip4][..tcp] [..192.168.1.183][58730] -> [142.250.180.142][..443] [TLS.YouTube][Google][Media][Fun][www.youtube.com]
@@ -48,13 +45,10 @@
              idle: [....10] [ip4][..tcp] [..192.168.1.183][58730] -> [142.250.180.142][..443] [TLS.YouTube][Google][Media][Fun][www.youtube.com]
              idle: [.....4] [ip4][..udp] [..192.168.1.183][54260] -> [..192.168.1.253][...53] [DNS][Unknown][Network][Acceptable][www.youtube.com]
              idle: [.....9] [ip4][..tcp] [......127.0.0.1][41796] -> [......127.0.0.1][.1234] [TLS][Unknown][Web][Safe][test.lan]
-                   RISK: Known Proto on Non Std Port
              idle: [.....2] [ip4][..udp] [......127.0.0.1][52786] -> [.....127.0.0.53][...53] [DNS][Unknown][Network][Acceptable][www.youtube.com]
              idle: [.....5] [ip4][..udp] [......127.0.0.1][53154] -> [.....127.0.0.53][...53] [DNS][Unknown][Network][Acceptable][test.lan]
-                   RISK: Minor Issues
              idle: [.....6] [ip4][..udp] [......127.0.0.1][56496] -> [.....127.0.0.53][...53] [DNS][Unknown][Network][Acceptable][test.lan]
              idle: [.....8] [ip4][..udp] [..192.168.1.183][38613] -> [..192.168.1.253][...53] [DNS][Unknown][Network][Acceptable][test.lan]
              idle: [.....7] [ip4][..udp] [..192.168.1.183][39434] -> [..192.168.1.253][...53] [DNS][Unknown][Network][Acceptable][test.lan]
-                   RISK: Minor Issues
              idle: [.....1] [ip4][..tcp] [......127.0.0.1][60654] -> [......127.0.0.1][.1080] [SOCKS][Unknown][Web][Acceptable]
      DAEMON-EVENT: shutdown

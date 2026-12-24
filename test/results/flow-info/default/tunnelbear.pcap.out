@@ -53,19 +53,13 @@
               new: [....11] [ip4][..tcp] [..10.158.132.91][51120] -> [........8.8.8.8][...53] [MIDSTREAM]
               new: [....12] [ip4][..tcp] [.......10.8.0.1][60224] -> [...157.240.7.32][..443]
          detected: [....12] [ip4][..tcp] [.......10.8.0.1][60224] -> [...157.240.7.32][..443] [TLS.FacebookMessenger][Facebook][Chat][Acceptable][mqtt-mini.facebook.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....12] [ip4][..tcp] [.......10.8.0.1][60224] -> [...157.240.7.32][..443] [TLS.FacebookMessenger][Facebook][Chat][Acceptable][mqtt-mini.facebook.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
               new: [....13] [ip4][..tcp] [.......10.8.0.1][47594] -> [..99.83.135.170][..443]
          detected: [....13] [ip4][..tcp] [.......10.8.0.1][47594] -> [..99.83.135.170][..443] [TLS][AmazonAWS][Web][Safe][capi.grammarly.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....13] [ip4][..tcp] [.......10.8.0.1][47594] -> [..99.83.135.170][..443] [TLS][AmazonAWS][Web][Safe][capi.grammarly.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....13] [ip4][..tcp] [.......10.8.0.1][47594] -> [..99.83.135.170][..443] [TLS][AmazonAWS][Web][Safe][capi.grammarly.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
               new: [....14] [ip4][..tcp] [.......10.8.0.1][47046] -> [.74.125.200.188][.5228]
          detected: [....14] [ip4][..tcp] [.......10.8.0.1][47046] -> [.74.125.200.188][.5228] [TLS.GoogleServices][Google][Web][Acceptable][mtalk.google.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
               end: [.....3] [ip4][..tcp] [.......10.8.0.1][45104] -> [..104.17.115.40][..443] [TLS.TunnelBear][Cloudflare][VPN][Acceptable][api.polargrizzly.com]
               end: [.....4] [ip4][..tcp] [.......10.8.0.1][45106] -> [..104.17.115.40][..443] [TLS.TunnelBear][Cloudflare][VPN][Acceptable][api.polargrizzly.com]
               end: [.....5] [ip4][..tcp] [.......10.8.0.1][45108] -> [..104.17.115.40][..443] [TLS.TunnelBear][Cloudflare][VPN][Acceptable][api.polargrizzly.com]
@@ -73,7 +67,6 @@
               end: [.....8] [ip4][..tcp] [.......10.8.0.1][45124] -> [..104.17.115.40][..443] [TLS.TunnelBear][Cloudflare][VPN][Acceptable][api.polargrizzly.com]
               end: [.....9] [ip4][..tcp] [.......10.8.0.1][45126] -> [..104.17.115.40][..443] [TLS.TunnelBear][Cloudflare][VPN][Acceptable][api.polargrizzly.com]
  detection-update: [....14] [ip4][..tcp] [.......10.8.0.1][47046] -> [.74.125.200.188][.5228] [TLS.GoogleServices][Google][Web][Acceptable][mtalk.google.com]
-                   RISK: Known Proto on Non Std Port, TLS (probably) Not Carrying HTTPS
               new: [....15] [ip4][..tcp] [.......10.8.0.1][33830] -> [..104.17.114.40][..443]
          detected: [....15] [ip4][..tcp] [.......10.8.0.1][33830] -> [..104.17.114.40][..443] [TLS.TunnelBear][Cloudflare][VPN][Acceptable][api.polargrizzly.com]
               new: [....16] [ip4][..tcp] [.......10.8.0.1][50904] -> [.104.17.154.236][..443]
@@ -108,7 +101,6 @@
               new: [....22] [ip4][..tcp] [.......10.8.0.1][33858] -> [..104.17.114.40][..443]
          detected: [....22] [ip4][..tcp] [.......10.8.0.1][33858] -> [..104.17.114.40][..443] [TLS.TunnelBear][Cloudflare][VPN][Acceptable][api.polargrizzly.com]
              idle: [....13] [ip4][..tcp] [.......10.8.0.1][47594] -> [..99.83.135.170][..443] [TLS][AmazonAWS][Web][Safe][capi.grammarly.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
               end: [....15] [ip4][..tcp] [.......10.8.0.1][33830] -> [..104.17.114.40][..443] [TLS.TunnelBear][Cloudflare][VPN][Acceptable][api.polargrizzly.com]
               end: [....17] [ip4][..tcp] [.......10.8.0.1][33838] -> [..104.17.114.40][..443] [TLS.TunnelBear][Cloudflare][VPN][Acceptable][api.polargrizzly.com]
               end: [....18] [ip4][..tcp] [.......10.8.0.1][33842] -> [..104.17.114.40][..443] [TLS.TunnelBear][Cloudflare][VPN][Acceptable][api.polargrizzly.com]
@@ -119,11 +111,9 @@
              idle: [....21] [ip4][..tcp] [.......10.8.0.1][48222] -> [162.247.243.188][..443] [TLS][Unknown][Advertisement][Tracker_Ads][mobile-collector.newrelic.com]
               end: [....10] [ip4][..tcp] [..10.158.132.91][38398] -> [..104.17.114.40][..443] [TLS.TunnelBear][Cloudflare][VPN][Acceptable]
              idle: [....14] [ip4][..tcp] [.......10.8.0.1][47046] -> [.74.125.200.188][.5228] [TLS.GoogleServices][Google][Web][Acceptable][mtalk.google.com]
-                   RISK: Known Proto on Non Std Port, TLS (probably) Not Carrying HTTPS
              idle: [.....2] [ip4][..tcp] [.......10.8.0.1][50178] -> [.104.17.154.236][..443] [TLS.TunnelBear][Cloudflare][VPN][Acceptable][api.tunnelbear.com]
              idle: [....16] [ip4][..tcp] [.......10.8.0.1][50904] -> [.104.17.154.236][..443] [TLS.TunnelBear][Cloudflare][VPN][Acceptable][api.tunnelbear.com]
              idle: [....12] [ip4][..tcp] [.......10.8.0.1][60224] -> [...157.240.7.32][..443] [TLS.FacebookMessenger][Facebook][Chat][Acceptable][mqtt-mini.facebook.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
           guessed: [....11] [ip4][..tcp] [..10.158.132.91][51120] -> [........8.8.8.8][...53] [DNS][Google][Network][Acceptable]
               end: [....11] [ip4][..tcp] [..10.158.132.91][51120] -> [........8.8.8.8][...53]
      DAEMON-EVENT: shutdown

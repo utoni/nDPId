@@ -543,7 +543,6 @@
              idle: [...101] [ip4][..udp] [...192.168.3.23][41423] -> [.20.237.164.226][.9999] [GearUP_Booster][Azure][VPN][Acceptable]
              idle: [....90] [ip4][..udp] [...192.168.3.23][38354] -> [.....20.249.1.0][.9999] [GearUP_Booster][Azure][VPN][Acceptable]
           guessed: [...117] [ip4][..udp] [...192.168.3.23][47302] -> [.142.251.143.54][..443] [QUIC][Google][Web][Acceptable]
-                   RISK: Susp Entropy
              idle: [...117] [ip4][..udp] [...192.168.3.23][47302] -> [.142.251.143.54][..443]
              idle: [...120] [ip4][..udp] [...192.168.3.23][49928] -> [...52.77.92.200][.9999] [GearUP_Booster][AWS_EC2][VPN][Acceptable]
              idle: [....10] [ip4][..udp] [...192.168.3.23][41825] -> [.20.237.164.226][.9999] [GearUP_Booster][Azure][VPN][Acceptable]

@@ -35,7 +35,6 @@
               new: [.....5] [ip4][..udp] [..192.168.12.67][43281] -> [...93.40.63.219][49514]
          detected: [.....5] [ip4][..udp] [..192.168.12.67][43281] -> [...93.40.63.219][49514] [STUN.SignalVoip][Unknown][VoIP][Acceptable]
  detection-update: [.....4] [ip4][..udp] [..192.168.12.67][43281] -> [...10.219.164.8][50017] [STUN.SignalVoip][Unknown][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
           analyse: [.....5] [ip4][..udp] [..192.168.12.67][43281] -> [...93.40.63.219][49514] [STUN.SignalVoip][Unknown][VoIP][Acceptable]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........:      0.015|     2.310|     0.647|     0.844|       712545.796|    3.900]
@@ -51,5 +50,4 @@
              idle: [.....2] [ip4][..tcp] [..192.168.12.67][47466] -> [..76.223.92.165][..443] [TLS.Signal][AmazonAWS][Chat][Acceptable][chat.signal.org]
              idle: [.....3] [ip4][..udp] [..192.168.12.67][43281] -> [...141.101.90.1][.3478] [STUN.SignalVoip][Cloudflare][VoIP][Acceptable][turn.cloudflare.com]
              idle: [.....4] [ip4][..udp] [..192.168.12.67][43281] -> [...10.219.164.8][50017] [STUN.SignalVoip][Unknown][VoIP][Acceptable]
-                   RISK: Unidirectional Traffic
      DAEMON-EVENT: shutdown

@@ -1,0 +1,18 @@
+     DAEMON-EVENT: init
+     DAEMON-EVENT: [Processed: 0 pkts][ZLib][compressions: 0|diff: 0 / 0]
+     DAEMON-EVENT: [Flows][active: 0 / 0|skipped: 0|!detected: 0|guessed: 0|detection-updates: 0|updates: 0]
+              new: [.....1] [ip4][..tcp] [...192.168.40.2][40400] -> [..198.51.100.40][...21]
+         detected: [.....1] [ip4][..tcp] [...192.168.40.2][40400] -> [..198.51.100.40][...21] [TLS.FTPS][Unknown][Download][Unsafe]
+ detection-update: [.....1] [ip4][..tcp] [...192.168.40.2][40400] -> [..198.51.100.40][...21] [TLS.FTPS][Unknown][Download][Unsafe]
+              new: [.....2] [ip4][..tcp] [...192.168.40.2][40401] -> [..198.51.100.40][..989]
+         detected: [.....2] [ip4][..tcp] [...192.168.40.2][40401] -> [..198.51.100.40][..989] [TLS.FTPS][Unknown][Download][Unsafe]
+              new: [.....3] [ip4][..tcp] [...192.168.40.2][40402] -> [..198.51.100.40][32000]
+         detected: [.....3] [ip4][..tcp] [...192.168.40.2][40402] -> [..198.51.100.40][32000] [TLS][Unknown][Web][Safe]
+ detection-update: [.....3] [ip4][..tcp] [...192.168.40.2][40402] -> [..198.51.100.40][32000] [TLS][Unknown][Web][Safe]
+              new: [.....4] [ip4][..tcp] [...192.168.40.2][40403] -> [..198.51.100.40][..990]
+         detected: [.....4] [ip4][..tcp] [...192.168.40.2][40403] -> [..198.51.100.40][..990] [TLS.FTPS][Unknown][Download][Unsafe]
+              end: [.....3] [ip4][..tcp] [...192.168.40.2][40402] -> [..198.51.100.40][32000] [TLS][Unknown][Web][Safe]
+              end: [.....1] [ip4][..tcp] [...192.168.40.2][40400] -> [..198.51.100.40][...21] [TLS.FTPS][Unknown][Download][Unsafe]
+              end: [.....2] [ip4][..tcp] [...192.168.40.2][40401] -> [..198.51.100.40][..989] [TLS.FTPS][Unknown][Download][Unsafe]
+              end: [.....4] [ip4][..tcp] [...192.168.40.2][40403] -> [..198.51.100.40][..990] [TLS.FTPS][Unknown][Download][Unsafe]
+     DAEMON-EVENT: shutdown

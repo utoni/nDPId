@@ -364,9 +364,7 @@
                    [PKTLENS.....: 64,60,52,569,52,1492,52,1128,52,116,1465,52,52,91,52,93,76,52,591,52,1098,52,478,1098,52,52,1492,488,52,1098,478,366]
                    [ENTROPIES...: 4.1,5.1,4.7,4.4,4.9,7.8,4.7,7.8,4.6,5.9,7.9,5.0,4.9,5.8,4.7,5.8,5.5,4.7,7.6,4.9,7.8,4.8,7.5,7.8,4.8,4.8,7.9,7.5,4.8,7.8,7.5,7.4]
          detected: [....32] [ip4][..tcp] [...192.168.1.29][51429] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....32] [ip4][..tcp] [...192.168.1.29][51429] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
               new: [....33] [ip4][..tcp] [...192.168.1.29][51430] -> [..77.111.247.69][..443]
          detected: [....33] [ip4][..tcp] [...192.168.1.29][51430] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]
           analyse: [....21] [ip4][..tcp] [...192.168.1.29][51418] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]
@@ -819,7 +817,6 @@
               end: [....30] [ip4][..tcp] [...192.168.1.29][51427] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]
              idle: [....31] [ip4][..tcp] [...192.168.1.29][51428] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]
              idle: [....32] [ip4][..tcp] [...192.168.1.29][51429] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
              idle: [....33] [ip4][..tcp] [...192.168.1.29][51430] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]
              idle: [....34] [ip4][..tcp] [...192.168.1.29][51432] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]
               end: [....35] [ip4][..tcp] [...192.168.1.29][51433] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]
@@ -841,7 +838,6 @@
              idle: [....51] [ip4][..tcp] [...192.168.1.29][51455] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]
              idle: [....52] [ip4][..tcp] [...192.168.1.29][51456] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]
           guessed: [....53] [ip4][..tcp] [...192.168.1.29][51457] -> [..77.111.247.69][..443] [TLS][Unknown][Web][Safe]
-                   RISK: TCP Connection Issues, Probing Attempt
               end: [....53] [ip4][..tcp] [...192.168.1.29][51457] -> [..77.111.247.69][..443]
               end: [....54] [ip4][..tcp] [...192.168.1.29][51458] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]
              idle: [....55] [ip4][..tcp] [...192.168.1.29][51459] -> [..77.111.247.69][..443] [TLS.OperaVPN][Unknown][VPN][Acceptable][eu0.sec-tunnel.com]

@@ -121,9 +121,7 @@
  detection-update: [....25] [ip4][..tcp] [..192.168.1.128][48654] -> [...13.107.42.14][..443] [TLS.LinkedIn][Azure][SocialNetwork][Fun][www.linkedin.com]
               new: [....26] [ip4][..tcp] [..192.168.1.128][39934] -> [..104.23.98.190][..443]
          detected: [....26] [ip4][..tcp] [..192.168.1.128][39934] -> [..104.23.98.190][..443] [TLS.Pastebin][Cloudflare][Download][Potentially_Dangerous][pastebin.com]
-                   RISK: Unsafe Protocol
  detection-update: [....26] [ip4][..tcp] [..192.168.1.128][39934] -> [..104.23.98.190][..443] [TLS.Pastebin][Cloudflare][Download][Potentially_Dangerous][pastebin.com]
-                   RISK: Unsafe Protocol
               new: [....27] [ip4][..tcp] [..192.168.1.128][57336] -> [....23.1.68.189][..443]
          detected: [....27] [ip4][..tcp] [..192.168.1.128][57336] -> [....23.1.68.189][..443] [TLS.Playstation][Akamai][Game][Fun][www.playstation.com]
  detection-update: [....27] [ip4][..tcp] [..192.168.1.128][57336] -> [....23.1.68.189][..443] [TLS.Playstation][Akamai][Game][Fun][www.playstation.com]
@@ -174,7 +172,6 @@
              idle: [....17] [ip4][..tcp] [..192.168.1.128][40832] -> [....2.17.141.49][..443] [TLS.eBay][Akamai][Shopping][Safe][www.ebay.com]
              idle: [....29] [ip4][..tcp] [..192.168.1.128][43150] -> [.108.138.199.67][..443] [TLS.Deezer][AWS_Cloudfront][Music][Fun][deezer.com]
              idle: [....26] [ip4][..tcp] [..192.168.1.128][39934] -> [..104.23.98.190][..443] [TLS.Pastebin][Cloudflare][Download][Potentially_Dangerous][pastebin.com]
-                   RISK: Unsafe Protocol
              idle: [....12] [ip4][..tcp] [..192.168.1.128][42580] -> [...2.17.141.128][..443] [TLS.Activision][Akamai][Game][Fun][www.activision.com]
              idle: [....16] [ip4][..tcp] [..192.168.1.128][48140] -> [.....23.1.66.79][..443] [TLS.CNN][Akamai][Web][Safe][cdn.cnn.com]
              idle: [....32] [ip4][..tcp] [..192.168.1.128][48902] -> [....2.17.140.63][..443] [TLS.Xbox][Akamai][Game][Fun][account.xbox.com]
@@ -225,14 +222,10 @@
      DAEMON-EVENT: [Flows][active: 1 / 44|skipped: 0|!detected: 0|guessed: 4|detection-updates: 43|updates: 1]
               new: [....45] [ip4][..tcp] [.192.168.88.231][33920] -> [..185.5.161.203][..443]
          detected: [....45] [ip4][..tcp] [.192.168.88.231][33920] -> [..185.5.161.203][..443] [TLS.ElectronicArts][Unknown][Game][Fun][origin-a.akamaihd.net]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....45] [ip4][..tcp] [.192.168.88.231][33920] -> [..185.5.161.203][..443] [TLS.ElectronicArts][Unknown][Game][Fun][origin-a.akamaihd.net]
-                   RISK: TLS (probably) Not Carrying HTTPS
               new: [....46] [ip4][..tcp] [.192.168.88.231][49950] -> [159.153.191.240][..443]
          detected: [....46] [ip4][..tcp] [.192.168.88.231][49950] -> [159.153.191.240][..443] [TLS.ElectronicArts][Unknown][Game][Fun][accounts.ea.com]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....46] [ip4][..tcp] [.192.168.88.231][49950] -> [159.153.191.240][..443] [TLS.ElectronicArts][Unknown][Game][Fun][accounts.ea.com]
-                   RISK: Weak TLS Cipher, TLS (probably) Not Carrying HTTPS
              idle: [....44] [ip4][..tcp] [..192.168.1.128][53978] -> [..208.85.40.158][..443] [TLS.Pandora][Unknown][Streaming][Fun][pandora.com]
      DAEMON-EVENT: [Processed: 512 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 2 / 46|skipped: 0|!detected: 0|guessed: 4|detection-updates: 45|updates: 1]
@@ -246,9 +239,7 @@
          detected: [....49] [ip6][..tcp] [...2001:b07:a3d:c112:c044:a6d4:80d:5d55][39970] -> [...2600:9000:25ea:1200:1:12d8:5a00:93a1][..443] [TLS.HuaweiCloud][AWS_Cloudfront][Cloud][Acceptable][contentcenter-dre.dbankcdn.com]
  detection-update: [....49] [ip6][..tcp] [...2001:b07:a3d:c112:c044:a6d4:80d:5d55][39970] -> [...2600:9000:25ea:1200:1:12d8:5a00:93a1][..443] [TLS.HuaweiCloud][AWS_Cloudfront][Cloud][Acceptable][contentcenter-dre.dbankcdn.com]
              idle: [....46] [ip4][..tcp] [.192.168.88.231][49950] -> [159.153.191.240][..443] [TLS.ElectronicArts][Unknown][Game][Fun][accounts.ea.com]
-                   RISK: Weak TLS Cipher, TLS (probably) Not Carrying HTTPS
              idle: [....45] [ip4][..tcp] [.192.168.88.231][33920] -> [..185.5.161.203][..443] [TLS.ElectronicArts][Unknown][Game][Fun][origin-a.akamaihd.net]
-                   RISK: TLS (probably) Not Carrying HTTPS
      DAEMON-EVENT: [Processed: 562 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 3 / 49|skipped: 0|!detected: 0|guessed: 4|detection-updates: 48|updates: 1]
               new: [....50] [ip6][..tcp] [..2001:b07:a3d:c112:9a00:ba78:86b1:e177][48594] -> [...................2001:67c:4e8:f004::9][..443]
@@ -358,7 +349,6 @@
               new: [....68] [ip4][..udp] [...192.168.1.17][59392] -> [....3.164.68.49][..443]
          detected: [....68] [ip4][..udp] [...192.168.1.17][59392] -> [....3.164.68.49][..443] [QUIC][AWS_Cloudfront][Web][Acceptable]
  detection-update: [....68] [ip4][..udp] [...192.168.1.17][59392] -> [....3.164.68.49][..443] [QUIC.Kick][AWS_Cloudfront][Video][Fun][clips.kick.com]
-                   RISK: Unidirectional Traffic
               new: [....69] [ip4][..tcp] [...192.168.1.17][55956] -> [.188.114.99.224][..443]
          detected: [....69] [ip4][..tcp] [...192.168.1.17][55956] -> [.188.114.99.224][..443] [TLS.Kick][Cloudflare][Video][Fun][kick.com]
              idle: [....67] [ip4][..tcp] [...192.168.1.31][50095] -> [..176.112.173.3][..443] [TLS.VK][VK][SocialNetwork][Fun]
@@ -367,26 +357,19 @@
               new: [....70] [ip4][..tcp] [...192.168.1.17][55718] -> [213.180.204.183][...80]
          detected: [....70] [ip4][..tcp] [...192.168.1.17][55718] -> [213.180.204.183][...80] [HTTP.Canonical][Yandex][Cloud][Acceptable][ru.archive.ubuntu.com]
              idle: [....68] [ip4][..udp] [...192.168.1.17][59392] -> [....3.164.68.49][..443] [QUIC.Kick][AWS_Cloudfront][Video][Fun][clips.kick.com]
-                   RISK: Unidirectional Traffic
              idle: [....69] [ip4][..tcp] [...192.168.1.17][55956] -> [.188.114.99.224][..443] [TLS.Kick][Cloudflare][Video][Fun]
               new: [....71] [ip4][..tcp] [...192.168.1.17][60888] -> [.185.125.188.54][..443]
          detected: [....71] [ip4][..tcp] [...192.168.1.17][60888] -> [.185.125.188.54][..443] [TLS.Canonical][Canonical][Cloud][Acceptable][api.snapcraft.io]
-                   RISK: TLS (probably) Not Carrying HTTPS
               new: [....72] [ip4][..tcp] [...192.168.1.17][57042] -> [.185.125.190.80][..443]
          detected: [....72] [ip4][..tcp] [...192.168.1.17][57042] -> [.185.125.190.80][..443] [TLS.Canonical][Canonical][Cloud][Acceptable][ppa.launchpadcontent.net]
-                   RISK: TLS (probably) Not Carrying HTTPS
      DAEMON-EVENT: [Processed: 840 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 3 / 72|skipped: 0|!detected: 0|guessed: 4|detection-updates: 65|updates: 1]
               new: [....73] [ip4][..tcp] [..192.168.50.99][51194] -> [...34.49.206.20][..443]
          detected: [....73] [ip4][..tcp] [..192.168.50.99][51194] -> [...34.49.206.20][..443] [TLS.Kik][GoogleCloud][Chat][Fun][api.kikprod.net]
-                   RISK: Uncommon TLS ALPN
  detection-update: [....73] [ip4][..tcp] [..192.168.50.99][51194] -> [...34.49.206.20][..443] [TLS.Kik][GoogleCloud][Chat][Fun][api.kikprod.net]
-                   RISK: Uncommon TLS ALPN
               new: [....74] [ip4][..tcp] [..192.168.50.99][51197] -> [...34.49.206.20][..443]
          detected: [....74] [ip4][..tcp] [..192.168.50.99][51197] -> [...34.49.206.20][..443] [TLS.Kik][GoogleCloud][Chat][Fun][login.kikprod.net]
-                   RISK: Uncommon TLS ALPN
  detection-update: [....74] [ip4][..tcp] [..192.168.50.99][51197] -> [...34.49.206.20][..443] [TLS.Kik][GoogleCloud][Chat][Fun][login.kikprod.net]
-                   RISK: Uncommon TLS ALPN
           analyse: [....74] [ip4][..tcp] [..192.168.50.99][51197] -> [...34.49.206.20][..443] [TLS.Kik][GoogleCloud][Chat][Fun][login.kikprod.net]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     0.055|     0.012|     0.020|          403.859|    3.100]
@@ -398,9 +381,7 @@
                    [PKTLENS.....: 64,60,52,569,52,1452,1452,1452,367,52,52,52,52,116,153,684,83,52,52,118,1452,1452,1452,1452,1452,1452,1452,1031,52,52,52,52]
                    [ENTROPIES...: 4.4,5.3,5.0,4.2,5.2,7.8,7.9,7.9,7.4,5.1,5.1,5.1,5.0,6.1,6.5,7.6,5.9,5.1,5.0,6.1,7.9,7.9,7.9,7.9,7.9,7.9,7.9,7.8,5.2,5.2,5.2,5.2]
              idle: [....72] [ip4][..tcp] [...192.168.1.17][57042] -> [.185.125.190.80][..443] [TLS.Canonical][Canonical][Cloud][Acceptable]
-                   RISK: TLS (probably) Not Carrying HTTPS
              idle: [....71] [ip4][..tcp] [...192.168.1.17][60888] -> [.185.125.188.54][..443] [TLS.Canonical][Canonical][Cloud][Acceptable]
-                   RISK: TLS (probably) Not Carrying HTTPS
              idle: [....70] [ip4][..tcp] [...192.168.1.17][55718] -> [213.180.204.183][...80] [HTTP.Canonical][Yandex][Cloud][Acceptable]
      DAEMON-EVENT: [Processed: 917 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 2 / 74|skipped: 0|!detected: 0|guessed: 4|detection-updates: 67|updates: 1]
@@ -428,18 +409,13 @@
          detected: [....77] [ip4][..tcp] [..192.168.50.99][56261] -> [..104.19.251.37][..443] [TLS.CharacterAI][Cloudflare][ArtifIntelligence][Acceptable][characterai.io]
  detection-update: [....77] [ip4][..tcp] [..192.168.50.99][56261] -> [..104.19.251.37][..443] [TLS.CharacterAI][Cloudflare][ArtifIntelligence][Acceptable][characterai.io]
              idle: [....73] [ip4][..tcp] [..192.168.50.99][51194] -> [...34.49.206.20][..443] [TLS.Kik][GoogleCloud][Chat][Fun][api.kikprod.net]
-                   RISK: Uncommon TLS ALPN
              idle: [....74] [ip4][..tcp] [..192.168.50.99][51197] -> [...34.49.206.20][..443] [TLS.Kik][GoogleCloud][Chat][Fun][login.kikprod.net]
-                   RISK: Uncommon TLS ALPN
              idle: [....76] [ip4][..tcp] [..192.168.50.99][63169] -> [.100.48.127.238][..443] [TLS.Kik][AWS_EC2][Chat][Fun][clientmetrics.kik.com]
              idle: [....75] [ip4][..tcp] [..192.168.50.99][63165] -> [..3.212.236.212][..443] [TLS.Kik][AWS_EC2][Chat][Fun][platform.kik.com]
               new: [....78] [ip4][..tcp] [..192.168.50.99][51255] -> [.104.18.222.226][..443]
          detected: [....78] [ip4][..tcp] [..192.168.50.99][51255] -> [.104.18.222.226][..443] [TLS.CharacterAI][Cloudflare][ArtifIntelligence][Acceptable][neo.character.ai]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....78] [ip4][..tcp] [..192.168.50.99][51255] -> [.104.18.222.226][..443] [TLS.CharacterAI][Cloudflare][ArtifIntelligence][Acceptable][neo.character.ai]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....78] [ip4][..tcp] [..192.168.50.99][51255] -> [.104.18.222.226][..443] [TLS.CharacterAI][Cloudflare][ArtifIntelligence][Acceptable][neo.character.ai]
-                   RISK: TLS (probably) Not Carrying HTTPS
           analyse: [....78] [ip4][..tcp] [..192.168.50.99][51255] -> [.104.18.222.226][..443] [TLS.CharacterAI][Cloudflare][ArtifIntelligence][Acceptable][neo.character.ai]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|    10.833|     0.822|     2.628|      6906495.107|    2.000]
@@ -450,7 +426,65 @@
                    [IATS(ms)....: 1.7,3.9,2.2,7.0,2.5,0.1,7.6,1.8,7.4,53.9,44.3,4.6,0.1,5.5,2.5,0.2,7.0,352.8,356.8,10788.1,10833.5,284.8,331.4,527.5,527.2,234.2,233.8,227.2,226.9,202.4,202.6]
                    [PKTLENS.....: 64,60,52,228,52,1492,1400,52,52,127,52,103,52,103,52,1440,86,52,461,52,1169,52,757,52,770,52,833,52,885,52,937,52]
                    [ENTROPIES...: 4.5,5.4,4.9,5.5,5.2,7.1,7.3,5.0,5.1,6.3,5.2,5.8,5.2,5.7,4.9,7.9,5.8,5.2,7.5,5.1,7.8,5.2,7.7,5.0,7.7,5.1,7.8,5.0,7.7,5.1,7.8,5.1]
+     DAEMON-EVENT: [Processed: 1067 pkts][ZLib][compressions: 0|diff: 0 / 0]
+     DAEMON-EVENT: [Flows][active: 2 / 78|skipped: 0|!detected: 0|guessed: 4|detection-updates: 74|updates: 1]
+              new: [....79] [ip4][..tcp] [..192.168.50.78][58426] -> [...18.67.161.36][..443]
+         detected: [....79] [ip4][..tcp] [..192.168.50.78][58426] -> [...18.67.161.36][..443] [TLS.Supercell][AWS_Cloudfront][Game][Fun][id.supercell.com]
+ detection-update: [....79] [ip4][..tcp] [..192.168.50.78][58426] -> [...18.67.161.36][..443] [TLS.Supercell][AWS_Cloudfront][Game][Fun][id.supercell.com]
              idle: [....78] [ip4][..tcp] [..192.168.50.99][51255] -> [.104.18.222.226][..443] [TLS.CharacterAI][Cloudflare][ArtifIntelligence][Acceptable][neo.character.ai]
-                   RISK: TLS (probably) Not Carrying HTTPS
               end: [....77] [ip4][..tcp] [..192.168.50.99][56261] -> [..104.19.251.37][..443] [TLS.CharacterAI][Cloudflare][ArtifIntelligence][Acceptable][characterai.io]
+              new: [....80] [ip4][..tcp] [..192.168.50.78][58466] -> [...18.67.161.36][..443]
+         detected: [....80] [ip4][..tcp] [..192.168.50.78][58466] -> [...18.67.161.36][..443] [TLS.Supercell][AWS_Cloudfront][Game][Fun][id.supercell.com]
+ detection-update: [....80] [ip4][..tcp] [..192.168.50.78][58466] -> [...18.67.161.36][..443] [TLS.Supercell][AWS_Cloudfront][Game][Fun][id.supercell.com]
+     DAEMON-EVENT: [Processed: 1085 pkts][ZLib][compressions: 0|diff: 0 / 0]
+     DAEMON-EVENT: [Flows][active: 2 / 80|skipped: 0|!detected: 0|guessed: 4|detection-updates: 76|updates: 1]
+              new: [....81] [ip4][..udp] [....192.168.1.8][40155] -> [.172.64.151.229][..443]
+         detected: [....81] [ip4][..udp] [....192.168.1.8][40155] -> [.172.64.151.229][..443] [QUIC][Cloudflare][Web][Acceptable]
+ detection-update: [....81] [ip4][..udp] [....192.168.1.8][40155] -> [.172.64.151.229][..443] [QUIC.JanitorAI][Cloudflare][ArtifIntelligence][Fun][janitorai.com]
+              new: [....82] [ip4][..tcp] [....192.168.1.8][36256] -> [.172.64.151.229][..443]
+         detected: [....82] [ip4][..tcp] [....192.168.1.8][36256] -> [.172.64.151.229][..443] [TLS.JanitorAI][Cloudflare][ArtifIntelligence][Fun][janitorai.com]
+ detection-update: [....82] [ip4][..tcp] [....192.168.1.8][36256] -> [.172.64.151.229][..443] [TLS.JanitorAI][Cloudflare][ArtifIntelligence][Fun][janitorai.com]
+             idle: [....79] [ip4][..tcp] [..192.168.50.78][58426] -> [...18.67.161.36][..443] [TLS.Supercell][AWS_Cloudfront][Game][Fun][id.supercell.com]
+             idle: [....80] [ip4][..tcp] [..192.168.50.78][58466] -> [...18.67.161.36][..443] [TLS.Supercell][AWS_Cloudfront][Game][Fun][id.supercell.com]
+     DAEMON-EVENT: [Processed: 1100 pkts][ZLib][compressions: 0|diff: 0 / 0]
+     DAEMON-EVENT: [Flows][active: 2 / 82|skipped: 0|!detected: 0|guessed: 4|detection-updates: 78|updates: 1]
+              new: [....83] [ip4][..tcp] [.10.128.192.161][60204] -> [..160.79.104.10][..443]
+              new: [....84][...0] [ip4][..tcp] [..160.79.104.10][..443] -> [.10.128.192.161][60204]
+         detected: [....83] [ip4][..tcp] [.10.128.192.161][60204] -> [..160.79.104.10][..443] [TLS.Anthropic][Anthropic][ArtifIntelligence][Acceptable][claude.ai]
+         detected: [....84][...0] [ip4][..tcp] [..160.79.104.10][..443] -> [.10.128.192.161][60204] [TLS][Anthropic][Web][Safe]
+             idle: [....81] [ip4][..udp] [....192.168.1.8][40155] -> [.172.64.151.229][..443] [QUIC.JanitorAI][Cloudflare][ArtifIntelligence][Fun][janitorai.com]
+             idle: [....82] [ip4][..tcp] [....192.168.1.8][36256] -> [.172.64.151.229][..443] [TLS.JanitorAI][Cloudflare][ArtifIntelligence][Fun][janitorai.com]
+              new: [....85] [ip4][..tcp] [.10.128.192.161][55121] -> [..160.79.104.10][..443]
+              new: [....86][...0] [ip4][..tcp] [..160.79.104.10][..443] -> [.10.128.192.161][55121]
+         detected: [....85] [ip4][..tcp] [.10.128.192.161][55121] -> [..160.79.104.10][..443] [TLS.Anthropic][Anthropic][ArtifIntelligence][Acceptable][api.anthropic.com]
+         detected: [....86][...0] [ip4][..tcp] [..160.79.104.10][..443] -> [.10.128.192.161][55121] [TLS][Anthropic][Web][Safe]
+              new: [....87] [ip4][..tcp] [.10.128.192.161][60928] -> [...35.190.46.17][..443]
+         detected: [....87] [ip4][..tcp] [.10.128.192.161][60928] -> [...35.190.46.17][..443] [TLS.Anthropic][GoogleCloud][ArtifIntelligence][Acceptable][downloads.claude.ai]
+ detection-update: [....87] [ip4][..tcp] [.10.128.192.161][60928] -> [...35.190.46.17][..443] [TLS.Anthropic][GoogleCloud][ArtifIntelligence][Acceptable][downloads.claude.ai]
+              new: [....88] [ip4][..udp] [.10.128.192.161][58602] -> [..160.79.104.10][..443]
+         detected: [....88] [ip4][..udp] [.10.128.192.161][58602] -> [..160.79.104.10][..443] [QUIC][Anthropic][Web][Acceptable]
+ detection-update: [....88] [ip4][..udp] [.10.128.192.161][58602] -> [..160.79.104.10][..443] [QUIC.Anthropic][Anthropic][ArtifIntelligence][Acceptable][claude.ai]
+              new: [....89][...0] [ip4][..udp] [..160.79.104.10][..443] -> [.10.128.192.161][58602]
+         detected: [....89][...0] [ip4][..udp] [..160.79.104.10][..443] -> [.10.128.192.161][58602] [QUIC][Anthropic][Web][Acceptable]
+              new: [....90] [ip4][..tcp] [.10.128.192.161][52302] -> [..160.79.104.10][..443]
+              new: [....91][...0] [ip4][..tcp] [..160.79.104.10][..443] -> [.10.128.192.161][52302]
+         detected: [....90] [ip4][..tcp] [.10.128.192.161][52302] -> [..160.79.104.10][..443] [TLS.Anthropic][Anthropic][ArtifIntelligence][Acceptable][claude.com]
+         detected: [....91][...0] [ip4][..tcp] [..160.79.104.10][..443] -> [.10.128.192.161][52302] [TLS][Anthropic][Web][Safe]
+             idle: [....89][...0] [ip4][..udp] [..160.79.104.10][..443] -> [.10.128.192.161][58602] [QUIC][Anthropic][Web][Acceptable]
+             idle: [....88] [ip4][..udp] [.10.128.192.161][58602] -> [..160.79.104.10][..443] [QUIC.Anthropic][Anthropic][ArtifIntelligence][Acceptable][claude.ai]
+     DAEMON-EVENT: [Processed: 1146 pkts][ZLib][compressions: 0|diff: 0 / 0]
+     DAEMON-EVENT: [Flows][active: 7 / 91|skipped: 0|!detected: 0|guessed: 4|detection-updates: 80|updates: 1]
+              new: [....92] [ip4][..tcp] [.10.128.192.161][51024] -> [..160.79.104.10][..443]
+              new: [....93][...0] [ip4][..tcp] [..160.79.104.10][..443] -> [.10.128.192.161][51024]
+         detected: [....92] [ip4][..tcp] [.10.128.192.161][51024] -> [..160.79.104.10][..443] [TLS.Anthropic][Anthropic][ArtifIntelligence][Acceptable][www.claudeusercontent.com]
+         detected: [....93][...0] [ip4][..tcp] [..160.79.104.10][..443] -> [.10.128.192.161][51024] [TLS][Anthropic][Web][Safe]
+             idle: [....93][...0] [ip4][..tcp] [..160.79.104.10][..443] -> [.10.128.192.161][51024] [TLS][Anthropic][Web][Safe]
+             idle: [....92] [ip4][..tcp] [.10.128.192.161][51024] -> [..160.79.104.10][..443] [TLS.Anthropic][Anthropic][ArtifIntelligence][Acceptable]
+             idle: [....91][...0] [ip4][..tcp] [..160.79.104.10][..443] -> [.10.128.192.161][52302] [TLS][Anthropic][Web][Safe]
+             idle: [....90] [ip4][..tcp] [.10.128.192.161][52302] -> [..160.79.104.10][..443] [TLS.Anthropic][Anthropic][ArtifIntelligence][Acceptable]
+             idle: [....86][...0] [ip4][..tcp] [..160.79.104.10][..443] -> [.10.128.192.161][55121] [TLS][Anthropic][Web][Safe]
+             idle: [....85] [ip4][..tcp] [.10.128.192.161][55121] -> [..160.79.104.10][..443] [TLS.Anthropic][Anthropic][ArtifIntelligence][Acceptable]
+             idle: [....87] [ip4][..tcp] [.10.128.192.161][60928] -> [...35.190.46.17][..443] [TLS.Anthropic][GoogleCloud][ArtifIntelligence][Acceptable][downloads.claude.ai]
+             idle: [....84][...0] [ip4][..tcp] [..160.79.104.10][..443] -> [.10.128.192.161][60204] [TLS][Anthropic][Web][Safe]
+             idle: [....83] [ip4][..tcp] [.10.128.192.161][60204] -> [..160.79.104.10][..443] [TLS.Anthropic][Anthropic][ArtifIntelligence][Acceptable]
      DAEMON-EVENT: shutdown

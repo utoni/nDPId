@@ -336,8 +336,6 @@ Flow 867 not-detected: tcp 172.16.0.8:36050 -> 64.13.134.52:981
 Flow 938 not-detected: tcp 172.16.0.8:36051 -> 64.13.134.52:981
 Flow 914 not-detected: tcp 172.16.0.8:36050 -> 64.13.134.52:987
 Flow 983 not-detected: tcp 172.16.0.8:36051 -> 64.13.134.52:987
-Flow 47 not-detected: tcp 172.16.0.8:36050 -> 64.13.134.52:990
-Flow 81 not-detected: tcp 172.16.0.8:36051 -> 64.13.134.52:990
 Flow 1099 not-detected: tcp 172.16.0.8:36050 -> 64.13.134.52:992
 Flow 1156 not-detected: tcp 172.16.0.8:36051 -> 64.13.134.52:992
 Flow 522 not-detected: tcp 172.16.0.8:36050 -> 64.13.134.52:999
@@ -1360,9 +1358,7 @@ Flow 262 not-detected: tcp 172.16.0.8:36050 -> 64.13.134.52:6839
 Flow 317 not-detected: tcp 172.16.0.8:36051 -> 64.13.134.52:6839
 Flow 1685 not-detected: tcp 172.16.0.8:36050 -> 64.13.134.52:6901
 Flow 1772 not-detected: tcp 172.16.0.8:36051 -> 64.13.134.52:6901
-Flow 616 not-detected: tcp 172.16.0.8:36050 -> 64.13.134.52:7001
 Flow 947 not-detected: tcp 172.16.0.8:36050 -> 64.13.134.52:7002
-Flow 681 not-detected: tcp 172.16.0.8:36051 -> 64.13.134.52:7001
 Flow 1008 not-detected: tcp 172.16.0.8:36051 -> 64.13.134.52:7002
 Flow 1440 not-detected: tcp 172.16.0.8:36050 -> 64.13.134.52:7004
 Flow 1506 not-detected: tcp 172.16.0.8:36051 -> 64.13.134.52:7004

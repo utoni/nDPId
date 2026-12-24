@@ -9,7 +9,6 @@
               new: [.....6] [ip4][..tcp] [....192.168.0.4][54322] -> [192.254.189.169][...80]
          detected: [.....1] [ip4][..tcp] [....192.168.0.4][54317] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
  detection-update: [.....1] [ip4][..tcp] [....192.168.0.4][54317] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Error Code
           analyse: [.....1] [ip4][..tcp] [....192.168.0.4][54317] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     4.822|     0.486|     1.309|      1713882.661|    2.300]
@@ -21,9 +20,7 @@
                    [PKTLENS.....: 64,60,52,752,52,1500,537,52,131,52,274,52,1500,1500,52,1500,1500,52,1500,1500,52,1500,1500,52,1500,1500,52,1001,52,52,52,52]
                    [ENTROPIES...: 4.4,5.1,5.0,5.8,5.0,5.4,5.6,4.9,5.4,5.0,5.6,5.0,5.4,5.1,5.0,5.0,5.1,5.0,5.1,5.1,5.0,5.1,5.2,5.0,5.4,5.4,5.0,5.7,5.0,5.0,4.9,5.0]
          detected: [.....2] [ip4][..tcp] [....192.168.0.4][54318] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
  detection-update: [.....2] [ip4][..tcp] [....192.168.0.4][54318] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials, Error Code, (Possible) Slow DoS
           analyse: [.....2] [ip4][..tcp] [....192.168.0.4][54318] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     7.939|     0.797|     2.054|      4220874.654|    2.400]
@@ -36,10 +33,8 @@
                    [ENTROPIES...: 4.4,5.1,5.2,5.0,5.2,5.9,5.3,5.5,5.6,5.1,5.4,5.1,5.7,5.0,5.4,5.1,5.1,5.0,5.1,5.1,5.1,5.1,5.1,5.1,5.2,5.1,5.4,5.4,5.1,5.7,5.1,5.1]
               new: [.....7] [ip4][..tcp] [....192.168.0.4][54337] -> [192.254.189.169][...80]
          detected: [.....7] [ip4][..tcp] [....192.168.0.4][54337] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
               new: [.....8] [ip4][..tcp] [....192.168.0.4][54338] -> [192.254.189.169][...80]
  detection-update: [.....7] [ip4][..tcp] [....192.168.0.4][54337] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials, Error Code
           analyse: [.....7] [ip4][..tcp] [....192.168.0.4][54337] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     4.862|     0.405|     1.194|      1424465.723|    2.200]
@@ -51,9 +46,7 @@
                    [PKTLENS.....: 64,60,52,791,52,1500,537,52,131,52,274,52,1500,1500,52,1500,1500,52,1500,1500,52,1500,1500,52,1500,1500,52,975,52,52,52,52]
                    [ENTROPIES...: 4.4,5.1,5.1,5.9,5.0,5.4,5.6,5.1,5.4,5.0,5.6,5.1,5.4,5.1,5.0,5.0,5.1,5.1,5.1,5.1,5.1,5.1,5.2,5.1,5.4,5.4,5.0,5.7,5.0,5.0,5.1,5.1]
          detected: [.....8] [ip4][..tcp] [....192.168.0.4][54338] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
  detection-update: [.....8] [ip4][..tcp] [....192.168.0.4][54338] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials, Error Code, (Possible) Slow DoS
           analyse: [.....8] [ip4][..tcp] [....192.168.0.4][54338] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     5.591|     0.470|     1.348|      1817151.799|    2.200]
@@ -69,13 +62,9 @@
               new: [....11] [ip4][..tcp] [....192.168.0.4][54342] -> [192.254.189.169][...80]
               new: [....12] [ip4][..tcp] [....192.168.0.4][54343] -> [192.254.189.169][...80]
          detected: [.....9] [ip4][..tcp] [....192.168.0.4][54340] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
          detected: [....10] [ip4][..tcp] [....192.168.0.4][54341] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
          detected: [....11] [ip4][..tcp] [....192.168.0.4][54342] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
          detected: [....12] [ip4][..tcp] [....192.168.0.4][54343] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
               new: [....13] [ip4][..tcp] [....192.168.0.4][54354] -> [192.254.189.169][...80]
           analyse: [.....9] [ip4][..tcp] [....192.168.0.4][54340] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
                                          min|       max|       avg|    stddev|         variance|  entropy
@@ -89,7 +78,6 @@
                    [ENTROPIES...: 4.4,5.1,5.0,5.9,5.1,5.8,5.1,5.9,5.8,5.1,5.9,5.8,5.1,5.9,5.2,5.4,5.5,5.1,5.4,5.0,5.7,5.0,5.7,5.1,5.3,5.0,5.1,5.1,5.0,5.1,5.1,5.0]
               new: [....14] [ip4][..tcp] [....192.168.0.4][54487] -> [192.254.189.169][...80]
          detected: [....14] [ip4][..tcp] [....192.168.0.4][54487] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
           analyse: [....14] [ip4][..tcp] [....192.168.0.4][54487] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     4.838|     0.365|     1.179|      1389490.602|    1.900]
@@ -106,7 +94,6 @@
               new: [....18] [ip4][..tcp] [....192.168.0.4][54508] -> [192.254.189.169][...80]
               new: [....19] [ip4][..tcp] [....192.168.0.4][54509] -> [192.254.189.169][...80]
          detected: [....15] [ip4][..tcp] [....192.168.0.4][54505] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
           analyse: [....15] [ip4][..tcp] [....192.168.0.4][54505] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     0.410|     0.053|     0.099|         9719.476|    3.100]
@@ -119,7 +106,6 @@
                    [ENTROPIES...: 4.4,5.2,5.2,5.9,5.1,5.4,5.5,5.1,5.4,5.1,5.7,5.1,5.7,5.1,5.3,5.0,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.2,5.0,5.3,5.6,5.1,5.8,5.1]
          detected: [....16] [ip4][..tcp] [....192.168.0.4][54506] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
  detection-update: [....16] [ip4][..tcp] [....192.168.0.4][54506] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: (Possible) Slow DoS
           analyse: [....16] [ip4][..tcp] [....192.168.0.4][54506] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........:      0.001|     9.537|     0.739|     2.305|      5311970.148|    2.000]
@@ -137,15 +123,10 @@
               new: [....24] [ip4][..tcp] [....192.168.0.4][54584] -> [192.254.189.169][...80]
               new: [....25] [ip4][..tcp] [....192.168.0.4][54596] -> [192.254.189.169][...80]
          detected: [....20] [ip4][..tcp] [....192.168.0.4][54580] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
          detected: [....21] [ip4][..tcp] [....192.168.0.4][54581] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
          detected: [....22] [ip4][..tcp] [....192.168.0.4][54582] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
          detected: [....23] [ip4][..tcp] [....192.168.0.4][54583] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
          detected: [....24] [ip4][..tcp] [....192.168.0.4][54584] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
           analyse: [....24] [ip4][..tcp] [....192.168.0.4][54584] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........:      0.002|     2.440|     0.244|     0.570|       324880.892|    2.800]
@@ -157,57 +138,37 @@
                    [PKTLENS.....: 64,60,52,783,52,189,52,763,58,1500,597,52,131,52,1500,1500,52,1500,52,1500,1500,52,1500,52,1500,1500,52,1500,52,1500,757,52]
                    [ENTROPIES...: 4.3,5.0,5.1,5.9,5.0,5.8,5.0,5.9,5.2,5.4,5.5,5.1,5.4,5.1,5.4,5.2,5.1,5.0,5.0,5.1,5.1,5.1,5.1,5.0,5.1,5.2,5.1,5.2,5.0,5.4,5.7,5.1]
               end: [.....1] [ip4][..tcp] [....192.168.0.4][54317] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Error Code
               end: [.....2] [ip4][..tcp] [....192.168.0.4][54318] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials, Error Code, (Possible) Slow DoS
           guessed: [.....3] [ip4][..tcp] [....192.168.0.4][54319] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable]
               end: [.....3] [ip4][..tcp] [....192.168.0.4][54319] -> [192.254.189.169][...80]
           guessed: [.....4] [ip4][..tcp] [....192.168.0.4][54320] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable]
               end: [.....4] [ip4][..tcp] [....192.168.0.4][54320] -> [192.254.189.169][...80]
           guessed: [.....5] [ip4][..tcp] [....192.168.0.4][54321] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable]
-                   RISK: (Possible) Slow DoS
               end: [.....5] [ip4][..tcp] [....192.168.0.4][54321] -> [192.254.189.169][...80]
           guessed: [.....6] [ip4][..tcp] [....192.168.0.4][54322] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable]
-                   RISK: (Possible) Slow DoS
               end: [.....6] [ip4][..tcp] [....192.168.0.4][54322] -> [192.254.189.169][...80]
               end: [.....7] [ip4][..tcp] [....192.168.0.4][54337] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials, Error Code
               end: [.....8] [ip4][..tcp] [....192.168.0.4][54338] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials, Error Code, (Possible) Slow DoS
               end: [.....9] [ip4][..tcp] [....192.168.0.4][54340] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
               end: [....10] [ip4][..tcp] [....192.168.0.4][54341] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
               end: [....11] [ip4][..tcp] [....192.168.0.4][54342] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
               end: [....12] [ip4][..tcp] [....192.168.0.4][54343] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
           guessed: [....13] [ip4][..tcp] [....192.168.0.4][54354] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable]
               end: [....13] [ip4][..tcp] [....192.168.0.4][54354] -> [192.254.189.169][...80]
               end: [....14] [ip4][..tcp] [....192.168.0.4][54487] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
               end: [....15] [ip4][..tcp] [....192.168.0.4][54505] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
               end: [....16] [ip4][..tcp] [....192.168.0.4][54506] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: (Possible) Slow DoS
           guessed: [....17] [ip4][..tcp] [....192.168.0.4][54507] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable]
               end: [....17] [ip4][..tcp] [....192.168.0.4][54507] -> [192.254.189.169][...80]
           guessed: [....18] [ip4][..tcp] [....192.168.0.4][54508] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable]
               end: [....18] [ip4][..tcp] [....192.168.0.4][54508] -> [192.254.189.169][...80]
           guessed: [....19] [ip4][..tcp] [....192.168.0.4][54509] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable]
-                   RISK: (Possible) Slow DoS
               end: [....19] [ip4][..tcp] [....192.168.0.4][54509] -> [192.254.189.169][...80]
               end: [....20] [ip4][..tcp] [....192.168.0.4][54580] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
               end: [....21] [ip4][..tcp] [....192.168.0.4][54581] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
               end: [....22] [ip4][..tcp] [....192.168.0.4][54582] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
               end: [....23] [ip4][..tcp] [....192.168.0.4][54583] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
               end: [....24] [ip4][..tcp] [....192.168.0.4][54584] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable][browserspy.dk]
-                   RISK: Clear-Text Credentials
           guessed: [....25] [ip4][..tcp] [....192.168.0.4][54596] -> [192.254.189.169][...80] [HTTP][Unknown][Web][Acceptable]
-                   RISK: (Possible) Slow DoS
               end: [....25] [ip4][..tcp] [....192.168.0.4][54596] -> [192.254.189.169][...80]
      DAEMON-EVENT: shutdown

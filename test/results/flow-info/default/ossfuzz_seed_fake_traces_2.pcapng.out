@@ -1,7 +1,6 @@
      DAEMON-EVENT: init
               new: [.....1] [ip4][..tcp] [....192.168.0.1][.8787] -> [.....10.10.10.1][32177]
          detected: [.....1] [ip4][..tcp] [....192.168.0.1][.8787] -> [.....10.10.10.1][32177] [TeamViewer][Unknown][RemoteAccess][Acceptable]
-                   RISK: Known Proto on Non Std Port
           analyse: [.....1] [ip4][..tcp] [....192.168.0.1][.8787] -> [.....10.10.10.1][32177] [TeamViewer][Unknown][RemoteAccess][Acceptable]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     0.274|     0.067|     0.088|         7794.386|    3.800]
@@ -19,7 +18,6 @@
          detected: [.....2] [ip4][..tcp] [.172.26.235.166][55630] -> [...172.30.92.62][..119] [Usenet][Unknown][Web][Acceptable]
          detected: [.....3] [ip4][..tcp] [.192.168.190.20][55630] -> [..192.168.190.5][..119] [Usenet][Unknown][Web][Acceptable]
              idle: [.....1] [ip4][..tcp] [....192.168.0.1][.8787] -> [.....10.10.10.1][32177] [TeamViewer][Unknown][RemoteAccess][Acceptable]
-                   RISK: Known Proto on Non Std Port
      DAEMON-EVENT: [Processed: 71 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 2 / 3|skipped: 0|!detected: 0|guessed: 0|detection-updates: 0|updates: 0]
               new: [.....4] [ip4][..udp] [..10.147.205.42][43462] -> [..10.45.123.132][51820]

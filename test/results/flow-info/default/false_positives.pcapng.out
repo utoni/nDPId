@@ -6,15 +6,12 @@
      DAEMON-EVENT: [Flows][active: 3 / 3|skipped: 0|!detected: 0|guessed: 0|detection-updates: 0|updates: 0]
               new: [.....4][.113] [ip4][..tcp] [..10.140.231.26][61202] -> [..159.65.12.169][..443]
          detected: [.....4][.113] [ip4][..tcp] [..10.140.231.26][61202] -> [..159.65.12.169][..443] [HTTP.WebSocket][DigitalOcean][Web][Acceptable][wludo.superkinglabs.com]
-                   RISK: HTTP Susp User-Agent
  detection-update: [.....4][.113] [ip4][..tcp] [..10.140.231.26][61202] -> [..159.65.12.169][..443] [HTTP.WebSocket][DigitalOcean][Web][Acceptable][wludo.superkinglabs.com]
-                   RISK: Known Proto on Non Std Port, HTTP Susp User-Agent, HTTP Obsolete Server
      not-detected: [.....2] [ip4][..udp] [..192.168.1.204][28707] -> [..77.35.229.111][21324] [Unknown][Unknown][Unspecified][Unrated]
              idle: [.....2] [ip4][..udp] [..192.168.1.204][28707] -> [..77.35.229.111][21324]
      not-detected: [.....1] [ip4][..udp] [..192.168.1.204][28707] -> [.178.184.92.158][17534] [Unknown][Unknown][Unspecified][Unrated]
              idle: [.....1] [ip4][..udp] [..192.168.1.204][28707] -> [.178.184.92.158][17534]
      not-detected: [.....3] [ip6][..udp] [..2001:b07:a3d:c112:d881:db12:ed03:a477][28707] -> [2a04:4a43:843f:fdf5:a1f2:e9fe:bd28:d36b][29695] [Unknown][Unknown][Unspecified][Unrated]
-                   RISK: Unidirectional Traffic
              idle: [.....3] [ip6][..udp] [..2001:b07:a3d:c112:d881:db12:ed03:a477][28707] -> [2a04:4a43:843f:fdf5:a1f2:e9fe:bd28:d36b][29695]
      DAEMON-EVENT: [Processed: 13 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 1 / 4|skipped: 0|!detected: 3|guessed: 0|detection-updates: 1|updates: 0]
@@ -23,7 +20,6 @@
               new: [.....6][..10] [ip4][..udp] [..10.102.45.249][31046] -> [..10.133.48.100][21176]
          detected: [.....6][..10] [ip4][..udp] [..10.102.45.249][31046] -> [..10.133.48.100][21176] [RTP][Unknown][Media][Acceptable]
              idle: [.....4][.113] [ip4][..tcp] [..10.140.231.26][61202] -> [..159.65.12.169][..443] [HTTP.WebSocket][DigitalOcean][Web][Acceptable][wludo.superkinglabs.com]
-                   RISK: Known Proto on Non Std Port, HTTP Susp User-Agent, HTTP Obsolete Server
               new: [.....7][.107] [ip4][..udp] [...10.126.70.67][23784] -> [...10.236.7.225][50160]
          detected: [.....7][.107] [ip4][..udp] [...10.126.70.67][23784] -> [...10.236.7.225][50160] [RTP][Unknown][Media][Acceptable]
      DAEMON-EVENT: [Processed: 103 pkts][ZLib][compressions: 0|diff: 0 / 0]
@@ -41,11 +37,8 @@
      DAEMON-EVENT: [Flows][active: 1 / 9|skipped: 0|!detected: 3|guessed: 0|detection-updates: 1|updates: 0]
               new: [....10][..77] [ip4][..tcp] [..91.238.181.21][35888] -> [....89.31.79.12][.3389]
          detected: [....10][..77] [ip4][..tcp] [..91.238.181.21][35888] -> [....89.31.79.12][.3389] [RDP][Unknown][RemoteAccess][Acceptable]
-                   RISK: Desktop/File Sharing
  detection-update: [....10][..77] [ip4][..tcp] [..91.238.181.21][35888] -> [....89.31.79.12][.3389] [TLS.RDP][Unknown][RemoteAccess][Acceptable][]
-                   RISK: TLS (probably) Not Carrying HTTPS, Desktop/File Sharing, TLS Susp Extn, Non-Printable/Invalid Chars Detected, Possible Exploit Attempt
      not-detected: [.....9] [ip4][..udp] [.192.168.12.156][37649] -> [..57.128.172.97][.9981] [Unknown][Unknown][Unspecified][Unrated]
-                   RISK: Susp Entropy
              idle: [.....9] [ip4][..udp] [.192.168.12.156][37649] -> [..57.128.172.97][.9981]
      DAEMON-EVENT: [Processed: 134 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 1 / 10|skipped: 0|!detected: 4|guessed: 0|detection-updates: 2|updates: 0]
@@ -62,11 +55,25 @@
                    [PKTLENS.....: 56,56,52,138,85,339,85,97,86,87,58,98,1500,1500,1500,1500,52,1500,1500,1500,1500,1500,1500,1500,1362,52,98,58,101,52,52,52]
                    [ENTROPIES...: 4.6,5.1,5.0,5.8,5.6,5.2,5.6,5.5,5.6,5.5,5.1,5.6,5.4,4.7,4.7,4.7,5.0,4.7,4.7,4.7,4.6,4.7,4.7,4.6,4.9,5.0,5.5,5.1,5.5,5.0,5.1,5.0]
              idle: [....10][..77] [ip4][..tcp] [..91.238.181.21][35888] -> [....89.31.79.12][.3389] [TLS.RDP][Unknown][RemoteAccess][Acceptable][]
-                   RISK: TLS (probably) Not Carrying HTTPS, Desktop/File Sharing, TLS Susp Extn, Non-Printable/Invalid Chars Detected, Possible Exploit Attempt
      DAEMON-EVENT: [Processed: 167 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 1 / 11|skipped: 0|!detected: 4|guessed: 0|detection-updates: 2|updates: 0]
               new: [....12] [ip4][..udp] [..192.168.12.67][48612] -> [..93.38.195.192][42034]
          detected: [....12] [ip4][..udp] [..192.168.12.67][48612] -> [..93.38.195.192][42034] [IMO][Unknown][VoIP][Acceptable]
               end: [....11] [ip4][..tcp] [....10.17.24.50][.4343] -> [.....20.1.35.76][...25] [SMTP][Azure][Email][Acceptable][server-1402abab.example.int]
+     DAEMON-EVENT: [Processed: 188 pkts][ZLib][compressions: 0|diff: 0 / 0]
+     DAEMON-EVENT: [Flows][active: 1 / 12|skipped: 0|!detected: 4|guessed: 0|detection-updates: 2|updates: 0]
+              new: [....13] [ip4][..udp] [.192.168.160.41][47001] -> [..192.168.160.1][47999]
+     not-detected: [....13] [ip4][..udp] [.192.168.160.41][47001] -> [..192.168.160.1][47999] [Unknown][Unknown][Unspecified][Unrated]
+          analyse: [....13] [ip4][..udp] [.192.168.160.41][47001] -> [..192.168.160.1][47999] [Unknown][Unknown][Unspecified][Unrated]
+                                         min|       max|       avg|    stddev|         variance|  entropy
+                   [IAT.........:      0.010|     0.010|     0.010|     0.000|            0.000|    5.000]
+                   [PKTLEN......:    328.000|   328.000|   328.000|     0.000|            0.000|    5.000]
+                   [BINS(c->s)..: 0,0,0,0,0,0,0,0,0,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+                   [BINS(s->c)..: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+                   [DIRECTIONS..: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+                   [IATS(ms)....: 10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0]
+                   [PKTLENS.....: 328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328,328]
+                   [ENTROPIES...: 0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8]
              idle: [....12] [ip4][..udp] [..192.168.12.67][48612] -> [..93.38.195.192][42034] [IMO][Unknown][VoIP][Acceptable]
+             idle: [....13] [ip4][..udp] [.192.168.160.41][47001] -> [..192.168.160.1][47999] [Unknown][Unknown][Unspecified][Unrated]
      DAEMON-EVENT: shutdown

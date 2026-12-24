@@ -17,7 +17,6 @@
  detection-update: [.....5] [ip6][..tcp] [...2001:470:1f17:13f:3e97:eff:fe73:4dec][53234] -> [.......2a03:2880:1010:6f03:face:b00c::2][..443] [TLS.Facebook][Facebook][SocialNetwork][Fun][www.facebook.com]
               new: [.....6] [ip6][icmp6] [.......2a03:2880:1010:6f03:face:b00c::2] -> [...2001:470:1f17:13f:3e97:eff:fe73:4dec]
          detected: [.....6] [ip6][icmp6] [.......2a03:2880:1010:6f03:face:b00c::2] -> [...2001:470:1f17:13f:3e97:eff:fe73:4dec] [ICMPV6][Facebook][Network][Acceptable]
-                   RISK: Crawler/Bot
           analyse: [.....5] [ip6][..tcp] [...2001:470:1f17:13f:3e97:eff:fe73:4dec][53234] -> [.......2a03:2880:1010:6f03:face:b00c::2][..443] [TLS.Facebook][Facebook][SocialNetwork][Fun][www.facebook.com]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........: <    0.001|     0.161|     0.032|     0.045|         2020.351|    3.600]
@@ -29,9 +28,9 @@
                    [PKTLENS.....: 80,80,72,276,72,1470,1877,72,72,234,125,122,114,780,1470,997,72,330,146,114,72,110,84,1460,82,84,84,72,1168,749,120,72]
                    [ENTROPIES...: 4.8,5.5,5.3,5.7,5.3,6.9,7.0,5.3,5.3,6.7,5.9,5.9,5.8,7.7,7.9,7.8,5.4,7.1,6.4,6.1,5.2,5.6,5.5,7.9,5.5,5.5,5.5,5.4,7.8,7.7,6.2,5.4]
               new: [.....7] [ip6][..tcp] [...............2604:a880:1:20::224:b001][..993] -> [...2001:470:1f17:13f:6d69:c72:7313:616f][56381] [MIDSTREAM]
-         detected: [.....7] [ip6][..tcp] [...............2604:a880:1:20::224:b001][..993] -> [...2001:470:1f17:13f:6d69:c72:7313:616f][56381] [IMAPS][DigitalOcean][Email][Safe]
+         detected: [.....7] [ip6][..tcp] [...............2604:a880:1:20::224:b001][..993] -> [...2001:470:1f17:13f:6d69:c72:7313:616f][56381] [TLS.IMAPS][DigitalOcean][Email][Safe]
               new: [.....8] [ip6][..tcp] [...............2604:a880:1:20::224:b001][..993] -> [...2001:470:1f17:13f:6d69:c72:7313:616f][35610] [MIDSTREAM]
-         detected: [.....8] [ip6][..tcp] [...............2604:a880:1:20::224:b001][..993] -> [...2001:470:1f17:13f:6d69:c72:7313:616f][35610] [IMAPS][DigitalOcean][Email][Safe]
+         detected: [.....8] [ip6][..tcp] [...............2604:a880:1:20::224:b001][..993] -> [...2001:470:1f17:13f:6d69:c72:7313:616f][35610] [TLS.IMAPS][DigitalOcean][Email][Safe]
           analyse: [.....1] [ip6][icmp6] [...2001:470:1f17:13f:3e97:eff:fe73:4dec] -> [...............2604:a880:1:20::224:b001] [ICMPV6][DigitalOcean][Network][Acceptable]
                                          min|       max|       avg|    stddev|         variance|  entropy
                    [IAT.........:      0.105|     1.012|     0.973|     0.158|        25114.139|    4.900]
@@ -46,21 +45,16 @@
          detected: [.....9] [ip6][..tcp] [...2001:470:1f17:13f:3e97:eff:fe73:4dec][41538] -> [...............2604:a880:1:20::224:b001][...80] [HTTP][DigitalOcean][Web][Acceptable][mail.tomasu.net]
               new: [....10] [ip6][..tcp] [...2001:470:1f17:13f:3e97:eff:fe73:4dec][60205] -> [...............2604:a880:1:20::224:b001][..443]
          detected: [....10] [ip6][..tcp] [...2001:470:1f17:13f:3e97:eff:fe73:4dec][60205] -> [...............2604:a880:1:20::224:b001][..443] [TLS][DigitalOcean][Web][Safe][mail.tomasu.net]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....10] [ip6][..tcp] [...2001:470:1f17:13f:3e97:eff:fe73:4dec][60205] -> [...............2604:a880:1:20::224:b001][..443] [TLS][DigitalOcean][Web][Safe][mail.tomasu.net]
-                   RISK: TLS (probably) Not Carrying HTTPS
  detection-update: [....10] [ip6][..tcp] [...2001:470:1f17:13f:3e97:eff:fe73:4dec][60205] -> [...............2604:a880:1:20::224:b001][..443] [TLS][DigitalOcean][Web][Safe][mail.tomasu.net]
-                   RISK: TLS (probably) Not Carrying HTTPS
              idle: [.....2] [ip6][icmp6] [...................2001:470:1f16:13f::2] -> [...............2604:a880:1:20::224:b001] [ICMPV6][DigitalOcean][Network][Acceptable]
               end: [....10] [ip6][..tcp] [...2001:470:1f17:13f:3e97:eff:fe73:4dec][60205] -> [...............2604:a880:1:20::224:b001][..443] [TLS][DigitalOcean][Web][Safe][mail.tomasu.net]
-                   RISK: TLS (probably) Not Carrying HTTPS
              idle: [.....1] [ip6][icmp6] [...2001:470:1f17:13f:3e97:eff:fe73:4dec] -> [...............2604:a880:1:20::224:b001] [ICMPV6][DigitalOcean][Network][Acceptable]
              idle: [.....3] [ip6][..udp] [...................2001:470:1f16:13f::2][53959] -> [.........2a03:2880:fffe:b:face:b00c::99][...53] [DNS][Facebook][Network][Acceptable][star.c10r.facebook.com]
              idle: [.....5] [ip6][..tcp] [...2001:470:1f17:13f:3e97:eff:fe73:4dec][53234] -> [.......2a03:2880:1010:6f03:face:b00c::2][..443] [TLS.Facebook][Facebook][SocialNetwork][Fun][www.facebook.com]
               end: [.....9] [ip6][..tcp] [...2001:470:1f17:13f:3e97:eff:fe73:4dec][41538] -> [...............2604:a880:1:20::224:b001][...80] [HTTP][DigitalOcean][Web][Acceptable][mail.tomasu.net]
-             idle: [.....7] [ip6][..tcp] [...............2604:a880:1:20::224:b001][..993] -> [...2001:470:1f17:13f:6d69:c72:7313:616f][56381] [IMAPS][DigitalOcean][Email][Safe]
+             idle: [.....7] [ip6][..tcp] [...............2604:a880:1:20::224:b001][..993] -> [...2001:470:1f17:13f:6d69:c72:7313:616f][56381] [TLS.IMAPS][DigitalOcean][Email][Safe]
              idle: [.....6] [ip6][icmp6] [.......2a03:2880:1010:6f03:face:b00c::2] -> [...2001:470:1f17:13f:3e97:eff:fe73:4dec] [ICMPV6][Facebook][Network][Acceptable]
-                   RISK: Crawler/Bot
              idle: [.....4] [ip6][..udp] [...................2001:470:1f16:13f::2][.6404] -> [.........2a03:2880:fffe:b:face:b00c::99][...53] [DNS][Facebook][Network][Acceptable][star.c10r.facebook.com]
-             idle: [.....8] [ip6][..tcp] [...............2604:a880:1:20::224:b001][..993] -> [...2001:470:1f17:13f:6d69:c72:7313:616f][35610] [IMAPS][DigitalOcean][Email][Safe]
+             idle: [.....8] [ip6][..tcp] [...............2604:a880:1:20::224:b001][..993] -> [...2001:470:1f17:13f:6d69:c72:7313:616f][35610] [TLS.IMAPS][DigitalOcean][Email][Safe]
      DAEMON-EVENT: shutdown

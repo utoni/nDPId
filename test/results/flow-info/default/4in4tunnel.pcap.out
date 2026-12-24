@@ -14,6 +14,5 @@
      DAEMON-EVENT: [Processed: 4 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 1 / 1|skipped: 0|!detected: 0|guessed: 0|detection-updates: 0|updates: 3]
      not-detected: [.....1][.505] [ip4][..udp] [...10.10.100.25][62367] -> [....10.10.101.2][17000] [Unknown][Unknown][Unspecified][Unrated]
-                   RISK: Unidirectional Traffic
              idle: [.....1][.505] [ip4][..udp] [...10.10.100.25][62367] -> [....10.10.101.2][17000]
      DAEMON-EVENT: shutdown

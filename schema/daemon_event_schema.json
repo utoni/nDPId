@@ -76,7 +76,7 @@
         "size_per_flow": {
             "type": "number",
             "minimum": 1296,
-            "maximum": 1624
+            "maximum": 1648
         },
 
         "max-flows-per-thread": {

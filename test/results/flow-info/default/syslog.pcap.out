@@ -66,7 +66,6 @@
            update: [....13] [ip4][..udp] [.172.26.229.190][..514] -> [..172.23.80.196][..514] [Syslog][Unknown][System][Acceptable]
               new: [....15][1906] [ip4][..tcp] [..169.46.82.162][52173] -> [.10.186.117.194][49948]
          detected: [....14][1506] [ip4][..tcp] [.10.186.117.194][49948] -> [..169.46.82.162][52173] [Syslog][Unknown][System][Acceptable]
-                   RISK: Known Proto on Non Std Port, Unidirectional Traffic
              idle: [....13] [ip4][..udp] [.172.26.229.190][..514] -> [..172.23.80.196][..514] [Syslog][Unknown][System][Acceptable]
               new: [....16] [ip4][..udp] [192.168.254.157][49611] -> [.196.240.66.148][..514]
          detected: [....16] [ip4][..udp] [192.168.254.157][49611] -> [.196.240.66.148][..514] [Syslog][Unknown][System][Acceptable]
@@ -76,10 +75,8 @@
          detected: [....17][.408] [ip4][..udp] [..10.11.105.154][20627] -> [.....10.6.15.11][..514] [Syslog][Unknown][System][Acceptable]
              idle: [....16] [ip4][..udp] [192.168.254.157][49611] -> [.196.240.66.148][..514] [Syslog][Unknown][System][Acceptable]
      not-detected: [....15][1906] [ip4][..tcp] [..169.46.82.162][52173] -> [.10.186.117.194][49948] [Unknown][Unknown][Unspecified][Unrated]
-                   RISK: Unidirectional Traffic
              idle: [....15][1906] [ip4][..tcp] [..169.46.82.162][52173] -> [.10.186.117.194][49948]
               end: [....14][1506] [ip4][..tcp] [.10.186.117.194][49948] -> [..169.46.82.162][52173] [Syslog][Unknown][System][Acceptable]
-                   RISK: Known Proto on Non Std Port, Unidirectional Traffic
      DAEMON-EVENT: [Processed: 82 pkts][ZLib][compressions: 0|diff: 0 / 0]
      DAEMON-EVENT: [Flows][active: 1 / 17|skipped: 0|!detected: 1|guessed: 0|detection-updates: 0|updates: 10]
       ERROR-EVENT: Unknown packet type [1/16]
